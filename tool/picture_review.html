@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Picture review</title>
+<style>
+  body { margin: 0; font: 15px system-ui, sans-serif; background: #ede6dc; color: #3a342c; }
+  header { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 20px; background: #f8f4ee; border-bottom: 1px solid #d9d0c3; }
+  h1 { font-size: 18px; margin: 0; }
+  header p { margin: 0; flex: 1; min-width: 260px; }
+  main { padding: 0 20px 60px; }
+  h2 { font-size: 17px; margin: 26px 0 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .tile { background: #fff; border: 2px solid #d9d0c3; border-radius: 10px; padding: 6px; min-height: 122px; }
+  .tile.changed { border-color: #1f7a3f; background: #e7f5ea; }
+  .tile.none { background: #f3ede4; }
+  img { width: 80px; height: 80px; object-fit: contain; display: block; margin: 0 auto 4px; }
+  .main { background: #8b6f4e; color: #fff; border: 0; border-radius: 8px; padding: 9px 14px; }
+  dialog { border: 0; border-radius: 14px; max-width: 640px; width: 90vw; }
+  dialog::backdrop { background: #0006; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; align-items: center; }
+  input { font: inherit; padding: 7px; width: 110px; }
+</style>
+<header>
+  <h1>Picture review</h1>
+  <p>Click a picture that is wrong, then pick a better one. Your choices are kept in this browser.</p>
+  <button class="main" id="copy">Copy changes (0)</button>
+</header>
+<main></main>
+<dialog>
+  <h2 id="title"></h2>
+  <div class="row" id="others"></div>
+  <div class="row">
+    <button id="none">No picture, just the word</button>
+    <label>ARASAAC number <input id="number" inputmode="numeric"></label>
+    <button id="use">Use it</button>
+    <a id="more" target="_blank" rel="noopener">Search ARASAAC</a>
+  </div>
+  <div class="row"><button id="undo">Undo my change</button><button id="close">Close</button></div>
+</dialog>
+<script>
+const pages = /*DATA*/[];
+const key = 'picture-review';
+const changes = JSON.parse(localStorage.getItem(key) || '{}');
+const $ = (selector) => document.querySelector(selector);
+const dialog = $('dialog');
+let open;
+
+function picture(id, inApp) {
+  const image = new Image();
+  image.loading = 'lazy';
+  image.alt = '';
+  image.src = inApp ? `../assets/symbols/${id}.png` : `https://static.arasaac.org/pictograms/${id}/${id}_300.png`;
+  return image;
+}
+function draw(item) {
+  const id = changes[item.key] ?? item.picture;
+  item.tile.className = 'tile' + (item.key in changes ? ' changed' : '') + (id === '-' ? ' none' : '');
+  item.tile.replaceChildren(...(id === '-' ? [] : [picture(id, id === item.picture)]), item.word);
+}
+function choose(id) {
+  if (id === undefined || id === open.picture) delete changes[open.key];
+  else changes[open.key] = id;
+  localStorage.setItem(key, JSON.stringify(changes));
+  draw(open);
+  count();
+  dialog.close();
+}
+function count() { $('#copy').textContent = `Copy changes (${Object.keys(changes).length})`; }
+
+for (const page of pages) {
+  const heading = document.createElement('h2');
+  heading.textContent = `${page.name} (${page.words.length})`;
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  for (const item of page.words) {
+    item.key = `${page.id},${item.word}`;
+    item.tile = document.createElement('button');
+    item.tile.onclick = () => {
+      open = item;
+      $('#title').textContent = `${item.word} (${item.type})`;
+      $('#others').replaceChildren(...item.others.map((id) => {
+        const option = document.createElement('button');
+        option.className = 'tile';
+        option.append(picture(id, false), id);
+        option.onclick = () => choose(id);
+        return option;
+      }));
+      $('#number').value = '';
+      $('#more').href = `https://arasaac.org/pictograms/search/${encodeURIComponent(item.search)}`;
+      dialog.showModal();
+    };
+    draw(item);
+    grid.append(item.tile);
+  }
+  $('main').append(heading, grid);
+}
+$('#none').onclick = () => choose('-');
+$('#use').onclick = () => { const id = $('#number').value.trim(); if (/^\d+$/.test(id)) choose(id); };
+$('#undo').onclick = () => choose(undefined);
+$('#close').onclick = () => dialog.close();
+$('#copy').onclick = async () => {
+  const text = Object.entries(changes).map(([name, id]) => `${name},${id}`).join('\n');
+  await navigator.clipboard.writeText(text);
+  $('#copy').textContent = 'Copied. Paste it to Claude';
+  setTimeout(count, 2500);
+};
+count();
+</script>

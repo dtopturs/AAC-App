@@ -1,0 +1,152 @@
+import '../models/aac_models.dart';
+
+/// Reads a saved vocabulary of any version this app has ever written.
+/// Throws if it is damaged or comes from a newer version.
+Vocabulary readVocabulary(Map<String, dynamic> json) {
+  return switch (json['version']) {
+    1 => _fromVersion1(json['data'] as Map<String, dynamic>),
+    Vocabulary.version => Vocabulary.fromJson(json),
+    final other => throw FormatException('Unknown vocabulary version: $other'),
+  };
+}
+
+/// Version 1 had one default grid size, English text only, a shared image
+/// table, and button ids that repeated between boards.
+Vocabulary _fromVersion1(Map<String, dynamic> data) {
+  final images = data['images'] as Map<String, dynamic>? ?? {};
+
+  AACButton button(String boardId, Map<String, dynamic> old) {
+    final label = old['label'] as String;
+    final speech = old['vocalization'] as String?;
+    final image = images[old['imageId']] as Map<String, dynamic>?;
+    return AACButton(
+      id: '$boardId/${old['id']}',
+      label: LocalizedText(label),
+      speech: speech == null || speech == label ? null : LocalizedText(speech),
+      picture: image == null
+          ? null
+          : PictureRef(PictureSource.asset, image['path'] as String),
+      color: old['backgroundColor'] as int?,
+      action: switch ((old['action'], old['specialAction'])) {
+        ('navigate', _) => ButtonAction.openFolder,
+        ('special', 'home') => ButtonAction.home,
+        ('special', 'back') => ButtonAction.back,
+        _ => ButtonAction.speak,
+      },
+      targetPageId: old['loadBoardId'] as String?,
+    );
+  }
+
+  BoardPage page(Map<String, dynamic> board) {
+    final id = board['id'] as String;
+    final buttons = [
+      for (final old in (board['buttons'] as Map<String, dynamic>).values)
+        button(id, old as Map<String, dynamic>),
+    ];
+    return BoardPage(
+      id: id,
+      name: LocalizedText(board['name'] as String),
+      rows: (board['rows'] ?? data['gridRows']) as int,
+      columns: (board['columns'] ?? data['gridColumns']) as int,
+      slots: [
+        for (final row in board['order'] as List<dynamic>)
+          [
+            for (final oldId in row as List<dynamic>)
+              oldId == null ? null : '$id/$oldId',
+          ],
+      ],
+      buttons: {for (final button in buttons) button.id: button},
+    );
+  }
+
+  final pages = [
+    for (final board in (data['boards'] as Map<String, dynamic>).values)
+      page(board as Map<String, dynamic>),
+  ];
+  final homePageId = data['rootBoardId'] as String;
+  if (!pages.any((page) => page.id == homePageId)) {
+    throw const FormatException('The saved boards have no home board');
+  }
+  return Vocabulary(
+    homePageId: homePageId,
+    pages: {for (final page in pages) page.id: page},
+  );
+}
+
+/// Brings boards saved by an earlier version of the app up to date with
+/// [starter], without touching anything the user could have changed.
+Vocabulary updateSavedBoards(Vocabulary saved, Vocabulary starter) {
+  final updated = restoreMissingPages(
+    replaceOldPictures(saved, starter),
+    starter,
+  );
+  // The core words can't be edited yet, so none means the boards were saved
+  // before this feature existed.
+  return updated.frozenRow.isEmpty
+      ? updated.copyWith(frozenRow: starter.frozenRow)
+      : updated;
+}
+
+/// Gives buttons whose picture is no longer included in the app the picture
+/// [starter] has for the same button, or for the same word.
+Vocabulary replaceOldPictures(Vocabulary saved, Vocabulary starter) {
+  final starterButtons = {
+    for (final page in starter.pages.values) ...page.buttons,
+  };
+  final included = {
+    for (final button in starterButtons.values)
+      if (button.picture != null) button.picture!.id,
+  };
+  bool isOld(AACButton button) => switch (button.picture?.source) {
+    PictureSource.asset => true,
+    PictureSource.arasaac => !included.contains(button.picture!.id),
+    PictureSource.photo || null => false,
+  };
+  if (!saved.pages.values.any((page) => page.buttons.values.any(isOld))) {
+    return saved;
+  }
+
+  final pictures = <String, PictureRef>{};
+  for (final page in starter.pages.values) {
+    for (final button in page.buttons.values) {
+      final picture = button.picture;
+      if (picture == null) continue;
+      pictures.putIfAbsent(button.label.en.toLowerCase(), () => picture);
+    }
+  }
+  return saved.copyWith(
+    pages: {
+      for (final page in saved.pages.values)
+        page.id: page.copyWith(
+          buttons: {
+            for (final button in page.buttons.values)
+              button.id: isOld(button)
+                  ? button.withPicture(
+                      starterButtons.containsKey(button.id)
+                          ? starterButtons[button.id]!.picture
+                          : pictures[button.label.en.toLowerCase()],
+                    )
+                  : button,
+          },
+        ),
+    },
+  );
+}
+
+/// Puts back pages that folders in [saved] open but that are missing, such as
+/// ones that were damaged, when [starter] has them.
+Vocabulary restoreMissingPages(Vocabulary saved, Vocabulary starter) {
+  final pages = {...saved.pages};
+  final unchecked = [...pages.values];
+  while (unchecked.isNotEmpty) {
+    for (final button in unchecked.removeLast().buttons.values) {
+      final page = starter.pages[button.targetPageId];
+      if (page == null || pages.containsKey(page.id)) continue;
+      pages[page.id] = page;
+      unchecked.add(page);
+    }
+  }
+  return pages.length == saved.pages.length
+      ? saved
+      : saved.copyWith(pages: pages);
+}

@@ -1,0 +1,1551 @@
+page,word,type,say,search,arasaac
+chat,Good morning,social,,morning,25704
+chat,Good afternoon,social,,afternoon,7268
+chat,Good evening,social,,evening,38567
+chat,See you later,social,,goodbye,6028
+chat,Good night,social,,night,7181
+chat,How are you?,social,,hello,6522
+chat,I'm fine,social,,happy,35533
+chat,Not so good,social,,sad,35545
+chat,Thank you,social,,thanks,8129
+chat,You're welcome,social,,thanks,8129
+chat,Excuse me,social,,sorry,11625
+chat,I don't know,social,,know,16885
+chat,I understand,social,,understand,11697
+chat,I don't understand,social,,understand,7180
+chat,"Wait, I'm not finished",social,,wait,16697
+chat,Not what I meant,social,That's not what I meant.,no,5526
+chat,Ask me yes or no,social,Please ask me yes or no.,question,7217
+chat,I use this to talk,social,,communicate,27685
+chat,Please be patient,social,,wait,16697
+chat,Please say it again,social,,repeat,37163
+chat,Please go slower,social,,slow,4676
+chat,I need more time,social,,time,28599
+chat,Can you help me?,social,,help,32648
+chat,Please come here,social,,come,13356
+chat,Nice to meet you,social,,meet again,39520
+chat,What's your name?,social,,name,27357
+chat,I agree,social,,agree,37861
+chat,I disagree,social,,disagree with,16002
+chat,I think so,social,,think,8661
+chat,That's funny,social,,laugh,13354
+chat,That's great,social,,happy,35533
+chat,That's too bad,social,,sad,35545
+chat,I like it,social,,like,7124
+chat,I don't like it,social,,dislike,7179
+chat,I love you,social,,love,6600
+chat,I miss you,social,,miss,36909
+chat,Happy birthday,social,,birthday,37363
+chat,Let's go,social,,go,8142
+chat,Let's talk,social,,talk,6517
+chat,Tell me more,social,,talk,6517
+chat,What's up?,social,,hello,6522
+chat,What happened?,social,,question,7217
+chat,How was your day?,social,,day,26799
+chat,What do you think?,social,,think,8661
+chat,I have a question,social,,question,7217
+chat,I have an idea,social,,have an idea,6019
+chat,I'm listening,social,,listen,6572
+chat,Look at this,social,,look,6564
+chat,Never mind,social,,no,5526
+chat,Of course,social,,yes,5584
+chat,I'll be right back,social,,return,6630
+chat,Call me,social,,telephone,26479
+chat,Text me,social,,send a whatsapp message,37867
+chat,Have a nice day,social,,day,26799
+chat,Take care,social,,care,-
+chat,Me too,social,,also,-
+chat,I'm busy,social,,busy,-
+chat,I'm ready,social,,ready,17000
+chat,"Be quiet, please",social,,quiet,38050
+chat,Can I tell you?,social,Can I tell you something?,talk,6517
+chat,Hello,social,,,6009
+chat,Goodbye,social,,,5896
+chat,Please,social,,,8194
+chat,Sorry,social,,,38361
+chat,Maybe,social,,,11696
+chat,I'm not sure,social,,,11696
+chat,I changed my mind,social,,,11199
+chat,I made a mistake,social,,,-
+chat,This one,other,This one.,,7095
+chat,That one,other,That one.,,6906
+chat,"Yes, you can",social,,,5584
+chat,"No, you can't",social,,,5526
+chat,I can't hear you,social,,,5912
+chat,I can't see well,social,,,3329
+people,I,pronoun,,,6632
+people,me,pronoun,,,6632
+people,my,pronoun,,,12264
+people,mine,pronoun,,,12266
+people,you,pronoun,,,6625
+people,your,pronoun,,,12281
+people,yours,pronoun,,,12281
+people,we,pronoun,,,7183
+people,us,pronoun,,,7185
+people,our,pronoun,,,12268
+people,they,pronoun,,,7032
+people,them,pronoun,,,7032
+people,their,pronoun,,,-
+people,he,pronoun,,,6480
+people,his,pronoun,,,12272
+people,she,pronoun,,,7028
+people,her,pronoun,,,12272
+people,myself,pronoun,,,-
+people,someone,pronoun,,,37779
+people,everyone,pronoun,,,36081
+people,nobody,pronoun,,,11314
+people,mom,noun,,mother,31148
+people,dad,noun,,father,2497
+people,parents,noun,,,35059
+people,sister,noun,,,2422
+people,brother,noun,,,2423
+people,grandmother,noun,,,23710
+people,grandfather,noun,,,23718
+people,aunt,noun,,,30271
+people,uncle,noun,,,30255
+people,cousin,noun,,,30340
+people,son,noun,,,9887
+people,daughter,noun,,,9885
+people,wife,noun,,,8110
+people,husband,noun,,,8111
+people,partner,noun,,,10344
+people,boyfriend,noun,,,38939
+people,girlfriend,noun,,,38937
+people,family,noun,,,2392
+people,baby,noun,,,6060
+people,niece,noun,,,30305
+people,nephew,noun,,,30288
+people,friend,noun,,,25790
+people,best friend,noun,,friend,25790
+people,neighbor,noun,,,37228
+people,roommate,noun,,,-
+people,boss,noun,,,16039
+people,coworker,noun,,colleague,-
+people,classmate,noun,,,39421
+people,teacher,noun,,,2457
+people,caregiver,noun,,carer,14662
+people,support worker,noun,,assistant,38378
+people,job coach,noun,,teacher,2457
+people,case manager,noun,,social worker,5103
+people,social worker,noun,,,5103
+feelings,happy,adjective,,,35533
+feelings,sad,adjective,,,35545
+feelings,angry,adjective,,,35539
+feelings,scared,adjective,,afraid,39248
+feelings,tired,adjective,,,35537
+feelings,excited,adjective,,,39090
+feelings,nervous,adjective,,,38929
+feelings,worried,adjective,,,26985
+feelings,lonely,adjective,,,7253
+feelings,bored,adjective,,,35531
+feelings,proud,adjective,,,31408
+feelings,embarrassed,adjective,,,6922
+feelings,frustrated,adjective,,,21820
+feelings,confused,adjective,,,2352
+feelings,surprised,adjective,,,35529
+feelings,calm,adjective,,,37828
+feelings,relaxed,adjective,,relax,3299
+feelings,upset,adjective,,,3239
+feelings,jealous,adjective,,,30630
+feelings,shy,adjective,,,8707
+feelings,safe,adjective,,,-
+feelings,hurt,adjective,,,30620
+feelings,disappointed,adjective,,,11959
+feelings,grateful,adjective,,thank,38783
+feelings,hopeful,adjective,,hope,32564
+feelings,stressed,adjective,,,30391
+feelings,overwhelmed,adjective,,,-
+feelings,annoyed,adjective,,,35539
+feelings,comfortable,adjective,,,11248
+feelings,uncomfortable,adjective,,,32528
+feelings,sleepy,adjective,,sleep,6479
+feelings,hungry,adjective,,,4962
+feelings,thirsty,adjective,,,4963
+feelings,full,adjective,,,26176
+feelings,in love,adjective,,love,6600
+feelings,silly,adjective,,,24733
+feelings,okay,adjective,,ok,31410
+feelings,better,adjective,,,11470
+feelings,worse,adjective,,,-
+feelings,Break please,social,"I need a break, please.",break,6604
+feelings,I need space,social,,alone,10213
+feelings,I need a hug,social,,hug,4550
+feelings,I want to be alone,social,,alone,10213
+feelings,I feel better,social,,happy,35533
+feelings,I feel worse,social,,sick,7040
+feelings,I'm okay,social,,ok,31410
+feelings,I'm not okay,social,,sad,35545
+feelings,I'm so happy,social,,happy,35533
+health,pain,noun,,,2367
+health,headache,noun,,headache,28651
+health,stomachache,noun,,stomach ache,28766
+health,toothache,noun,,,10263
+health,backache,noun,,back pain,7775
+health,sore throat,noun,,sore throat,28761
+health,cough,noun,,,35585
+health,fever,noun,,,32530
+health,cold,noun,I have a cold.,cold,26384
+health,flu,noun,,flu,5479
+health,allergy,noun,,allergy,5372
+health,nausea,noun,,vomit,7155
+health,vomit,noun,,,2777
+health,diarrhea,noun,,diarrhoea,7023
+health,constipation,noun,,constipation,7097
+health,dizzy,adjective,,,2464
+health,rash,noun,,rash,5578
+health,itchy,adjective,,,11356
+health,swollen,adjective,,,-
+health,bleeding,noun,,bleed,39616
+health,bruise,noun,,,8170
+health,cramps,noun,,pain,2367
+health,period,noun,,menstruation,32490
+health,pad,noun,,sanitary towel,3018
+health,tampon,noun,,tampon,6619
+health,seizure,noun,,seizure,31432
+health,infection,noun,,,35345
+health,cut,noun,,wound,5484
+health,burn,noun,,burn,10266
+health,sick,adjective,,,7040
+health,injury,noun,,wound,38748
+health,medicine,noun,,,8163
+health,pill,noun,,tablet,34565
+health,shot,noun,,injection,5601
+health,vitamins,noun,,vitamin,36504
+health,inhaler,noun,,inhaler,6017
+health,bandage,noun,,plaster,5457
+health,cream,noun,,cream,3376
+health,prescription,noun,,prescription,38606
+health,pharmacy,noun,,,6497
+health,doctor,noun,,,2467
+health,nurse,noun,,,6050
+health,dentist,noun,,,2733
+health,hospital,noun,,,6523
+health,clinic,noun,,hospital,6523
+health,ambulance,noun,,,6899
+health,appointment,noun,,appointment,16165
+health,I need a doctor,social,,doctor,2467
+health,I feel sick,social,,sick,7040
+health,Where does it hurt?,social,,pain,2367
+health,It hurts here,social,,pain,2367
+health,I need my medicine,social,,medicine,8163
+health,I need the restroom,social,,toilet,5921
+health,I'm allergic to this,social,,allergy,5372
+health,I need to lie down,social,,bed,25900
+health,I need water,social,,water,4768
+health,wheelchair,noun,,,6212
+health,walker,noun,,,5902
+health,cane,noun,,walking stick,39130
+health,crutches,noun,,,6154
+health,glasses,noun,,,3329
+health,hearing aid,noun,,,5912
+health,sore,adjective,,,30620
+health,I'm in pain,social,,,2367
+health,I had an accident,social,,,-
+health,Medicine time?,social,Is it time for my medicine?,,8163
+body,head,noun,,,2673
+body,hair,noun,,,2851
+body,face,noun,,,2684
+body,eye,noun,,,6573
+body,ear,noun,,,2871
+body,nose,noun,,,2887
+body,mouth,noun,,,2663
+body,tooth,noun,,tooth,10267
+body,tongue,noun,,,2944
+body,lips,noun,,lip,-
+body,neck,noun,,,2727
+body,shoulder,noun,,,2977
+body,arm,noun,,,2669
+body,elbow,noun,,,2707
+body,wrist,noun,,,2904
+body,hand,noun,,,2928
+body,finger,noun,,,3298
+body,thumb,noun,,,7799
+body,chest,noun,,,2853
+body,back,noun,,,2748
+body,stomach,noun,,,3309
+body,belly button,noun,,navel,-
+body,hip,noun,,,3000
+body,leg,noun,,,8666
+body,knee,noun,,,2810
+body,ankle,noun,,,3405
+body,foot,noun,,,25327
+body,toe,noun,,,-
+body,skin,noun,,,2840
+body,bone,noun,,,2972
+body,heart,noun,,,4613
+body,lungs,noun,,lung,8365
+body,brain,noun,,,2696
+body,throat,noun,,,3332
+body,breasts,noun,,breast,2853
+body,penis,noun,,penis,3362
+body,vagina,noun,,vagina,3410
+body,testicles,noun,,testicle,-
+body,buttocks,noun,,buttock,26030
+body,anus,noun,,anus,39783
+body,private parts,noun,,private,39684
+body,chin,noun,,,2991
+body,cheek,noun,,,2919
+body,forehead,noun,,,3326
+body,eyebrow,noun,,,3011
+body,beard,noun,,,2657
+food,food,noun,,,4610
+food,breakfast,noun,,,4626
+food,lunch,noun,,,4611
+food,dinner,noun,,,4592
+food,snack,noun,,,29090
+food,dessert,noun,,,7216
+food,bread,noun,,,2494
+food,rice,noun,,,6911
+food,noodles,noun,,,8584
+food,pasta,noun,,,8652
+food,cereal,noun,,,34749
+food,egg,noun,,,2427
+food,cheese,noun,,,2541
+food,butter,noun,,,2461
+food,meat,noun,,,2316
+food,chicken,noun,,,4952
+food,beef,noun,,,25630
+food,pork,noun,,,25622
+food,fish,noun,,,2520
+food,shrimp,noun,,,8350
+food,bacon,noun,,,2994
+food,sausage,noun,,,6647
+food,ham,noun,,,2433
+food,soup,noun,,,2573
+food,salad,noun,,,2377
+food,sandwich,noun,,,2281
+food,pizza,noun,,,2527
+food,hamburger,noun,,,2419
+food,hot dog,noun,,sausage,7201
+food,fries,noun,,chips,8653
+food,tacos,noun,,sandwich,39698
+food,burrito,noun,,sandwich,10219
+food,sushi,noun,,,38993
+food,tofu,noun,,soy,38557
+food,beans,noun,,bean,3294
+food,nuts,noun,,nut,20105
+food,peanut butter,noun,,peanut,8338
+food,jelly,noun,,jam,2470
+food,honey,noun,,,2911
+food,sugar,noun,,,25560
+food,salt,noun,,,25576
+food,I'm hungry,social,,hungry,4962
+food,sweet,adjective,,,4636
+food,sour,adjective,,,-
+food,spicy,adjective,,,4719
+food,delicious,adjective,,,32340
+fruit,apple,noun,,,2462
+fruit,banana,noun,,,2530
+fruit,orange,noun,,,2483
+fruit,grapes,noun,,grape,3247
+fruit,strawberry,noun,,,2400
+fruit,blueberry,noun,,berry,36488
+fruit,raspberry,noun,,,36540
+fruit,watermelon,noun,,,2557
+fruit,melon,noun,,,2469
+fruit,peach,noun,,,2468
+fruit,pear,noun,,,2561
+fruit,plum,noun,,,8305
+fruit,cherry,noun,,,8303
+fruit,pineapple,noun,,,2525
+fruit,mango,noun,,,16813
+fruit,lemon,noun,,,3022
+fruit,lime,noun,,,15453
+fruit,kiwi,noun,,,2955
+fruit,grapefruit,noun,,,13352
+fruit,coconut,noun,,,10224
+fruit,avocado,noun,,,8009
+fruit,pomegranate,noun,,,37869
+fruit,apricot,noun,,,2983
+fruit,fig,noun,,,2979
+fruit,persimmon,noun,,fruit,13074
+fruit,Asian pear,noun,,pear,2561
+fruit,tangerine,noun,,mandarin,11298
+fruit,dates,noun,,date fruit,11227
+vegetables,potato,noun,,,2503
+vegetables,tomato,noun,,,2594
+vegetables,carrot,noun,,,2619
+vegetables,onion,noun,,,2323
+vegetables,garlic,noun,,,2641
+vegetables,lettuce,noun,,,2446
+vegetables,cabbage,noun,,,2708
+vegetables,broccoli,noun,,,23853
+vegetables,corn,noun,,,4879
+vegetables,peas,noun,,pea,23847
+vegetables,green beans,noun,,bean,8354
+vegetables,spinach,noun,,,8311
+vegetables,cucumber,noun,,,2847
+vegetables,celery,noun,,,8492
+vegetables,bell pepper,noun,,pepper,2838
+vegetables,mushroom,noun,,,10220
+vegetables,pumpkin,noun,,,2679
+vegetables,sweet potato,noun,,potato,36354
+vegetables,radish,noun,,,8678
+vegetables,zucchini,noun,,courgette,2678
+vegetables,eggplant,noun,,aubergine,2660
+vegetables,cauliflower,noun,,,23953
+vegetables,asparagus,noun,,,2384
+vegetables,beets,noun,,beetroot,26370
+vegetables,bean sprouts,noun,,sprout,17183
+vegetables,seaweed,noun,,,6040
+vegetables,kale,noun,,cabbage,2708
+vegetables,ginger,noun,,,37252
+meals,breakfast,noun,,,4626
+meals,lunch,noun,,,4611
+meals,dinner,noun,,,4592
+meals,brunch,noun,,breakfast,4626
+meals,snack,noun,,,32486
+meals,dessert,noun,,,7216
+meals,menu,noun,,menu,32514
+meals,plate,noun,,,16857
+meals,bowl,noun,,,3257
+meals,fork,noun,,,2588
+meals,knife,noun,,,4931
+meals,spoon,noun,,,2362
+meals,chopsticks,noun,,chopstick,36564
+meals,napkin,noun,,,36303
+meals,straw,noun,,,6164
+meals,table,noun,,,3129
+meals,waiter,noun,,waiter,6072
+meals,I'm hungry,social,,hungry,4962
+meals,I'm full,social,,full,26176
+meals,"More, please",social,,more,5508
+meals,"No more, thank you",social,,no,5526
+meals,I'm allergic,social,,allergy,5372
+meals,Can I have the check?,social,,bill,38971
+meals,Can I order?,social,,order,25062
+meals,"To go, please",social,,take away,36107
+meals,Pass the salt,social,,salt,25576
+meals,I'd like water,social,,water,4768
+meals,What's good here?,social,,menu,32514
+meals,Table for two,social,,table,3129
+meals,It's too hot,social,,hot,2300
+meals,It's delicious,social,,delicious,32340
+meals,I don't like it,social,,dislike,7179
+meals,I want something else,social,,different,4628
+meals,"No spicy, please",social,,spicy,4719
+korean_food,kimchi,noun,,cabbage,2708
+korean_food,bibimbap,noun,,rice,39387
+korean_food,bulgogi,noun,,meat,2316
+korean_food,galbi,noun,,meat,2316
+korean_food,japchae,noun,,noodles,25486
+korean_food,tteokbokki,noun,,rice,16827
+korean_food,kimbap,noun,,sushi,38993
+korean_food,samgyeopsal,noun,,bacon,2994
+korean_food,sundubu jjigae,noun,,soup,2573
+korean_food,kimchi jjigae,noun,,soup,2573
+korean_food,doenjang jjigae,noun,,soup,2573
+korean_food,samgyetang,noun,,soup,16049
+korean_food,seolleongtang,noun,,soup,16043
+korean_food,gamjatang,noun,,soup,2573
+korean_food,naengmyeon,noun,,noodles,8584
+korean_food,ramyeon,noun,,noodles,8584
+korean_food,jajangmyeon,noun,,noodles,8584
+korean_food,kalguksu,noun,,noodles,38994
+korean_food,mandu,noun,,dumpling,37003
+korean_food,pajeon,noun,,pancakes,37849
+korean_food,hotteok,noun,,pancakes,37849
+korean_food,banchan,noun,,salad,2377
+korean_food,kongnamul,noun,,sprout,17183
+korean_food,kkakdugi,noun,,radish,8678
+korean_food,gyeran jjim,noun,,egg,2427
+korean_food,dakgalbi,noun,,chicken,2533
+korean_food,Korean fried chicken,noun,,chicken,24817
+korean_food,bossam,noun,,pork,25622
+korean_food,Korean BBQ,noun,,meat,2316
+korean_food,gochujang,noun,,sauce,35735
+korean_food,doenjang,noun,,sauce,35735
+korean_food,ssamjang,noun,,sauce,35735
+korean_food,gim,noun,,seaweed,6040
+korean_food,miyeok guk,noun,,seaweed,38007
+korean_food,tteok,noun,,cake,2502
+korean_food,bingsu,noun,,ice cream,38470
+snacks,cookie,noun,,,3331
+snacks,cake,noun,,,2502
+snacks,candy,noun,,,2686
+snacks,chocolate,noun,,,25940
+snacks,ice cream,noun,,,2420
+snacks,chips,noun,,crisps,2505
+snacks,popcorn,noun,,,5534
+snacks,pretzel,noun,,,39058
+snacks,crackers,noun,,biscuit,8312
+snacks,cupcake,noun,,cake,8623
+snacks,donut,noun,,doughnut,8212
+snacks,pie,noun,,,16651
+snacks,brownie,noun,,cake,38503
+snacks,cheesecake,noun,,cake,38499
+snacks,gum,noun,,chewing gum,8724
+snacks,granola bar,noun,,cereal,35899
+snacks,pudding,noun,,dessert,37102
+snacks,gummies,noun,,sweets,7118
+snacks,candy bar,noun,,chocolate,25940
+snacks,pastry,noun,,pastry,32476
+snacks,muffin,noun,,cake,27903
+snacks,bagel,noun,,bread,2494
+snacks,croissant,noun,,pastry,32476
+snacks,cotton candy,noun,,sweets,2686
+snacks,marshmallow,noun,,sweets,2686
+snacks,fruit snacks,noun,,sweets,28339
+snacks,trail mix,noun,,nut,20105
+snacks,rice cake,noun,,cake,2502
+snacks,I want something sweet,social,,sweet,2686
+snacks,Just a little,social,,little,4716
+drinks,water,noun,,,32464
+drinks,milk,noun,,,2445
+drinks,juice,noun,,,11461
+drinks,coffee,noun,,,24479
+drinks,tea,noun,,,29802
+drinks,soda,noun,,soft drink,4732
+drinks,hot chocolate,noun,,chocolate,6448
+drinks,lemonade,noun,,lemon,3022
+drinks,orange juice,noun,,orange,2483
+drinks,apple juice,noun,,apple,2462
+drinks,sparkling water,noun,,water,38420
+drinks,iced tea,noun,,tea,37734
+drinks,iced coffee,noun,,coffee,24479
+drinks,latte,noun,,coffee,24479
+drinks,smoothie,noun,,milkshake,8503
+drinks,milkshake,noun,,,8503
+drinks,beer,noun,,,2330
+drinks,wine,noun,,,2614
+drinks,energy drink,noun,,drink,4575
+drinks,sports drink,noun,,drink,4575
+drinks,protein shake,noun,,milkshake,8503
+drinks,hot water,noun,,water,32464
+drinks,ice,noun,,ice,7128
+drinks,cup,noun,,,2582
+drinks,bottle,noun,,,2288
+drinks,straw,noun,,,6164
+drinks,decaf,noun,,coffee,24479
+drinks,creamer,noun,,milk,2445
+drinks,I'm thirsty,social,,thirsty,4963
+drinks,"More, please",social,,more,5508
+actions,need,verb,,,37160
+actions,have,verb,,,7271
+actions,know,verb,,,16885
+actions,think,verb,,,8661
+actions,walk,verb,,,6044
+actions,run,verb,,,6465
+actions,sit,verb,,,6611
+actions,stand,verb,,,13370
+actions,sleep,verb,,,6479
+actions,wake up,verb,,,8989
+actions,wait,verb,,,16697
+actions,give,verb,,,28431
+actions,take,verb,,,10148
+actions,bring,verb,,,7280
+actions,buy,verb,,,6457
+actions,pay,verb,,,9014
+actions,find,verb,,,24773
+actions,lose,verb,,,24779
+actions,learn,verb,,,37810
+actions,read,verb,,,7141
+actions,write,verb,,,2380
+actions,draw,verb,,,8088
+actions,listen,verb,,,6572
+actions,hear,verb,,,6572
+actions,see,verb,,,6564
+actions,watch,verb,,,8718
+actions,talk,verb,,,6517
+actions,tell,verb,,,9693
+actions,ask,verb,,,9840
+actions,answer,verb,,,9031
+actions,call,verb,,telephone,4691
+actions,text,verb,,message,37867
+actions,show,verb,,,16823
+actions,meet,verb,,meeting,8207
+actions,visit,verb,,,27125
+actions,love,verb,,,6600
+actions,hate,verb,,,38936
+actions,hug,verb,,,4550
+actions,wave,verb,,,6522
+actions,point,verb,,,6612
+actions,push,verb,,,6485
+actions,pull,verb,,pull down,11751
+actions,carry,verb,,,6553
+actions,lift,verb,,,36073
+actions,drop,verb,,,5447
+actions,throw,verb,,,6543
+actions,catch,verb,,,39647
+actions,kick,verb,,,5961
+actions,cut,verb,,,5975
+actions,close,verb,,,24976
+actions,lock,verb,,,3261
+actions,unlock,verb,,,11161
+actions,start,verb,,,40025
+actions,finish,verb,,,28429
+actions,try,verb,,,26144
+actions,use,verb,,,15485
+actions,share,verb,,,38900
+actions,hold,verb,,,38011
+actions,touch,verb,,,3293
+actions,move,verb,,,27371
+actions,wash,verb,,,8977
+actions,brush,verb,,,5425
+actions,clean,verb,,,3351
+actions,cook,verb,,,2342
+actions,bake,verb,,,5487
+actions,mix,verb,,,5515
+actions,understand,verb,,,11697
+actions,remember,verb,,,37369
+actions,forget,verb,,,26258
+actions,choose,verb,,,11694
+actions,leave,verb,,,2806
+actions,send,verb,,,27359
+actions,wear,verb,,,6627
+actions,rest,verb,,,3299
+describe,big,adjective,,,4658
+describe,small,adjective,,,4716
+describe,tall,adjective,,,25782
+describe,short,adjective,,,25839
+describe,long,adjective,,,26162
+describe,thin,adjective,,,10200
+describe,heavy,adjective,,,27025
+describe,light,adjective,,light,4679
+describe,hot,adjective,,,2300
+describe,cold,adjective,,,4652
+describe,warm,adjective,,,8521
+describe,cool,adjective,,,27735
+describe,wet,adjective,,,25253
+describe,dry,adjective,,,4741
+describe,clean,adjective,,,26172
+describe,dirty,adjective,,,4750
+describe,new,adjective,,,4705
+describe,old,adjective,,,4770
+describe,young,adjective,,,4673
+describe,good,adjective,,,4581
+describe,bad,adjective,,,5504
+describe,better,adjective,,,11470
+describe,worse,adjective,,,-
+describe,right,adjective,,,9202
+describe,wrong,adjective,,,22198
+describe,easy,adjective,,,4645
+describe,hard,adjective,,difficult,4629
+describe,fast,adjective,,,37850
+describe,slow,adjective,,,4676
+describe,loud,adjective,,,-
+describe,quiet,adjective,,,38050
+describe,soft,adjective,,,4578
+describe,firm,adjective,,hard,4637
+describe,full,adjective,,,26176
+describe,empty,adjective,,,26527
+describe,closed,adjective,,,4596
+describe,beautiful,adjective,,,11194
+describe,ugly,adjective,,,26090
+describe,nice,adjective,,,8484
+describe,mean,adjective,,unkind,-
+describe,kind,adjective,,,33994
+describe,funny,adjective,,,24733
+describe,strange,adjective,,,9853
+describe,important,adjective,,,11471
+describe,special,adjective,,,-
+describe,dangerous,adjective,,danger,25315
+describe,expensive,adjective,,,4589
+describe,cheap,adjective,,,4574
+describe,free,adjective,,,11474
+describe,busy,adjective,,,-
+describe,ready,adjective,,,17000
+describe,late,adjective,,,37780
+describe,early,adjective,,,-
+describe,sharp,adjective,,,5362
+describe,smooth,adjective,,,4685
+describe,rough,adjective,,,4568
+describe,sticky,adjective,,,25307
+describe,shiny,adjective,,,-
+describe,broken,adjective,,,32388
+describe,strong,adjective,,,25121
+describe,weak,adjective,,,25044
+describe,healthy,adjective,,,12293
+describe,very,adverb,,,25708
+describe,too,adverb,,,39188
+describe,enough,adverb,,,28429
+describe,a little,adverb,,,5546
+describe,a lot,adverb,,,5521
+describe,another,adjective,,,17054
+describe,favorite,adjective,,,30012
+describe,with,preposition,,,7064
+describe,without,preposition,,,7813
+describe,but,other,,,11377
+describe,because,other,,,11348
+places,home,noun,,house,6964
+places,house,noun,,,6964
+places,apartment,noun,,flat,38665
+places,school,noun,,,32446
+places,work,noun,,work,6624
+places,office,noun,,,36089
+places,store,noun,,shop,35695
+places,grocery store,noun,,supermarket,3389
+places,supermarket,noun,,,3389
+places,mall,noun,,shopping centre,11211
+places,restaurant,noun,,,32408
+places,cafe,noun,,cafe,28889
+places,park,noun,,,30609
+places,library,noun,,,6063
+places,hospital,noun,,,6523
+places,clinic,noun,,hospital,6523
+places,pharmacy,noun,,,6497
+places,bank,noun,,,3062
+places,post office,noun,,,36233
+places,church,noun,,,3118
+places,temple,noun,,temple,8231
+places,mosque,noun,,,24177
+places,gym,noun,,gym,24785
+places,pool,noun,,swimming pool,30516
+places,beach,noun,,,30518
+places,movie theater,noun,,cinema,30387
+places,museum,noun,,,32406
+places,zoo,noun,,,4773
+places,airport,noun,,,6031
+places,bus stop,noun,,,2499
+places,train station,noun,,station,29905
+places,gas station,noun,,petrol station,32404
+places,parking lot,noun,,car park,24755
+places,street,noun,,street,2299
+places,city,noun,,,2704
+places,town,noun,,,2823
+places,neighborhood,noun,,street,2299
+places,restroom,noun,,toilet,5921
+places,elevator,noun,,lift,2260
+places,stairs,noun,,stair,2379
+places,entrance,noun,,entrance,37334
+places,exit,noun,,exit,37332
+places,day program,noun,,school,32446
+places,group home,noun,,house,6964
+places,community center,noun,,centre,36247
+places,barber shop,noun,,barber chair,35897
+places,inside,preposition,,,5439
+places,outside,preposition,,,5475
+places,near,preposition,,,5367
+places,far,preposition,,,30385
+house,kitchen,noun,,,10752
+house,bathroom,noun,,,6929
+house,bedroom,noun,,,5988
+house,living room,noun,,sitting room,6211
+house,dining room,noun,,,5970
+house,garage,noun,,,16975
+house,yard,noun,,garden,2974
+house,porch,noun,,porch,37045
+house,door,noun,,,3244
+house,window,noun,,,2611
+house,wall,noun,,,2860
+house,floor,noun,,,2575
+house,ceiling,noun,,,2583
+house,roof,noun,,,2584
+house,stairs,noun,,stair,2379
+house,hallway,noun,,corridor,16315
+house,closet,noun,,wardrobe,2258
+house,basement,noun,,cellar,27608
+house,balcony,noun,,,8254
+house,key,noun,,,8153
+house,doorbell,noun,,bell,5949
+house,mailbox,noun,,letterbox,2293
+house,front door,noun,,door,3244
+house,back door,noun,,door,3244
+house,couch,noun,,sofa,25479
+house,chair,noun,,,3155
+house,table,noun,,,3129
+house,lamp,noun,,,4936
+house,Turn on the light,social,,light,8619
+house,Turn off the light,social,,light,8619
+house,Open the window,social,,window,2611
+house,Close the door,social,,door,3244
+house,It's too hot in here,social,,hot,28655
+house,It's too cold in here,social,,cold,35557
+kitchen,refrigerator,noun,,,3272
+kitchen,freezer,noun,,freezer,39938
+kitchen,stove,noun,,cooker,2341
+kitchen,oven,noun,,,2426
+kitchen,microwave,noun,,,2473
+kitchen,sink,noun,,,2399
+kitchen,dishwasher,noun,,,2444
+kitchen,faucet,noun,,tap,2414
+kitchen,counter,noun,,worktop,24025
+kitchen,cabinet,noun,,cupboard,23753
+kitchen,drawer,noun,,,6070
+kitchen,pot,noun,,saucepan,3231
+kitchen,pan,noun,,frying pan,2558
+kitchen,kettle,noun,,,39004
+kitchen,toaster,noun,,,2598
+kitchen,blender,noun,,,17175
+kitchen,rice cooker,noun,,pressure cooker,9087
+kitchen,coffee maker,noun,,coffee,24479
+kitchen,plate,noun,,,16857
+kitchen,bowl,noun,,,3257
+kitchen,cup,noun,,,2582
+kitchen,mug,noun,,,9091
+kitchen,glass,noun,,,2610
+kitchen,fork,noun,,,2588
+kitchen,knife,noun,,,4931
+kitchen,spoon,noun,,,2362
+kitchen,chopsticks,noun,,chopstick,36564
+kitchen,spatula,noun,,spatula,8572
+kitchen,ladle,noun,,ladle,2320
+kitchen,cutting board,noun,,chopping board,9090
+kitchen,can opener,noun,,tin opener,17338
+kitchen,tongs,noun,,tongs,9088
+kitchen,measuring cup,noun,,jug,2435
+kitchen,I'm cooking,social,,cook,2342
+kitchen,Dinner is ready,social,,dinner,4592
+kitchen,Can you help me cook?,social,,cook,2342
+kitchen,I'll wash the dishes,social,,wash,30969
+kitchen,"It's hot, be careful",social,,hot,26716
+bathroom,toilet,noun,,,5921
+bathroom,shower,noun,,,2370
+bathroom,bathtub,noun,,bath,32142
+bathroom,sink,noun,,sink,2399
+bathroom,towel,noun,,,2593
+bathroom,soap,noun,,,8094
+bathroom,shampoo,noun,,shampoo,2699
+bathroom,conditioner,noun,,shampoo,2699
+bathroom,toothbrush,noun,,,38813
+bathroom,toothpaste,noun,,,2858
+bathroom,floss,noun,,dental floss,9144
+bathroom,mouthwash,noun,,mouthwash,8561
+bathroom,toilet paper,noun,,toilet paper,2862
+bathroom,tissue,noun,,,8647
+bathroom,comb,noun,,,2852
+bathroom,hairbrush,noun,,brush,2695
+bathroom,razor,noun,,razor,2726
+bathroom,shaving cream,noun,,shave,32691
+bathroom,deodorant,noun,,deodorant,2735
+bathroom,lotion,noun,,cream,8515
+bathroom,mirror,noun,,,8573
+bathroom,Use the restroom,social,I need to use the restroom.,toilet,5921
+bathroom,Help in bathroom,social,I need help in the bathroom.,toilet,5921
+bathroom,Please give me privacy,social,,private,22637
+bathroom,I need to be changed,social,,change,37360
+bathroom,I need a pad,social,,sanitary towel,3018
+bathroom,I'm finished,social,,finish,28429
+bathroom,Please knock first,social,,knock,4687
+bathroom,The water is too hot,social,,hot,2300
+bathroom,The water is too cold,social,,cold,4652
+bedroom,bed,noun,,,25900
+bedroom,pillow,noun,,,2250
+bedroom,blanket,noun,,blanket,2459
+bedroom,sheet,noun,,sheet,8367
+bedroom,mattress,noun,,,8078
+bedroom,pajamas,noun,,pyjama,2522
+bedroom,nightstand,noun,,bedside table,3295
+bedroom,lamp,noun,,,4936
+bedroom,alarm clock,noun,,alarm clock,5560
+bedroom,closet,noun,,wardrobe,2258
+bedroom,dresser,noun,,chest of drawers,16281
+bedroom,hanger,noun,,hanger,2846
+bedroom,slippers,noun,,slipper,8333
+bedroom,robe,noun,,dressing gown,36499
+bedroom,curtains,noun,,curtain,8344
+bedroom,nightlight,noun,,light,8619
+bedroom,comforter,noun,,duvet,16297
+bedroom,I'm tired,social,,tired,35537
+bedroom,I can't sleep,social,,sleep,6479
+bedroom,Turn off the light,social,,light,8619
+bedroom,Good night,social,,night,7181
+bedroom,I want to rest,social,,rest,16643
+bedroom,Time for bed,social,,bed,25900
+bedroom,I had a bad dream,social,,nightmare,24272
+bedroom,I need another blanket,social,,blanket,2459
+bedroom,I'm cold,social,,cold,35557
+cleaning,broom,noun,,,2693
+cleaning,mop,noun,,,2908
+cleaning,vacuum cleaner,noun,,vacuum cleaner,3227
+cleaning,dustpan,noun,,dustpan,2818
+cleaning,bucket,noun,,,2725
+cleaning,sponge,noun,,sponge,2749
+cleaning,cloth,noun,,cloth,34862
+cleaning,trash bag,noun,,bin bag,6065
+cleaning,laundry,noun,,laundry,29841
+cleaning,detergent,noun,,detergent,7021
+cleaning,bleach,noun,,bleach,2997
+cleaning,spray,noun,,spray,8204
+cleaning,rubber gloves,noun,,glove,8353
+cleaning,duster,noun,,feather duster,2825
+cleaning,washing machine,noun,,,2442
+cleaning,dryer,noun,,dryer,26431
+cleaning,iron,noun,,iron,2528
+cleaning,hammer,noun,,,2922
+cleaning,screwdriver,noun,,,2736
+cleaning,wrench,noun,,spanner,2938
+cleaning,pliers,noun,,pliers,2644
+cleaning,saw,noun,,saw,5586
+cleaning,drill,noun,,drill,3392
+cleaning,nail,noun,,nail,8306
+cleaning,screw,noun,,screw,2788
+cleaning,tape,noun,,tape,27681
+cleaning,glue,noun,,,2709
+cleaning,scissors,noun,,,2591
+cleaning,ladder,noun,,step ladder,2743
+cleaning,flashlight,noun,,torch,6138
+time,now,adverb,,,32747
+time,today,adverb,,,7131
+time,tomorrow,adverb,,,7152
+time,yesterday,adverb,,,6926
+time,morning,noun,,,25704
+time,afternoon,noun,,,7268
+time,evening,noun,,good evening,38567
+time,night,noun,,,7181
+time,noon,noun,,afternoon,4611
+time,midnight,noun,,,-
+time,day,noun,,,26799
+time,week,noun,,,37372
+time,month,noun,,,7161
+time,year,noun,,,6903
+time,hour,noun,,,7129
+time,minute,noun,,,37374
+time,second,noun,,second,-
+time,Monday,noun,,,37730
+time,Tuesday,noun,,,37729
+time,Wednesday,noun,,,37728
+time,Thursday,noun,,,37727
+time,Friday,noun,,,37726
+time,Saturday,noun,,,37725
+time,Sunday,noun,,,37723
+time,January,noun,,,6488
+time,February,noun,,,6498
+time,March,noun,,,6558
+time,April,noun,,,6024
+time,May,noun,,,6559
+time,June,noun,,,6539
+time,July,noun,,,6538
+time,August,noun,,,6034
+time,September,noun,,,6613
+time,October,noun,,,6571
+time,November,noun,,,6570
+time,December,noun,,,6476
+time,early,adverb,,,-
+time,late,adverb,,,37780
+time,soon,adverb,,,-
+time,What time is it?,social,,clock,5561
+time,How long?,social,,long,26162
+time,Right now,social,,now,32747
+time,Next week,social,,week,37372
+time,Last week,social,,week,37372
+time,A long time,social,,long,39716
+time,What day is it?,social,,calendar,32488
+time,Is it time?,social,,clock,5561
+time,Just a minute,social,,minute,37374
+time,It's late,social,,late,37780
+time,It's early,social,,early,-
+time,again,adverb,,,37163
+time,always,adverb,,,17322
+time,never,adverb,,,5527
+time,later,adverb,,,13080
+time,before,preposition,,,7044
+time,after,preposition,,,7818
+clothes,shirt,noun,,,13640
+clothes,T-shirt,noun,,t-shirt,2309
+clothes,pants,noun,,trousers,2565
+clothes,jeans,noun,,jeans,24222
+clothes,shorts,noun,,short,13638
+clothes,dress,noun,,,2613
+clothes,skirt,noun,,,2391
+clothes,sweater,noun,,jumper,2436
+clothes,hoodie,noun,,sweatshirt,8701
+clothes,jacket,noun,,,4872
+clothes,coat,noun,,,2242
+clothes,vest,noun,,waistcoat,2698
+clothes,underwear,noun,,underpants,2303
+clothes,bra,noun,,bra,2576
+clothes,socks,noun,,sock,8339
+clothes,shoes,noun,,shoe,32922
+clothes,sneakers,noun,,trainer,2621
+clothes,boots,noun,,boot,8299
+clothes,sandals,noun,,sandal,8368
+clothes,slippers,noun,,slipper,8333
+clothes,hat,noun,,,2572
+clothes,cap,noun,,cap,2412
+clothes,gloves,noun,,glove,8353
+clothes,scarf,noun,,,2290
+clothes,belt,noun,,,2336
+clothes,tie,noun,,tie,4614
+clothes,suit,noun,,suit,39694
+clothes,pajamas,noun,,pyjama,2522
+clothes,swimsuit,noun,,swimsuit,2270
+clothes,raincoat,noun,,raincoat,4927
+clothes,get dressed,social,,dress,6627
+clothes,put on,social,,dress,6627
+clothes,take off,social,,undress,11233
+clothes,too tight,social,,be too tight,31054
+clothes,too big,social,,big,4658
+clothes,too small,social,,small,4716
+clothes,I'm cold,social,,cold,35557
+clothes,I need a jacket,social,,jacket,4872
+clothes,These are comfortable,social,,comfortable,11248
+clothes,I don't like this,social,,dislike,7179
+activities,hobby,noun,,hobby,-
+activities,walk,noun,,walk,6044
+activities,hike,noun,,hike,6532
+activities,camp,noun,,tent,4756
+activities,fishing,noun,,,11339
+activities,garden,noun,,garden,2974
+activities,cook,noun,,cook,2342
+activities,bake,noun,,bake,5487
+activities,swim,noun,,swim,24903
+activities,bike,noun,,bicycle,6935
+activities,dance,noun,,dance,35747
+activities,sing,noun,,sing,6960
+activities,party,noun,,,7815
+activities,picnic,noun,,picnic,10236
+activities,barbecue,noun,,barbecue,5393
+activities,movie,noun,,film,24797
+activities,concert,noun,,,11584
+activities,karaoke,noun,,microphone,2912
+activities,volunteer,noun,,,25534
+activities,exercise,noun,,exercise,10156
+activities,yoga,noun,,yoga,9098
+activities,walk the dog,noun,,dog,7202
+activities,go out,noun,,go out,2806
+activities,hang out,noun,,friend,25790
+activities,visit friends,noun,,friend,25790
+activities,puzzle,noun,,puzzle,2540
+activities,crafts,noun,,craft,16339
+activities,take pictures,noun,,photograph,7108
+activities,bowling,noun,,bowling,10163
+activities,go to church,noun,,church,3118
+activities,What to do?,social,What do you want to do?,want,5441
+activities,Let's go out,social,,go out,2806
+activities,I'm bored,social,,bored,35531
+activities,I want to stay home,social,,house,6964
+activities,Let's do something,social,,do,11749
+activities,I had fun,social,,fun,24733
+music_tv,music,noun,,,24791
+music_tv,song,noun,,,24791
+music_tv,radio,noun,,,26358
+music_tv,singer,noun,,,4585
+music_tv,band,noun,,band,23811
+music_tv,guitar,noun,,,2417
+music_tv,piano,noun,,,2521
+music_tv,drums,noun,,drum,2578
+music_tv,violin,noun,,,2615
+music_tv,headphones,noun,,headphones,5915
+music_tv,volume,noun,,turn up the volume,6218
+music_tv,Turn it up,social,,up,5388
+music_tv,Turn it down,social,,down,5355
+music_tv,pause,verb,,pause,38213
+music_tv,TV,noun,,television,25498
+music_tv,movie,noun,,film,24797
+music_tv,show,noun,,television,25498
+music_tv,news,noun,,news,7784
+music_tv,remote,noun,,remote control,11299
+music_tv,channel,noun,,change channel,26730
+music_tv,cartoon,noun,,cartoon,8089
+music_tv,commercial,noun,,advertisement,8275
+music_tv,video,noun,,video,26535
+music_tv,K-pop,noun,,music,11586
+music_tv,I like this song,social,,song,24791
+music_tv,Play it again,social,,again,37163
+music_tv,Change the channel,social,,change channel,26730
+music_tv,What's on?,social,,television,25498
+music_tv,Turn off the TV,social,,television,25498
+music_tv,Turn on the TV,social,,television,25498
+games,game,noun,,,6170
+games,video game,noun,,video game,21945
+games,board game,noun,,board,32580
+games,cards,noun,,card,17208
+games,puzzle,noun,,,2540
+games,chess,noun,,chess,3054
+games,checkers,noun,,draughts,3192
+games,dice,noun,,dice,2731
+games,bingo,noun,,bingo,11191
+games,trivia,noun,,quiz show,8083
+games,charades,noun,,mime,37343
+games,win,verb,,win,7218
+games,Let's play,social,,play,6537
+games,My turn,social,,turn,22190
+games,Your turn,social,,turn,22190
+games,Play again,social,,again,37163
+games,I won,social,,win,7218
+games,I lost,social,,lose,24779
+games,Good game,social,,good,4581
+games,What game?,social,,game,6170
+games,I'm ready,social,,ready,17000
+games,One more time,social,,again,37163
+games,Can I play?,social,,play,6537
+games,I need help,social,,help,32648
+games,It's not fair,social,,unfair,-
+games,Let's take a break,social,,break,3299
+art,paint,noun,,,4870
+art,paintbrush,noun,,brush,2523
+art,paper,noun,,,8349
+art,pencil,noun,,,2440
+art,crayon,noun,,crayons,4951
+art,marker,noun,,felt tip,3246
+art,pen,noun,,,10313
+art,eraser,noun,,rubber,2409
+art,scissors,noun,,,2591
+art,glue,noun,,,2709
+art,tape,noun,,tape,27681
+art,clay,noun,,clay,5908
+art,canvas,noun,,canvas,36139
+art,sketchbook,noun,,notebook,7142
+art,coloring book,noun,,colour,7075
+art,stickers,noun,,sticker,35425
+art,beads,noun,,bead,5356
+art,yarn,noun,,wool,2948
+art,knit,noun,,knit,9040
+art,sew,noun,,sew,2722
+art,needle,noun,,needle,2639
+art,thread,noun,,thread,2978
+art,I made this,social,,make,11749
+art,Look at my picture,social,,picture,2360
+art,I want to paint,social,,paint,2348
+art,I need more paper,social,,paper,8349
+sports,sports,noun,,sport,7010
+sports,soccer,noun,,football,35256
+sports,basketball,noun,,,10166
+sports,baseball,noun,,,8660
+sports,football,noun,,american football,39851
+sports,tennis,noun,,,10158
+sports,golf,noun,,,10160
+sports,volleyball,noun,,,10167
+sports,swimming,noun,,swim,24903
+sports,running,noun,,run,6465
+sports,walking,noun,,walk,6044
+sports,bowling,noun,,,10163
+sports,boxing,noun,,boxing,8981
+sports,hockey,noun,,hockey,10161
+sports,badminton,noun,,badminton,4969
+sports,ping pong,noun,,table tennis,10164
+sports,taekwondo,noun,,karate,21955
+sports,yoga,noun,,,9098
+sports,gymnastics,noun,,gymnast,3106
+sports,cycling,noun,,bicycle,9698
+sports,hiking,noun,,hike,6532
+sports,skiing,noun,,ski,8348
+sports,bicycle,noun,,,6935
+sports,ball,noun,,,3241
+sports,bat,noun,,bat,8501
+sports,net,noun,,net,2548
+sports,goal,noun,,goal,2535
+sports,team,noun,,,15264
+sports,Go team!,social,,team,39903
+sports,Good job,social,,good,6046
+sports,Let's play,social,,play,6537
+sports,Watch the game,social,I want to watch the game.,watch,6626
+learning,school,noun,,,32446
+learning,class,noun,,classroom,9815
+learning,student,noun,,,5899
+learning,homework,noun,,homework,11228
+learning,test,noun,,test,38462
+learning,book,noun,,,25191
+learning,notebook,noun,,,7142
+learning,pencil,noun,,,2440
+learning,pen,noun,,,10313
+learning,paper,noun,,,8349
+learning,backpack,noun,,rucksack,2475
+learning,desk,noun,,school desk,11302
+learning,lesson,noun,,lesson,40029
+learning,math,noun,,mathematics,32554
+learning,reading,noun,,read,7141
+learning,writing,noun,,write,2380
+learning,science,noun,,science,32542
+learning,history,noun,,history,32634
+learning,computer,noun,,,7190
+learning,library,noun,,,6063
+learning,grade,noun,,mark,-
+learning,study,verb,,study,6495
+learning,learn,verb,,,37810
+learning,college,noun,,university,15537
+learning,day program,noun,,school,32446
+learning,I have a question,social,,question,7217
+learning,I need help,social,,help,32648
+learning,I finished,social,,finish,28429
+learning,I'm working,social,,work,6624
+learning,I'm studying,social,,study,6495
+learning,I don't understand,social,,understand,11697
+learning,Please show me,social,,show,16823
+learning,Can you explain?,social,,explain,8579
+learning,Can I take a break?,social,,break,3299
+learning,I'm done,social,,finish,28429
+learning,I have a job,social,,job,16087
+learning,My job coach,social,,teacher,2457
+learning,I like my job,social,,job,16087
+jobs,doctor,noun,,,2467
+jobs,nurse,noun,,,6050
+jobs,teacher,noun,,,2457
+jobs,police officer,noun,,police,37367
+jobs,firefighter,noun,,firefighter,6066
+jobs,chef,noun,,chef,30526
+jobs,waiter,noun,,,11198
+jobs,cashier,noun,,cashier,3001
+jobs,janitor,noun,,cleaner,3238
+jobs,driver,noun,,,3019
+jobs,mechanic,noun,,mechanic,2921
+jobs,farmer,noun,,,2982
+jobs,construction worker,noun,,builder,2642
+jobs,electrician,noun,,electrician,2740
+jobs,plumber,noun,,plumber,3321
+jobs,carpenter,noun,,carpenter,2687
+jobs,barber,noun,,barber chair,35897
+jobs,hairdresser,noun,,,6588
+jobs,artist,noun,,painter,2834
+jobs,musician,noun,,musician,2890
+jobs,writer,noun,,writer,8565
+jobs,lawyer,noun,,lawyer,2636
+jobs,judge,noun,,judge,2957
+jobs,soldier,noun,,soldier,2797
+jobs,pilot,noun,,pilot,3370
+jobs,dentist,noun,,,2733
+jobs,scientist,noun,,scientist,8076
+jobs,engineer,noun,,engineer,2968
+jobs,programmer,noun,,computer,7190
+jobs,manager,noun,,manager,16041
+jobs,accountant,noun,,account,-
+jobs,I want a job,social,,job,16087
+jobs,I'm looking for work,social,,job,16087
+jobs,I like my work,social,,work,6624
+shopping,money,noun,,,4630
+shopping,cash,noun,,money,4630
+shopping,credit card,noun,,credit card,4751
+shopping,debit card,noun,,credit card,4751
+shopping,coins,noun,,coin,-
+shopping,dollar,noun,,dollar,5091
+shopping,cents,noun,,coin,-
+shopping,change,noun,,coin,-
+shopping,price,noun,,price,9874
+shopping,cost,noun,,price,9874
+shopping,expensive,adjective,,,4589
+shopping,cheap,adjective,,,4574
+shopping,sale,noun,,sale,39979
+shopping,discount,noun,,discount,5093
+shopping,coupon,noun,,voucher,-
+shopping,receipt,noun,,receipt,9184
+shopping,bag,noun,,bag,23849
+shopping,cart,noun,,trolley,5948
+shopping,basket,noun,,basket,3012
+shopping,cashier,noun,,,3001
+shopping,checkout,noun,,check,-
+shopping,store,noun,,shop,35695
+shopping,buy,verb,,,6457
+shopping,pay,verb,,,9014
+shopping,sell,verb,,,6652
+shopping,How much is it?,social,,price,9874
+shopping,I'd like to buy this,social,,buy,6457
+shopping,I need a bag,social,,bag,23849
+shopping,Can I pay by card?,social,,credit card,4751
+shopping,I'm just looking,social,,look,6564
+shopping,Keep the change,social,,coin,-
+shopping,Where is the checkout?,social,,check,-
+shopping,Do you have my size?,social,Do you have this in my size?,size,9923
+shopping,I want to return this,social,,return,6630
+shopping,It's too expensive,social,,expensive,4589
+shopping,Not enough money,social,I don't have enough money.,money,4630
+shopping,Help me find it,social,Can you help me find it?,help,6947
+shopping,I need a receipt,social,,receipt,9184
+travel,car,noun,,,2339
+travel,bus,noun,,,2262
+travel,train,noun,,,2603
+travel,subway,noun,,underground,2472
+travel,airplane,noun,,aeroplane,2264
+travel,taxi,noun,,,2580
+travel,ride share,noun,,taxi,2580
+travel,bicycle,noun,,,6935
+travel,motorcycle,noun,,,7166
+travel,truck,noun,,lorry,6956
+travel,boat,noun,,,6932
+travel,ship,noun,,,21421
+travel,van,noun,,,21878
+travel,paratransit van,noun,,van,21878
+travel,ticket,noun,,,29208
+travel,passport,noun,,,6171
+travel,ID card,noun,,identity card,5987
+travel,map,noun,,,5505
+travel,GPS,noun,,map,5505
+travel,road,noun,,,2302
+travel,highway,noun,,road,2302
+travel,traffic,noun,,traffic,2567
+travel,turn left,social,,left,9203
+travel,turn right,social,,right,9202
+travel,Are we there yet?,social,,arrive,16807
+travel,Where are we going?,social,,go,8142
+travel,How long will it take?,social,,time,28599
+travel,I feel carsick,social,,sick,7040
+travel,I need a ride,social,,car,2339
+travel,Please pick me up,social,,car,2339
+travel,"Stop here, please",social,,stop,7196
+travel,I'm lost,social,,lost,36295
+travel,Which bus is it?,social,,bus,2262
+travel,Where is the bus stop?,social,,bus stop,2499
+travel,I want to go home,social,,house,6964
+travel,Buckle up,social,,seat belt,5962
+animals,dog,noun,,,7202
+animals,cat,noun,,,7114
+animals,bird,noun,,,2490
+animals,fish,noun,,,2520
+animals,horse,noun,,,2294
+animals,cow,noun,,,2609
+animals,pig,noun,,,24972
+animals,sheep,noun,,,2489
+animals,chicken,noun,,,2403
+animals,duck,noun,,,28479
+animals,rabbit,noun,,,2351
+animals,mouse,noun,,,2546
+animals,turtle,noun,,tortoise,26503
+animals,frog,noun,,,28473
+animals,snake,noun,,,2568
+animals,lion,noun,,,25187
+animals,tiger,noun,,,2590
+animals,bear,noun,,,2488
+animals,elephant,noun,,,2372
+animals,monkey,noun,,,2477
+animals,giraffe,noun,,,2437
+animals,zebra,noun,,,2324
+animals,deer,noun,,,3263
+animals,wolf,noun,,,5892
+animals,fox,noun,,,2623
+animals,squirrel,noun,,,25815
+animals,owl,noun,,,2671
+animals,eagle,noun,,,2638
+animals,butterfly,noun,,,26200
+animals,bee,noun,,,24823
+animals,ant,noun,,,2425
+animals,spider,noun,,,2254
+animals,I like dogs,social,,dog,7202
+animals,Can I pet it?,social,,pet,35471
+animals,It's cute,social,,cute,11194
+animals,It's scary,social,,be afraid,39668
+nature,sun,noun,,,2798
+nature,moon,noun,,,2933
+nature,star,noun,,,2752
+nature,sky,noun,,,38270
+nature,cloud,noun,,,2883
+nature,rain,noun,,,3123
+nature,snow,noun,,,3135
+nature,wind,noun,,,23731
+nature,storm,noun,,stormy,2814
+nature,thunder,noun,,thunder,11389
+nature,lightning,noun,,lightning,34545
+nature,fog,noun,,,35049
+nature,rainbow,noun,,,2986
+nature,weather,noun,,,7223
+nature,temperature,noun,,temperature,34898
+nature,tree,noun,,,3057
+nature,flower,noun,,,7104
+nature,grass,noun,,,3113
+nature,leaf,noun,,,5077
+nature,plant,noun,,,3143
+nature,garden,noun,,,2974
+nature,forest,noun,,,2666
+nature,mountain,noun,,,2909
+nature,river,noun,,,2811
+nature,lake,noun,,,6022
+nature,ocean,noun,,sea,2925
+nature,beach,noun,,,30518
+nature,sand,noun,,,4565
+nature,rock,noun,,,6594
+nature,hill,noun,,,38728
+nature,It's raining,social,,rain,7148
+nature,It's hot,social,,hot,2300
+nature,It's cold,social,,cold,35557
+nature,It's windy,social,,wind,23731
+nature,It's sunny,social,,sun,2798
+nature,Take an umbrella,social,,umbrella,2500
+nature,It's a nice day,social,,sun,2798
+nature,Is it going to rain?,social,,rain,7148
+numbers,0,noun,zero,zero,2626
+numbers,1,noun,one,one,2627
+numbers,2,noun,two,two,2628
+numbers,3,noun,three,three,2629
+numbers,4,noun,four,four,2630
+numbers,5,noun,five,five,2631
+numbers,6,noun,six,six,2632
+numbers,7,noun,seven,seven,2633
+numbers,8,noun,eight,eight,2634
+numbers,9,noun,nine,nine,2635
+numbers,10,noun,ten,ten,7025
+numbers,11,noun,eleven,eleven,29260
+numbers,12,noun,twelve,twelve,29262
+numbers,13,noun,thirteen,thirteen,29264
+numbers,14,noun,fourteen,fourteen,29266
+numbers,15,noun,fifteen,fifteen,29268
+numbers,16,noun,sixteen,sixteen,29270
+numbers,17,noun,seventeen,seventeen,29272
+numbers,18,noun,eighteen,eighteen,29274
+numbers,19,noun,nineteen,nineteen,29276
+numbers,20,noun,twenty,twenty,29550
+numbers,30,noun,thirty,thirty,29298
+numbers,40,noun,forty,forty,29320
+numbers,50,noun,fifty,fifty,29342
+numbers,60,noun,sixty,sixty,29364
+numbers,70,noun,seventy,seventy,29388
+numbers,80,noun,eighty,eighty,29410
+numbers,90,noun,ninety,ninety,29430
+numbers,100,noun,one hundred,hundred,29256
+numbers,"1,000",noun,one thousand,one thousand,29258
+numbers,first,adjective,,first,32129
+numbers,second,adjective,,second,15539
+numbers,third,adjective,,third,15543
+numbers,half,noun,,half,19570
+numbers,quarter,noun,,quarter,5436
+numbers,plus,noun,,plus sign,3220
+numbers,minus,noun,,,-
+numbers,times,noun,,multiply,37318
+numbers,divided by,noun,,divide,27069
+numbers,equals,noun,,equal,4667
+numbers,add,verb,,,8026
+numbers,subtract,verb,,,5841
+numbers,count,verb,,,2714
+numbers,number,noun,,number,34771
+numbers,less,adjective,,,5512
+numbers,many,adjective,,,7168
+numbers,few,adjective,,,7209
+numbers,none,pronoun,,,11314
+numbers,pair,noun,,pair,32324
+numbers,dozen,noun,,twelve,29262
+numbers,double,noun,,double,16345
+numbers,total,noun,,total,-
+numbers,percent,noun,,percent,5093
+numbers,more,adjective,,,5508
+numbers,how many?,question,,many,7168
+colors,red,adjective,,,2808
+colors,orange,adjective,,,2888
+colors,yellow,adjective,,,2648
+colors,green,adjective,,,4887
+colors,blue,adjective,,,4869
+colors,purple,adjective,,,2907
+colors,pink,adjective,,,2807
+colors,brown,adjective,,,2923
+colors,black,adjective,,,2886
+colors,white,adjective,,,8043
+colors,gray,adjective,,grey,3340
+colors,gold,adjective,,,6161
+colors,silver,adjective,,,2827
+colors,beige,adjective,,brown,9093
+colors,navy,adjective,,blue,4869
+colors,light,adjective,,light,4679
+colors,dark,adjective,,dark,4710
+colors,bright,adjective,,brightness,8619
+colors,colorful,adjective,,colours,5968
+colors,circle,noun,,,4603
+colors,square,noun,,,4616
+colors,triangle,noun,,,2604
+colors,rectangle,noun,,,4731
+colors,oval,noun,,,4711
+colors,star,noun,,,4644
+colors,heart,noun,,,4613
+colors,diamond,noun,,rhombus,4734
+colors,cross,noun,,,3220
+colors,line,noun,,,7102
+colors,sphere,noun,,ball,3241
+colors,cube,noun,,cube,8308
+colors,arrow,noun,,,5471
+colors,stripes,noun,,stripe,4684
+colors,dots,noun,,spot,-
+colors,plaid,noun,,tartan,-
+colors,checkered,adjective,,chequered,35129
+colors,solid,adjective,,plain,-
+colors,my favorite color,social,,colour,7075
+technology,cell phone,noun,,mobile phone,25269
+technology,computer,noun,,,7190
+technology,laptop,noun,,laptop,7214
+technology,tablet,noun,,tablet,28099
+technology,keyboard,noun,,keyboard,2793
+technology,mouse,noun,,computer mouse,2820
+technology,screen,noun,,screen,2910
+technology,internet,noun,,,37366
+technology,Wi-Fi,noun,,wifi,35503
+technology,email,noun,,email,5432
+technology,text message,noun,,send a whatsapp message,37867
+technology,app,noun,,application,-
+technology,website,noun,,internet,37366
+technology,password,noun,,password,27691
+technology,charger,noun,,charger,27651
+technology,battery,noun,,battery,8320
+technology,headphones,noun,,,5915
+technology,camera,noun,,,24925
+technology,video call,noun,,video,8537
+technology,printer,noun,,printer,26138
+technology,speaker,noun,,speaker,8336
+technology,remote,noun,,remote control,11299
+technology,turn on,verb,,switch on,21818
+technology,turn off,verb,,switch off,27518
+technology,volume,noun,,,38216
+technology,settings,noun,,setting,9172
+technology,Please charge it,social,,charger,27651
+technology,It's not working,social,,broken,32388
+technology,The battery is low,social,,battery,8320
+technology,Can I use your phone?,social,,telephone,26479
+technology,Call my family,social,,telephone,26479
+technology,Take a picture,social,,camera,24925
+technology,Send a message,social,,send a whatsapp message,37867
+technology,Is the Wi-Fi on?,social,,wifi,35503
+technology,I need the password,social,,password,27691
+technology,Turn up the volume,social,,turn up the volume,6218
+technology,my AAC device,noun,my communication device,,-
+holidays,birthday,noun,,,37363
+holidays,party,noun,,,7099
+holidays,wedding,noun,,wedding,24887
+holidays,funeral,noun,,funeral,3195
+holidays,graduation,noun,,graduation,38043
+holidays,Christmas,noun,,,3134
+holidays,Easter,noun,,easter egg,32478
+holidays,Thanksgiving,noun,,turkey,2509
+holidays,Halloween,noun,,halloween,6951
+holidays,New Year,noun,,new year,5071
+holidays,Fourth of July,noun,,fireworks,5474
+holidays,Valentine's Day,noun,,st. valentine's day,19541
+holidays,Memorial Day,noun,,flag,5918
+holidays,Labor Day,noun,,work,6624
+holidays,Mother's Day,noun,,mother,31148
+holidays,Father's Day,noun,,father,2497
+holidays,Lunar New Year,noun,,new year,5071
+holidays,Chuseok,noun,,moon,2933
+holidays,Hanukkah,noun,,candle,6242
+holidays,Ramadan,noun,,moon,2933
+holidays,Eid,noun,,moon,2933
+holidays,Diwali,noun,,light,8619
+holidays,holiday,noun,,holidays,39446
+holidays,gift,noun,,present,25381
+holidays,card,noun,,card,17208
+holidays,Happy holidays,social,,holidays,7099
+holidays,Merry Christmas,social,,christmas,3134
+holidays,Happy New Year,social,,new year,5071
+holidays,Happy Thanksgiving,social,,turkey,2509
+holidays,Happy birthday,social,,birthday,37363
+holidays,I voted,social,,vote,6631
+holidays,I want to vote,social,,vote,6631
+safety,Stop. Don't touch me,social,,stop,7196
+safety,Stop that,social,,stop,7196
+safety,Leave me alone,social,,alone,10213
+safety,Don't do that,social,,no,5526
+safety,I don't want to,social,,no,5526
+safety,I said no,social,,no,5526
+safety,I want to choose,social,,choose,11694
+safety,It's my choice,social,,choose,11694
+safety,I need privacy,social,,private,22637
+safety,Please knock first,social,,knock,4687
+safety,I want to go home,social,,house,6964
+safety,Someone hurt me,social,,hurt,30620
+safety,Someone touched me,social,,touch,3293
+safety,I feel unsafe,social,,danger,25315
+safety,I'm scared,social,,be afraid,39668
+safety,I need help now,social,,help,32648
+safety,Call 911,social,,emergency phone,37501
+safety,Call my caregiver,social,,telephone,26479
+safety,Call my family,social,,telephone,26479
+safety,Get a doctor,social,,doctor,2467
+safety,Get the police,social,,police,37367
+safety,Fire!,social,,fire,4654
+safety,I'm lost,social,,lost,36295
+safety,I'm hurt,social,,hurt,30620
+safety,I can't breathe,social,,breathe,34409
+safety,I'm choking,social,,choke,11167
+safety,I fell,social,,fall,6067
+safety,I'm having a seizure,social,,seizure,-
+safety,I need my medicine,social,,medicine,8163
+safety,I'm allergic,social,,allergy,5372
+safety,I want to tell someone,social,,talk,6517
+safety,I need someone I trust,social,,trust,36694
+safety,Please believe me,social,,believe,-
+safety,That's private,social,,private,22637
+safety,Ask me first,social,,ask,9840
+safety,Don't yell at me,social,,shout,6552
+safety,Don't hit me,social,,hit,8999
+safety,My money is missing,social,,money,4630
+safety,I don't like that,social,,dislike,7179
+safety,I need an advocate,social,,help,32648
+safety,danger,noun,,,25315
+safety,poison,noun,,poison,8248
+safety,smoke,noun,,smoke,6529
+safety,electricity,noun,,electricity,24798
+safety,sharp,adjective,,sharp,5362
+safety,I need an interpreter,social,I need a sign language interpreter.,,24619

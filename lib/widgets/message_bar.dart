@@ -1,0 +1,149 @@
+import 'package:flutter/material.dart';
+
+import '../models/aac_models.dart';
+import '../state/message_controller.dart';
+import 'aac_grid_button.dart';
+import 'app_colors.dart';
+import 'control_button.dart';
+
+/// Shows the message being built, with buttons to fix it and say it.
+class MessageBar extends StatelessWidget {
+  static const height = 92.0;
+  static const wordWidth = 84.0;
+  static const buttonWidth = 84.0;
+
+  final MessageController message;
+  final VoidCallback onDeleteLast;
+  final VoidCallback onClear;
+  final VoidCallback onSpeak;
+
+  const MessageBar({
+    super.key,
+    required this.message,
+    required this.onDeleteLast,
+    required this.onClear,
+    required this.onSpeak,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: height,
+      child: ListenableBuilder(
+        listenable: message,
+        builder: (context, _) => Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 5,
+          children: [
+            Expanded(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: AppColors.paper,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 4,
+                  ),
+                  child: message.isEmpty ? _placeholder() : _words(),
+                ),
+              ),
+            ),
+            SizedBox(
+              width: buttonWidth,
+              child: ControlButton(
+                Icons.backspace_rounded,
+                'Undo word',
+                onTap: message.isEmpty ? null : onDeleteLast,
+              ),
+            ),
+            SizedBox(
+              width: buttonWidth,
+              child: ControlButton(
+                Icons.delete_rounded,
+                'Clear',
+                onTap: message.isEmpty ? null : onClear,
+              ),
+            ),
+            SizedBox(
+              width: buttonWidth,
+              child: ControlButton(
+                Icons.volume_up_rounded,
+                'Speak',
+                color: AppColors.speak,
+                onTap: message.isEmpty ? null : onSpeak,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _placeholder() {
+    return const Align(
+      alignment: Alignment.centerLeft,
+      child: Padding(
+        padding: EdgeInsets.only(left: 8),
+        child: Text(
+          'Your message goes here',
+          style: TextStyle(color: AppColors.quietText, fontSize: 18),
+        ),
+      ),
+    );
+  }
+
+  Widget _words() => _MessageWords(message.buttons);
+}
+
+/// The picked words, scrolled so the newest one is always visible.
+class _MessageWords extends StatefulWidget {
+  final List<AACButton> buttons;
+
+  const _MessageWords(this.buttons);
+
+  @override
+  State<_MessageWords> createState() => _MessageWordsState();
+}
+
+class _MessageWordsState extends State<_MessageWords> {
+  final ScrollController _scroll = ScrollController();
+
+  @override
+  void didUpdateWidget(_MessageWords old) {
+    super.didUpdateWidget(old);
+    if (widget.buttons.length <= old.buttons.length) return;
+    // In case the person had scrolled back to check the start.
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: SingleChildScrollView(
+        controller: _scroll,
+        scrollDirection: Axis.horizontal,
+        // Reversed so position 0 is the end, where new words appear.
+        reverse: true,
+        child: Row(
+          children: [
+            for (final button in widget.buttons)
+              Container(
+                width: MessageBar.wordWidth,
+                padding: const EdgeInsets.only(right: 4),
+                child: AACTile(button, plain: true),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

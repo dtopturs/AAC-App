@@ -1,83 +1,163 @@
 import 'package:flutter/material.dart';
 
-class AACGridButton extends StatefulWidget {
-  final String label;
-  final String? imagePath;
-  final VoidCallback onTap;
-  final GlobalKey? buttonKey;
+import '../models/aac_models.dart';
+import 'app_colors.dart';
+import 'picture_view.dart';
 
-  const AACGridButton({
+/// How a button looks: its picture above its word, or just its word.
+class AACTile extends StatelessWidget {
+  final AACButton button;
+  final double fontSize;
+
+  /// Without a background, for words already in the message.
+  final bool plain;
+
+  const AACTile(
+    this.button, {
     super.key,
-    required this.label,
-    this.imagePath,
-    required this.onTap,
-    this.buttonKey,
+    this.fontSize = 14,
+    this.plain = false,
   });
+
+  bool get _isFolder => button.action == ButtonAction.openFolder;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = button.color;
+    final content = Padding(
+      padding: EdgeInsets.fromLTRB(3, _isFolder ? 7 : 4, 3, 2),
+      child: button.picture == null
+          ? Center(child: _label(fontSize * 1.6))
+          : LayoutBuilder(
+              builder: (context, constraints) {
+                // Large text settings grow the word, but always leave most of
+                // the tile to the picture.
+                final wanted =
+                    MediaQuery.textScalerOf(context).scale(fontSize) * 1.4;
+                final most = constraints.maxHeight * 0.4;
+                return Column(
+                  children: [
+                    Expanded(child: PictureView(button.picture)),
+                    SizedBox(
+                      height: wanted < most ? wanted : most,
+                      child: _label(fontSize),
+                    ),
+                  ],
+                );
+              },
+            ),
+    );
+    if (plain) return content;
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        color: color != null
+            ? Color(color)
+            : _isFolder
+            ? AppColors.paper
+            : AppColors.forWordType(button.wordType),
+        shape: _isFolder
+            ? const _FolderShape()
+            : RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+      ),
+      child: content,
+    );
+  }
+
+  /// Long labels shrink to fit rather than being cut off.
+  Widget _label(double size) {
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Text(
+        _isFolder ? button.label.en.toUpperCase() : button.label.en,
+        semanticsLabel: button.label.en,
+        maxLines: 1,
+        style: TextStyle(
+          fontSize: _isFolder ? size * 0.88 : size,
+          fontWeight: _isFolder ? FontWeight.w600 : FontWeight.w500,
+          color: AppColors.text,
+        ),
+      ),
+    );
+  }
+}
+
+/// A paper folder: a rectangle with a tab on its top left.
+class _FolderShape extends ShapeBorder {
+  static const _tabHeight = 5.0;
+  static const _radius = Radius.circular(5);
+
+  const _FolderShape();
+
+  @override
+  EdgeInsetsGeometry get dimensions => EdgeInsets.zero;
+
+  @override
+  Path getOuterPath(Rect rect, {TextDirection? textDirection}) {
+    final tabEnd = rect.left + rect.width * 0.42;
+    final body = RRect.fromRectAndCorners(
+      Rect.fromLTRB(rect.left, rect.top + _tabHeight, rect.right, rect.bottom),
+      topRight: _radius,
+      bottomLeft: _radius,
+      bottomRight: _radius,
+    );
+    final tab = Path()
+      ..moveTo(rect.left, rect.top + _tabHeight + 1)
+      ..lineTo(rect.left, rect.top + _radius.y)
+      ..arcToPoint(Offset(rect.left + _radius.x, rect.top), radius: _radius)
+      ..lineTo(tabEnd, rect.top)
+      ..lineTo(tabEnd + _tabHeight, rect.top + _tabHeight + 1)
+      ..close();
+    return Path.combine(PathOperation.union, Path()..addRRect(body), tab);
+  }
+
+  @override
+  Path getInnerPath(Rect rect, {TextDirection? textDirection}) =>
+      getOuterPath(rect, textDirection: textDirection);
+
+  @override
+  void paint(Canvas canvas, Rect rect, {TextDirection? textDirection}) {}
+
+  @override
+  ShapeBorder scale(double t) => this;
+}
+
+/// A button on the board.
+class AACGridButton extends StatefulWidget {
+  final AACButton button;
+
+  /// Called with where this button is on the screen.
+  final ValueChanged<Rect> onTap;
+
+  const AACGridButton({super.key, required this.button, required this.onTap});
 
   @override
   State<AACGridButton> createState() => _AACGridButtonState();
 }
 
 class _AACGridButtonState extends State<AACGridButton> {
-  double scale = 1.0;
+  bool _pressed = false;
 
-  Future<void> _handleTap() async {
-    setState(() => scale = 0.93);
-    await Future.delayed(const Duration(milliseconds: 70));
-    if (!mounted) return;
-    setState(() => scale = 1.0);
-    widget.onTap();
+  void _setPressed(bool pressed) => setState(() => _pressed = pressed);
+
+  void _handleTap() {
+    final box = context.findRenderObject() as RenderBox;
+    widget.onTap(box.localToGlobal(Offset.zero) & box.size);
   }
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: _handleTap,
-      child: AnimatedScale(
-        scale: scale,
-        duration: const Duration(milliseconds: 110),
-        curve: Curves.easeOut,
-        child: Container(
-          key: widget.buttonKey,
-          decoration: BoxDecoration(
-            color: const Color(0xFFF3EDE4), // warm cream
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFFD9D0C3), width: 1.3),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.07),
-                blurRadius: 5,
-                offset: const Offset(0, 2),
-              ),
-            ],
-          ),
-          padding: const EdgeInsets.all(5),
-          child: Column(
-            children: [
-              Expanded(
-                child: widget.imagePath != null
-                    ? Image.asset(
-                        widget.imagePath!,
-                        fit: BoxFit.contain,
-                        errorBuilder: (_, _, _) =>
-                            const Icon(Icons.image_not_supported, size: 22),
-                      )
-                    : const Icon(Icons.image_not_supported, size: 22),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                widget.label,
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF3A342C),
-                ),
-              ),
-            ],
-          ),
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        onTapDown: (_) => _setPressed(true),
+        onTapUp: (_) => _setPressed(false),
+        onTapCancel: () => _setPressed(false),
+        onTap: _handleTap,
+        child: AnimatedScale(
+          scale: _pressed ? 0.93 : 1,
+          duration: const Duration(milliseconds: 110),
+          curve: Curves.easeOut,
+          child: AACTile(widget.button),
         ),
       ),
     );

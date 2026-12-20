@@ -1,0 +1,58 @@
+import 'dart:convert';
+
+import 'package:flutter_application_1/models/aac_models.dart';
+import 'package:flutter_application_1/models/settings.dart';
+import 'package:flutter_application_1/state/phrases_controller.dart';
+import 'package:flutter_application_1/state/settings_controller.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+void main() {
+  setUp(() {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
+  });
+
+  test('every setting survives saving', () {
+    const changed = Settings(
+      voice: VoiceChoice('v', 'en-GB'),
+      speed: 1.1,
+      pitch: 0.9,
+      speakEachWord: false,
+      newMessageAfterSpeaking: true,
+      showCoreWords: false,
+      animateWords: false,
+      barOnRight: false,
+    );
+    final json = jsonEncode(changed.toJson());
+    final loaded = Settings.fromJson(jsonDecode(json) as Map<String, dynamic>);
+    expect(jsonEncode(loaded.toJson()), json);
+    expect(loaded.copyWith(voice: () => null).voice, isNull);
+  });
+
+  test('missing and impossible values fall back safely', () {
+    expect(Settings.fromJson({}).toJson(), const Settings().toJson());
+    expect(Settings.fromJson({'speed': 99}).speed, Settings.maxSpeed);
+  });
+
+  test(
+    'damaged settings and phrases are kept, and the app still opens',
+    () async {
+      final prefs = SharedPreferencesAsync();
+      await prefs.setString('aac_settings', '{broken');
+      await prefs.setString('aac_phrases', '{"not": "a list"}');
+      final settings = SettingsController();
+      final phrases = PhrasesController();
+      await settings.load();
+      await phrases.load();
+      expect(settings.value.toJson(), const Settings().toJson());
+      expect(phrases.phrases, isEmpty);
+      expect(await prefs.getString('aac_settings_damaged'), '{broken');
+
+      await phrases.add([const AACButton(id: 'a', label: LocalizedText('hi'))]);
+      expect(await prefs.getString('aac_phrases_damaged'), '{"not": "a list"}');
+    },
+  );
+}
