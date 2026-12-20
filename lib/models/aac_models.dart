@@ -50,6 +50,13 @@ class PictureRef {
 
   const PictureRef(this.source, this.id);
 
+  @override
+  bool operator ==(Object other) =>
+      other is PictureRef && other.source == source && other.id == id;
+
+  @override
+  int get hashCode => Object.hash(source, id);
+
   factory PictureRef.fromJson(Map<String, dynamic> json) => PictureRef(
     PictureSource.values.byName(json['source'] as String),
     json['id'] as String,

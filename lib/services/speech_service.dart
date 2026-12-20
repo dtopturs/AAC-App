@@ -37,8 +37,15 @@ class SpeechService {
   /// then is about an older one.
   Completer<bool>? _starting;
 
+  /// Completes when the newest message has been said to its end.
+  Completer<void>? _saying;
+
   SpeechService([this._settings = Settings.new]) {
     _tts.setStartHandler(() => _report(true));
+    _tts.setCompletionHandler(() {
+      final saying = _saying;
+      if (saying != null && !saying.isCompleted) saying.complete();
+    });
     _tts.setErrorHandler((error) {
       // Browsers report being interrupted by the next message as an error.
       if (error == 'canceled' || error == 'interrupted') return;
@@ -73,6 +80,13 @@ class SpeechService {
     final second = await _try(text, attempt);
     if (turn != _turn) return SpeechResult.replaced;
     return second ? attempt.result : SpeechResult.failed;
+  }
+
+  /// Waits until [text], the message just spoken, has been said to its end.
+  Future<void> finished(String text) async {
+    // Long enough for slow speech, in case the end is never reported.
+    final longest = Duration(seconds: 4, milliseconds: 250 * text.length);
+    await _saying?.future.timeout(longest, onTimeout: () {});
   }
 
   Future<void> stop() async {
@@ -118,6 +132,7 @@ class SpeechService {
     if (attempt.turn != _turn) return false;
 
     final starting = _starting = Completer<bool>();
+    _saying = Completer<void>();
     final answer = await _tts.speak(text);
     // Browsers don't reliably say when sound starts, only when it fails.
     if (kIsWeb) return true;
@@ -128,6 +143,9 @@ class SpeechService {
   void _abandon() {
     _report(false);
     _starting = null;
+    final saying = _saying;
+    if (saying != null && !saying.isCompleted) saying.complete();
+    _saying = null;
   }
 
   void _report(bool started) {

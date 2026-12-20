@@ -33,6 +33,15 @@ void main() {
     expect(loaded.copyWith(voice: () => null).voice, isNull);
   });
 
+  test('a passcode is remembered without storing its digits', () {
+    final saved = jsonEncode(Settings(passcode: Passcode('4821')).toJson());
+    expect(saved, isNot(contains('4821')));
+    final loaded = Settings.fromJson(jsonDecode(saved) as Map<String, dynamic>);
+    expect(loaded.passcode!.matches('4821'), isTrue);
+    expect(loaded.passcode!.matches('4822'), isFalse);
+    expect(loaded.copyWith(passcode: () => null).passcode, isNull);
+  });
+
   test('missing and impossible values fall back safely', () {
     expect(Settings.fromJson({}).toJson(), const Settings().toJson());
     expect(Settings.fromJson({'speed': 99}).speed, Settings.maxSpeed);

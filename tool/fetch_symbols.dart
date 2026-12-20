@@ -7,7 +7,8 @@
 //    there to change a picture, or "-" for a tile with no picture.
 // 2. Downloads the pictures that are missing into assets/symbols.
 // 3. Writes assets/vocab/starter.json.
-// 4. Writes build/picture_review.html, for checking the pictures by eye.
+// 4. Writes assets/vocab/symbols.json, the list the app searches for pictures.
+// 5. Writes build/picture_review.html, for checking the pictures by eye.
 //
 // Pictures are by Sergio Palao for ARASAAC (https://arasaac.org), owned by the
 // Government of Aragon, under CC BY-NC-SA: non-commercial use only.
@@ -63,6 +64,7 @@ Future<void> main() async {
     for (final row in [...words, ...pages])
       if (row['arasaac'] != _noPicture && row['id'] != 'home') row['arasaac']!,
   });
+  await _writeSearchList();
   _writeReviewPage(pages, words, symbols);
 
   final missing = words.where((row) => row['arasaac'] == _noPicture);
@@ -128,15 +130,18 @@ class _Symbols {
   }
 }
 
-Future<_Symbols> _loadSymbols() async {
-  final cache = File('build/arasaac_en.json');
+Future<_Symbols> _loadSymbols() async => _Symbols(await _loadPictograms('en'));
+
+Future<List<Map<String, dynamic>>> _loadPictograms(String language) async {
+  final cache = File('build/arasaac_$language.json');
   if (!cache.existsSync()) {
     cache.parent.createSync(recursive: true);
     cache.writeAsBytesSync(
-      await _download('https://api.arasaac.org/v1/pictograms/all/en'),
+      await _download('https://api.arasaac.org/v1/pictograms/all/$language'),
     );
   }
-  return _Symbols(jsonDecode(cache.readAsStringSync()) as List<dynamic>);
+  return (jsonDecode(cache.readAsStringSync()) as List<dynamic>)
+      .cast<Map<String, dynamic>>();
 }
 
 // ── Building the vocabulary ─────────────────────────────────────────────────
@@ -256,6 +261,31 @@ Future<List<int>> _download(String url) async {
     }
   }
 }
+
+/// One entry per picture: its number, English words, then Korean words.
+Future<void> _writeSearchList() async {
+  final korean = {
+    for (final pictogram in await _loadPictograms('ko'))
+      pictogram['_id']: _keywords(pictogram),
+  };
+  File('assets/vocab/symbols.json').writeAsStringSync(
+    jsonEncode([
+      for (final pictogram in await _loadPictograms('en'))
+        if (_keywords(pictogram).isNotEmpty)
+          [
+            pictogram['_id'],
+            _keywords(pictogram).join('|'),
+            (korean[pictogram['_id']] ?? const {}).join('|'),
+          ],
+    ]),
+  );
+}
+
+Set<String> _keywords(Map<String, dynamic> pictogram) => {
+  for (final keyword in pictogram['keywords'] as List<dynamic>)
+    if (keyword['keyword'] case final String word when word.trim().isNotEmpty)
+      word.trim().replaceAll('|', ' '),
+};
 
 // ── Review page ─────────────────────────────────────────────────────────────
 

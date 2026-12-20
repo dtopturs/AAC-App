@@ -1,3 +1,8 @@
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:crypto/crypto.dart';
+
 /// One of the device's voices.
 class VoiceChoice {
   final String name;
@@ -11,6 +16,30 @@ class VoiceChoice {
 
   @override
   int get hashCode => Object.hash(name, locale);
+}
+
+/// Keeps settings and editing from being opened by accident. The digits
+/// themselves are never stored.
+class Passcode {
+  static const length = 4;
+
+  final String _salt;
+  final String _hash;
+
+  const Passcode._(this._salt, this._hash);
+
+  factory Passcode(String digits) {
+    final random = Random.secure();
+    final salt = base64Encode([
+      for (var i = 0; i < 16; i++) random.nextInt(256),
+    ]);
+    return Passcode._(salt, _digest(salt, digits));
+  }
+
+  bool matches(String digits) => _digest(_salt, digits) == _hash;
+
+  static String _digest(String salt, String digits) =>
+      sha256.convert(utf8.encode('$salt$digits')).toString();
 }
 
 /// How the app talks and looks.
@@ -36,6 +65,9 @@ class Settings {
   final bool animateWords;
   final bool barOnRight;
 
+  /// Null means settings and editing open without one.
+  final Passcode? passcode;
+
   const Settings({
     this.voice,
     this.speed = 0.7,
@@ -45,6 +77,7 @@ class Settings {
     this.showCoreWords = true,
     this.animateWords = true,
     this.barOnRight = true,
+    this.passcode,
   });
 
   factory Settings.fromJson(Map<String, dynamic> json) {
@@ -68,6 +101,13 @@ class Settings {
       showCoreWords: json['showCoreWords'] as bool? ?? defaults.showCoreWords,
       animateWords: json['animateWords'] as bool? ?? defaults.animateWords,
       barOnRight: json['barOnRight'] as bool? ?? defaults.barOnRight,
+      passcode: switch (json['passcode']) {
+        {'salt': final String salt, 'hash': final String hash} => Passcode._(
+          salt,
+          hash,
+        ),
+        _ => null,
+      },
     );
   }
 
@@ -81,6 +121,8 @@ class Settings {
     'showCoreWords': showCoreWords,
     'animateWords': animateWords,
     'barOnRight': barOnRight,
+    if (passcode != null)
+      'passcode': {'salt': passcode!._salt, 'hash': passcode!._hash},
   };
 
   Settings copyWith({
@@ -92,6 +134,7 @@ class Settings {
     bool? showCoreWords,
     bool? animateWords,
     bool? barOnRight,
+    Passcode? Function()? passcode,
   }) {
     return Settings(
       voice: voice == null ? this.voice : voice(),
@@ -103,6 +146,7 @@ class Settings {
       showCoreWords: showCoreWords ?? this.showCoreWords,
       animateWords: animateWords ?? this.animateWords,
       barOnRight: barOnRight ?? this.barOnRight,
+      passcode: passcode == null ? this.passcode : passcode(),
     );
   }
 }

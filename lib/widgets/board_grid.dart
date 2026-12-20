@@ -1,7 +1,17 @@
 import 'package:flutter/material.dart';
 
 import '../models/aac_models.dart';
+import '../models/board_editing.dart';
 import 'aac_grid_button.dart';
+import 'app_colors.dart';
+
+/// What happens on the board while it is being edited.
+class BoardEditor {
+  final ValueChanged<Slot> onEdit;
+  final void Function(Slot from, Slot to) onMove;
+
+  const BoardEditor({required this.onEdit, required this.onMove});
+}
 
 /// All the buttons of one page, sized to fill the space exactly.
 class BoardGrid extends StatelessWidget {
@@ -14,11 +24,15 @@ class BoardGrid extends StatelessWidget {
   final List<AACButton> coreWords;
   final void Function(AACButton button, Rect position) onTap;
 
+  /// Not null while the board is being edited.
+  final BoardEditor? editor;
+
   const BoardGrid({
     super.key,
     required this.page,
     this.coreWords = const [],
     required this.onTap,
+    this.editor,
   });
 
   @override
@@ -43,14 +57,16 @@ class BoardGrid extends StatelessWidget {
         spacing: _spacing,
         children: [
           if (coreWords.isNotEmpty) ...[
-            Expanded(child: _row(coreWords)),
+            Expanded(
+              child: _row([for (final word in coreWords) _button(word)]),
+            ),
             const SizedBox(height: 2),
           ],
           for (var row = 0; row < page.rows; row++)
             Expanded(
               child: _row([
                 for (var column = 0; column < page.columns; column++)
-                  page.buttonAt(row, column),
+                  _slot(row, column),
               ]),
             ),
         ],
@@ -58,20 +74,125 @@ class BoardGrid extends StatelessWidget {
     );
   }
 
-  Widget _row(List<AACButton?> buttons) {
+  Widget _row(List<Widget> slots) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: _spacing,
-      children: [for (final button in buttons) Expanded(child: _slot(button))],
+      children: [for (final slot in slots) Expanded(child: slot)],
     );
   }
 
-  Widget _slot(AACButton? button) {
+  Widget _slot(int row, int column) {
+    final button = page.buttonAt(row, column);
+    final editor = this.editor;
+    if (editor != null) {
+      return _EditableSlot(
+        slot: (row: row, column: column),
+        button: button,
+        editor: editor,
+      );
+    }
     if (button == null || button.hidden) return const SizedBox.shrink();
+    return _button(button);
+  }
+
+  Widget _button(AACButton button) {
     return AACGridButton(
       key: ValueKey(button.id),
       button: button,
       onTap: (position) => onTap(button, position),
+    );
+  }
+}
+
+/// A place on the board that can be tapped to change it, or dragged to move it.
+class _EditableSlot extends StatelessWidget {
+  final Slot slot;
+  final AACButton? button;
+  final BoardEditor editor;
+
+  const _EditableSlot({
+    required this.slot,
+    required this.button,
+    required this.editor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return DragTarget<Slot>(
+      onWillAcceptWithDetails: (details) => details.data != slot,
+      onAcceptWithDetails: (details) => editor.onMove(details.data, slot),
+      builder: (context, candidates, _) {
+        final content = _content();
+        final isTarget = candidates.isNotEmpty;
+        return DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(5),
+            border: isTarget
+                ? Border.all(color: AppColors.highlight, width: 4)
+                : null,
+          ),
+          child: content,
+        );
+      },
+    );
+  }
+
+  Widget _content() {
+    final button = this.button;
+    if (button == null) {
+      return Semantics(
+        button: true,
+        label: 'Empty, row ${slot.row + 1}, column ${slot.column + 1}',
+        child: Material(
+          color: Colors.white10,
+          borderRadius: BorderRadius.circular(5),
+          child: InkWell(
+            onTap: () => editor.onEdit(slot),
+            child: const Center(
+              child: Icon(Icons.add_rounded, color: Colors.white54),
+            ),
+          ),
+        ),
+      );
+    }
+    final tile = Stack(
+      fit: StackFit.expand,
+      children: [
+        Opacity(opacity: button.hidden ? 0.35 : 1, child: AACTile(button)),
+        Align(
+          alignment: Alignment.topRight,
+          child: Icon(
+            button.hidden ? Icons.visibility_off_rounded : Icons.edit_rounded,
+            size: 16,
+            color: AppColors.text,
+          ),
+        ),
+      ],
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) => LongPressDraggable<Slot>(
+        data: slot,
+        delay: const Duration(milliseconds: 300),
+        feedback: SizedBox.fromSize(
+          size: constraints.biggest,
+          child: Material(
+            color: Colors.transparent,
+            child: Opacity(opacity: 0.9, child: AACTile(button)),
+          ),
+        ),
+        childWhenDragging: Opacity(opacity: 0.25, child: tile),
+        child: Semantics(
+          button: true,
+          hint: 'Change this button',
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: () => editor.onEdit(slot),
+            child: tile,
+          ),
+        ),
+      ),
     );
   }
 }

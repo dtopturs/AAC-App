@@ -75,12 +75,18 @@ Vocabulary _fromVersion1(Map<String, dynamic> data) {
 
 /// Brings boards saved by an earlier version of the app up to date with
 /// [starter], without touching anything the user could have changed.
-Vocabulary updateSavedBoards(Vocabulary saved, Vocabulary starter) {
+///
+/// [hasPicture] tells whether the ARASAAC picture with an id can be shown.
+Vocabulary updateSavedBoards(
+  Vocabulary saved,
+  Vocabulary starter, {
+  bool Function(String id)? hasPicture,
+}) {
   final updated = restoreMissingPages(
-    replaceOldPictures(saved, starter),
+    replaceOldPictures(saved, starter, hasPicture: hasPicture),
     starter,
   );
-  // The core words can't be edited yet, so none means the boards were saved
+  // The last core word can't be removed, so none means the boards were saved
   // before this feature existed.
   return updated.frozenRow.isEmpty
       ? updated.copyWith(frozenRow: _findCoreWords(updated, starter))
@@ -106,7 +112,11 @@ List<String> _findCoreWords(Vocabulary saved, Vocabulary starter) {
 
 /// Gives buttons whose picture is no longer included in the app the picture
 /// [starter] has for the same button, or for the same word.
-Vocabulary replaceOldPictures(Vocabulary saved, Vocabulary starter) {
+Vocabulary replaceOldPictures(
+  Vocabulary saved,
+  Vocabulary starter, {
+  bool Function(String id)? hasPicture,
+}) {
   final starterButtons = {
     for (final page in starter.pages.values) ...page.buttons,
   };
@@ -116,7 +126,9 @@ Vocabulary replaceOldPictures(Vocabulary saved, Vocabulary starter) {
   };
   bool isOld(AACButton button) => switch (button.picture?.source) {
     PictureSource.asset => true,
-    PictureSource.arasaac => !included.contains(button.picture!.id),
+    PictureSource.arasaac => !(hasPicture ?? included.contains)(
+      button.picture!.id,
+    ),
     PictureSource.photo || null => false,
   };
   if (!saved.pages.values.any((page) => page.buttons.values.any(isOld))) {

@@ -10,11 +10,11 @@ class SideBar extends StatelessWidget {
   final VoidCallback? onHome;
   final VoidCallback? onBack;
   final bool phrasesOpen;
-  final VoidCallback onPhrases;
+  final VoidCallback? onPhrases;
   final bool alertPlaying;
   final VoidCallback onAlert;
-  final VoidCallback onSettingsTap;
-  final VoidCallback onSettingsHold;
+  final VoidCallback? onSettingsTap;
+  final VoidCallback? onSettingsHold;
 
   const SideBar({
     super.key,

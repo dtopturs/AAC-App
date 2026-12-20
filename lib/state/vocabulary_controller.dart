@@ -14,6 +14,10 @@ class VocabularyController extends ChangeNotifier {
   String _currentPageId;
   final List<String> _history = [];
 
+  /// Earlier versions of the boards, newest last.
+  final List<Vocabulary> _undo = [];
+  static const _maxUndo = 20;
+
   /// The last storage operation. Each one waits for the one before it.
   Future<void> _lastWrite = Future.value();
 
@@ -64,16 +68,35 @@ class VocabularyController extends ChangeNotifier {
     notifyListeners();
   }
 
+  bool get canUndo => _undo.isNotEmpty;
+
   /// Shows the change right away. The future fails if it couldn't be saved.
-  Future<void> updatePage(BoardPage page) {
-    final updated = _vocabulary.withPage(page);
+  Future<void> change(Vocabulary updated) {
+    _undo.add(_vocabulary);
+    if (_undo.length > _maxUndo) _undo.removeAt(0);
+    return _show(updated);
+  }
+
+  /// Takes back the last change.
+  Future<void> undo() async {
+    if (_undo.isNotEmpty) await _show(_undo.removeLast());
+  }
+
+  Future<void> _show(Vocabulary updated) {
     _vocabulary = updated;
+    _history.removeWhere((id) => !updated.pages.containsKey(id));
+    if (!updated.pages.containsKey(_currentPageId)) {
+      _currentPageId = _history.isEmpty
+          ? updated.homePageId
+          : _history.removeLast();
+    }
     notifyListeners();
     return _write(() => _store.save(updated));
   }
 
   Future<void> resetToStarter() async {
     await _write(_store.clear);
+    _undo.clear();
     _vocabulary = _starter;
     goHome();
   }

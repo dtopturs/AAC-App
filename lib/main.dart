@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -9,8 +10,11 @@ import 'models/aac_models.dart';
 import 'screens/talk_screen.dart';
 import 'services/alert_service.dart';
 import 'services/board_store.dart';
+import 'services/clip_player.dart';
 import 'services/file_board_store.dart';
+import 'services/media_library.dart';
 import 'services/speech_service.dart';
+import 'services/talker.dart';
 import 'services/vocabulary_format.dart';
 import 'state/message_controller.dart';
 import 'state/phrases_controller.dart';
@@ -22,7 +26,9 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   PaintingBinding.instance.imageCache.maximumSizeBytes = 50 << 20;
 
-  final store = await _openStore();
+  final folder = kIsWeb ? null : await getApplicationSupportDirectory();
+  final media = MediaLibrary.instance = await MediaLibrary.open(folder);
+  final store = _openStore(folder);
   final starter = await loadStarterVocabulary();
   final boards = await _loadBoards(store);
   final saved = boards.vocabulary;
@@ -34,7 +40,9 @@ Future<void> main() async {
     AACApp(
       store: store,
       starter: starter,
-      saved: saved == null ? null : updateSavedBoards(saved, starter),
+      saved: saved == null
+          ? null
+          : updateSavedBoards(saved, starter, hasPicture: media.hasSymbol),
       boardsDamaged: boards.damaged,
       settings: settings,
       phrases: phrases,
@@ -53,13 +61,11 @@ Future<LoadedBoards> _loadBoards(BoardStore store) async {
   }
 }
 
-Future<BoardStore> _openStore() async {
+BoardStore _openStore(Directory? folder) {
   final preferences = PrefsBoardStore();
-  if (kIsWeb) return preferences;
-  return FileBoardStore(
-    await getApplicationSupportDirectory(),
-    legacy: preferences,
-  );
+  return folder == null
+      ? preferences
+      : FileBoardStore(folder, legacy: preferences);
 }
 
 /// The vocabulary that ships with the app.
@@ -99,11 +105,15 @@ class _AACAppState extends State<AACApp> {
     saved: widget.saved,
   );
   final _message = MessageController();
-  late final _speech = SpeechService(() => widget.settings.value);
+  late final _talker = Talker(
+    SpeechService(() => widget.settings.value),
+    ClipPlayer(),
+  );
 
   @override
   void dispose() {
-    _speech.stop();
+    _talker.stop();
+    _talker.clips.dispose();
     _message.dispose();
     _vocabulary.dispose();
     super.dispose();
@@ -120,7 +130,7 @@ class _AACAppState extends State<AACApp> {
         message: _message,
         settings: widget.settings,
         phrases: widget.phrases,
-        speech: _speech,
+        talker: _talker,
         alert: widget.alert,
         boardsDamaged: widget.boardsDamaged,
       ),

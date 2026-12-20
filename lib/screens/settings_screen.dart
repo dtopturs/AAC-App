@@ -5,22 +5,24 @@ import '../services/speech_service.dart';
 import '../state/settings_controller.dart';
 import '../widgets/about_dialog.dart';
 import '../widgets/app_colors.dart';
+import '../widgets/passcode_dialog.dart';
 
 /// Where a helper changes how the app talks and looks.
 class SettingsScreen extends StatefulWidget {
   final SettingsController settings;
   final SpeechService speech;
 
-  /// The page whose grid size can be changed from here.
-  final String pageName;
-  final VoidCallback onGridSize;
+  final VoidCallback onEditBoards;
+
+  /// Puts back the original boards.
+  final Future<void> Function() onReset;
 
   const SettingsScreen({
     super.key,
     required this.settings,
     required this.speech,
-    required this.pageName,
-    required this.onGridSize,
+    required this.onEditBoards,
+    required this.onReset,
   });
 
   @override
@@ -69,6 +71,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
               builder: (context, _) => ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
+                  const _Heading('Boards'),
+                  _Section([
+                    ListTile(
+                      title: const Text('Edit boards'),
+                      subtitle: const Text(
+                        'Change, add, move or hide buttons and folders.',
+                      ),
+                      trailing: const Icon(Icons.edit_rounded),
+                      onTap: widget.onEditBoards,
+                    ),
+                    _passcodeTile(),
+                  ]),
                   const _Heading('Voice'),
                   _Section([
                     _voicePicker(),
@@ -127,17 +141,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       _settings.animateWords,
                       (on) => _settings.copyWith(animateWords: on),
                     ),
-                    ListTile(
-                      title: Text('Grid size of "${widget.pageName}"'),
-                      subtitle: const Text(
-                        'To change another page, open it first.',
-                      ),
-                      trailing: const Icon(Icons.grid_view_rounded),
-                      onTap: widget.onGridSize,
-                    ),
                   ]),
                   const _Heading('More'),
                   _Section([
+                    ListTile(
+                      title: const Text('Reset all boards'),
+                      subtitle: const Text(
+                        'Puts back the original boards and deletes your '
+                        'changes.',
+                      ),
+                      trailing: const Icon(Icons.restart_alt_rounded),
+                      onTap: _confirmReset,
+                    ),
                     ListTile(
                       title: const Text('About this app'),
                       trailing: const Icon(Icons.info_outline_rounded),
@@ -150,6 +165,56 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _passcodeTile() {
+    final isSet = _settings.passcode != null;
+    return ListTile(
+      title: Text(isSet ? 'Passcode is on' : 'Add a passcode'),
+      subtitle: const Text('Keeps settings from being opened by accident.'),
+      trailing: isSet
+          ? TextButton(
+              onPressed: () =>
+                  _update(_settings.copyWith(passcode: () => null)),
+              child: const Text('Turn off'),
+            )
+          : const Icon(Icons.lock_outline_rounded),
+      onTap: () async {
+        final passcode = await choosePasscode(context);
+        if (passcode != null) {
+          await _update(_settings.copyWith(passcode: () => passcode));
+        }
+      },
+    );
+  }
+
+  Future<void> _confirmReset() async {
+    final messenger = ScaffoldMessenger.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Reset all boards?'),
+        content: const Text(
+          'Every board goes back to the original version. Your changes to the '
+          'boards will be deleted. This cannot be undone.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Reset'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    await widget.onReset();
+    messenger.showSnackBar(
+      const SnackBar(content: Text('The original boards are back.')),
     );
   }
 

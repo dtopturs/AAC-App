@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Only used to search for and download pictures. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Only used to record a voice for a button. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-feature android:name="android.hardware.microphone" android:required="false"/>
     <application
         android:label="My AAC App"
         android:name="${applicationName}"

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/aac_models.dart';
+import '../services/media_library.dart';
 
 /// Draws a button's picture, using only as much memory as its size needs.
 class PictureView extends StatelessWidget {
@@ -10,16 +11,8 @@ class PictureView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return switch (picture) {
-      PictureRef(source: PictureSource.asset, :final id) => _asset(id),
-      PictureRef(source: PictureSource.arasaac, :final id) => _asset(
-        'assets/symbols/$id.png',
-      ),
-      _ => const SizedBox.shrink(),
-    };
-  }
-
-  Widget _asset(String path) {
+    final picture = this.picture;
+    if (picture == null) return const SizedBox.shrink();
     return LayoutBuilder(
       builder: (context, constraints) {
         final pixels =
@@ -29,7 +22,7 @@ class PictureView extends StatelessWidget {
         final decodeSize = ((pixels / 64).ceil() * 64).clamp(64, 512);
         return Image(
           image: ResizeImage(
-            AssetImage(path),
+            MediaLibrary.instance.imageFor(picture),
             width: decodeSize,
             height: decodeSize,
             policy: ResizeImagePolicy.fit,
@@ -38,8 +31,11 @@ class PictureView extends StatelessWidget {
           height: constraints.maxHeight,
           fit: BoxFit.contain,
           excludeFromSemantics: true,
-          errorBuilder: (_, _, _) =>
-              const Icon(Icons.image_not_supported, size: 22),
+          errorBuilder: (_, _, _) => const Icon(
+            Icons.image_not_supported_outlined,
+            size: 22,
+            color: Colors.black38,
+          ),
         );
       },
     );

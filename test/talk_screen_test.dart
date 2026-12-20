@@ -7,8 +7,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_application_1/main.dart';
 import 'package:flutter_application_1/models/aac_models.dart';
 import 'package:flutter_application_1/models/settings.dart';
-import 'package:flutter_application_1/services/alert_service.dart';
-import 'package:flutter_application_1/services/board_store.dart';
 import 'package:flutter_application_1/services/vocabulary_format.dart';
 import 'package:flutter_application_1/state/phrases_controller.dart';
 import 'package:flutter_application_1/state/settings_controller.dart';
@@ -20,39 +18,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
+import 'fakes.dart';
 import 'speech_service_test.dart' show sendSpeechEvent;
-
-class MemoryBoardStore implements BoardStore {
-  Vocabulary? saved;
-  bool failing = false;
-
-  @override
-  Future<LoadedBoards> load() async => LoadedBoards(saved);
-
-  @override
-  Future<void> save(Vocabulary vocabulary) async {
-    if (failing) throw const FileSystemException('disk full');
-    saved = vocabulary;
-  }
-
-  @override
-  Future<void> clear() async => saved = null;
-}
-
-class FakeAlert implements AlertService {
-  @override
-  final ValueNotifier<bool> playing = ValueNotifier(false);
-  bool works = true;
-
-  @override
-  Future<bool> play() async => playing.value = works;
-
-  @override
-  Future<void> stop() async => playing.value = false;
-
-  @override
-  void dispose() {}
-}
 
 void main() {
   final starter = readVocabulary(
@@ -147,9 +114,15 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Future<void> openGridSize(WidgetTester tester) async {
+  Future<void> startEditing(WidgetTester tester) async {
     await openSettings(tester);
-    await tapSetting(tester, find.textContaining('Grid size of'));
+    await tapSetting(tester, find.text('Edit boards'));
+  }
+
+  Future<void> openGridSize(WidgetTester tester) async {
+    await startEditing(tester);
+    await tester.tap(find.text('Grid size'));
+    await tester.pumpAndSettle();
   }
 
   Future<void> closeSettings(WidgetTester tester) async {
@@ -485,7 +458,8 @@ void main() {
     expect(find.textContaining('10 buttons will be hidden'), findsOneWidget);
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
-    await closeSettings(tester);
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
     expect(gridButtons, findsNWidgets(50));
 
     final saved = store.saved!;
@@ -524,6 +498,164 @@ void main() {
     expect(gridButtons, findsNWidgets(60));
   });
 
+  Finder field(String label) => find.widgetWithText(TextField, label);
+
+  testWidgets('a new word can be added, used, changed and taken back', (
+    tester,
+  ) async {
+    await openApp(
+      tester,
+      saved: starter.withPage(starter.homePage.copyWith(rows: 7)),
+      withSettings: const Settings(speakEachWord: false),
+    );
+    await startEditing(tester);
+    await tester.tap(find.bySemanticsLabel('Empty, row 7, column 1'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(find.text('This is needed'), findsOneWidget);
+
+    await tester.enterText(field('Word or phrase'), 'Break');
+    await tester.enterText(
+      field('Say something different (optional)'),
+      'I need a break.',
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(gridButton('Break'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Speak'));
+    await tester.pumpAndSettle();
+    expect(spoken(), ['I need a break.']);
+    expect(store.saved!.homePage.buttonAt(6, 0)!.label.en, 'Break');
+
+    await startEditing(tester);
+    await tester.tap(find.text('Undo'));
+    await tester.pumpAndSettle();
+    expect(store.saved!.homePage.buttonAt(6, 0), isNull);
+  });
+
+  testWidgets('a new folder opens, and can be deleted', (tester) async {
+    await openApp(
+      tester,
+      saved: starter.withPage(starter.homePage.copyWith(rows: 7)),
+    );
+    await startEditing(tester);
+    await tester.tap(find.bySemanticsLabel('Empty, row 7, column 3'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Folder'));
+    await tester.pumpAndSettle();
+    await tester.enterText(field('Folder name'), 'Church');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    await tester.tap(gridButton('Church'));
+    await tester.pumpAndSettle();
+    expect(find.text('CHURCH'), findsOneWidget);
+    expect(store.saved!.pages, hasLength(starter.pages.length + 1));
+
+    await tester.tap(barButton('Home'));
+    await startEditing(tester);
+    await tester.tap(find.text('CHURCH'));
+    await tester.pumpAndSettle();
+    final delete = find.text('Delete');
+    await tester.scrollUntilVisible(
+      delete,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(delete);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete').last);
+    await tester.pumpAndSettle();
+    expect(store.saved!.pages, hasLength(starter.pages.length));
+  });
+
+  testWidgets('holding and dragging swaps two buttons', (tester) async {
+    await openApp(tester);
+    await startEditing(tester);
+    final from = tester.getCenter(find.text('yes'));
+    final to = tester.getCenter(find.text('help'));
+    final finger = await tester.startGesture(from);
+    await tester.pump(const Duration(milliseconds: 400));
+    await finger.moveTo(Offset.lerp(from, to, 0.5)!);
+    await tester.pump();
+    await finger.moveTo(to);
+    await tester.pump();
+    await finger.up();
+    await tester.pumpAndSettle();
+    expect(store.saved!.homePage.buttonAt(0, 4)!.label.en, 'yes');
+    expect(store.saved!.homePage.buttonAt(0, 0)!.label.en, 'help');
+  });
+
+  testWidgets('tapping a button while editing changes it and says nothing', (
+    tester,
+  ) async {
+    await openApp(tester);
+    await startEditing(tester);
+    await tester.tap(find.text('want'));
+    await tester.pumpAndSettle();
+    expect(find.text('Change button'), findsOneWidget);
+    expect(spoken(), isEmpty);
+
+    // Leaving with changes asks first.
+    await tester.enterText(field('Word or phrase'), 'would like');
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(find.text('Change button'), findsOneWidget);
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(
+      store.saved!.homePage.buttons.values.any(
+        (button) => button.label.en == 'would like',
+      ),
+      isTrue,
+    );
+  });
+
+  testWidgets('a passcode guards settings, and can be recovered', (
+    tester,
+  ) async {
+    await openApp(tester, withSettings: Settings(passcode: Passcode('1234')));
+    await openSettings(tester);
+    expect(find.text('Edit boards'), findsNothing);
+    await tester.enterText(find.byType(TextField), '9999');
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    expect(find.text('Not right'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '1234');
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    expect(find.text('Edit boards'), findsOneWidget);
+    await closeSettings(tester);
+
+    await openSettings(tester);
+    await tester.tap(find.text('Forgot it?'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Open settings');
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    expect(find.text('Passcode is on'), findsOneWidget);
+    await tester.tap(find.text('Turn off'));
+    await tester.pumpAndSettle();
+    expect(settings.value.passcode, isNull);
+  });
+
+  testWidgets('device Back leaves editing, not the app', (tester) async {
+    await openApp(tester);
+    await startEditing(tester);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(MessageBar), findsOneWidget);
+  });
+
   testWidgets('a quick tap does not open settings', (tester) async {
     await openApp(tester);
     await tester.tap(barButton('Settings'));
@@ -539,8 +671,8 @@ void main() {
     );
     expect(gridButtons, findsNWidgets(6));
 
-    await openGridSize(tester);
-    await tester.tap(find.text('Reset all boards'));
+    await openSettings(tester);
+    await tapSetting(tester, find.text('Reset all boards'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Reset'));
     await tester.pumpAndSettle();

@@ -2,22 +2,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../models/aac_models.dart';
+import '../models/board_editing.dart';
 import '../models/phrase.dart';
 import '../models/settings.dart';
 import '../services/alert_service.dart';
 import '../services/speech_service.dart';
+import '../services/talker.dart';
 import '../state/message_controller.dart';
 import '../state/phrases_controller.dart';
 import '../state/settings_controller.dart';
 import '../state/vocabulary_controller.dart';
 import '../widgets/app_colors.dart';
 import '../widgets/board_grid.dart';
+import '../widgets/edit_bar.dart';
 import '../widgets/flying_tile.dart';
 import '../widgets/grid_size_dialog.dart';
 import '../widgets/message_bar.dart';
 import '../widgets/notice.dart';
+import '../widgets/passcode_dialog.dart';
 import '../widgets/phrases_view.dart';
 import '../widgets/side_bar.dart';
+import 'button_editor.dart';
 import 'settings_screen.dart';
 
 /// The main screen: the message being built, above the board.
@@ -26,7 +31,7 @@ class TalkScreen extends StatefulWidget {
   final MessageController message;
   final SettingsController settings;
   final PhrasesController phrases;
-  final SpeechService speech;
+  final Talker talker;
   final AlertService alert;
 
   /// True if some saved boards could not be read.
@@ -38,7 +43,7 @@ class TalkScreen extends StatefulWidget {
     required this.message,
     required this.settings,
     required this.phrases,
-    required this.speech,
+    required this.talker,
     required this.alert,
     this.boardsDamaged = false,
   });
@@ -54,6 +59,7 @@ class _TalkScreenState extends State<TalkScreen> {
   bool _warnedAboutVoice = false;
   bool _speechWorks = true;
   bool _phrasesOpen = false;
+  bool _editing = false;
 
   VocabularyController get vocabulary => widget.vocabulary;
   MessageController get message => widget.message;
@@ -144,12 +150,12 @@ class _TalkScreenState extends State<TalkScreen> {
 
   void _clearMessage() {
     message.clear();
-    widget.speech.stop();
+    widget.talker.stop();
   }
 
   Future<void> _speakMessage() async {
     final words = message.buttons;
-    final result = await widget.speech.speak(message.textIn('en'));
+    final result = await widget.talker.say(words);
     final wasHeard =
         result == SpeechResult.spoken || result == SpeechResult.noEnglishVoice;
     if (wasHeard && identical(words, message.buttons)) message.markSpoken();
@@ -157,7 +163,7 @@ class _TalkScreenState extends State<TalkScreen> {
   }
 
   Future<void> _speakWord(AACButton button) async {
-    final result = await widget.speech.speak(button.spoken.of('en'));
+    final result = await widget.talker.say([button]);
     // One warning is enough while picking words. Speak always warns.
     if (result == SpeechResult.failed && !_speechWorks) return;
     _reportSpeech(result);
@@ -195,11 +201,11 @@ class _TalkScreenState extends State<TalkScreen> {
     }
   }
 
-  Future<void> _savePhrase(Future<void> change) async {
+  Future<void> _saving(Future<void> change) async {
     try {
       await change;
     } catch (e) {
-      debugPrint('Saving phrases failed: $e');
+      debugPrint('Saving failed: $e');
       _showNotice('That change could not be saved on this device.');
     }
   }
@@ -222,54 +228,187 @@ class _TalkScreenState extends State<TalkScreen> {
         ],
       ),
     );
-    if (confirmed == true) await _savePhrase(widget.phrases.remove(phrase));
+    if (confirmed == true) await _saving(widget.phrases.remove(phrase));
   }
 
-  void _openSettings() {
-    Navigator.of(context).push(
+  Future<void> _openSettings() async {
+    final passcode = settings.passcode;
+    if (passcode != null && !await askForPasscode(context, passcode)) return;
+    if (!mounted) return;
+    await Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => SettingsScreen(
           settings: widget.settings,
-          speech: widget.speech,
-          pageName: vocabulary.currentPage.name.en,
-          onGridSize: _editGridSize,
+          speech: widget.talker.speech,
+          onEditBoards: _startEditing,
+          onReset: _resetBoards,
         ),
       ),
     );
+    _clearOldNotices();
+  }
+
+  /// Notices from another screen would cover the bottom row of the board.
+  void _clearOldNotices() {
+    if (mounted) ScaffoldMessenger.of(context).clearSnackBars();
   }
 
   void _setPhrasesOpen(bool open) => setState(() => _phrasesOpen = open);
 
-  void _goBack() => _phrasesOpen ? _setPhrasesOpen(false) : vocabulary.goBack();
+  void _goBack() {
+    if (_phrasesOpen) {
+      _setPhrasesOpen(false);
+    } else if (_editing && !vocabulary.canGoBack) {
+      _stopEditing();
+    } else {
+      vocabulary.goBack();
+    }
+  }
 
   void _goHome() {
     _setPhrasesOpen(false);
     vocabulary.goHome();
   }
 
+  // ── Editing ───────────────────────────────────────────────────────────────
+
+  void _startEditing() {
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    setState(() {
+      _editing = true;
+      _phrasesOpen = false;
+    });
+  }
+
+  void _stopEditing() => setState(() => _editing = false);
+
   Future<void> _editGridSize() async {
     final page = vocabulary.currentPage;
-    final result = await showDialog<GridSizeResult>(
+    final size = await showDialog<GridSize>(
       context: context,
       builder: (_) => GridSizeDialog(page: page),
     );
+    if (size == null) return;
+    await _saving(
+      vocabulary.change(
+        vocabulary.vocabulary.withPage(
+          page.copyWith(rows: size.rows, columns: size.columns),
+        ),
+      ),
+    );
+  }
 
-    try {
-      switch (result) {
-        case GridSizeChanged(:final rows, :final columns):
-          await vocabulary.updatePage(
-            page.copyWith(rows: rows, columns: columns),
-          );
-        case ResetBoards():
-          await vocabulary.resetToStarter();
-          message.clear();
-        case null:
-          break;
-      }
-    } catch (e) {
-      debugPrint('Saving boards failed: $e');
-      _showNotice('That change could not be saved on this device.');
+  Future<void> _resetBoards() async {
+    message.clear();
+    await _saving(vocabulary.resetToStarter());
+  }
+
+  Future<void> _editSlot(Slot slot) async {
+    final page = vocabulary.currentPage;
+    final existing = page.buttonAt(slot.row, slot.column);
+    final button =
+        existing ??
+        AACButton(
+          id: newId('button'),
+          label: const LocalizedText(''),
+          wordType: WordType.noun,
+        );
+    final coreWords = vocabulary.vocabulary.frozenRow;
+    final isCore = coreWords.contains(button.id);
+    final edit = await Navigator.of(context).push(
+      MaterialPageRoute<ButtonEdit>(
+        builder: (_) => ButtonEditor(
+          button: button,
+          isNew: existing == null,
+          isCoreWord: isCore,
+          coreWordLocked: isCore && coreWords.length == 1
+              ? 'This is the only core word, so it has to stay.'
+              : !isCore && coreWords.length >= BoardEditing.maxCoreWords
+              ? 'There is only room for ${BoardEditing.maxCoreWords} core '
+                    'words. Remove another one first.'
+              : null,
+        ),
+      ),
+    );
+    if (!mounted) return;
+    _clearOldNotices();
+    switch (edit) {
+      case SaveButtonEdit(button: final saved, :final isCoreWord):
+        var boards = existing == null
+            ? _addButton(page, slot, saved)
+            : vocabulary.vocabulary.changeButton(page.id, saved);
+        if (isCoreWord != isCore) {
+          boards = boards.setCoreWord(saved.id, isCoreWord);
+        }
+        await _saving(vocabulary.change(boards));
+      case DeleteButtonEdit():
+        await _saving(
+          vocabulary.change(
+            vocabulary.vocabulary.deleteButton(page.id, button.id),
+          ),
+        );
+      case MoveButtonEdit():
+        await _moveToFolder(page, button);
+      case OpenFolderEdit():
+        vocabulary.openPage(button.targetPageId);
+      case null:
+        break;
     }
+  }
+
+  Vocabulary _addButton(BoardPage page, Slot slot, AACButton button) {
+    final boards = vocabulary.vocabulary;
+    if (button.action != ButtonAction.openFolder) {
+      return boards.putButton(page.id, slot, button);
+    }
+    final inside = BoardPage(
+      id: newId('page'),
+      name: button.label,
+      rows: 7,
+      columns: page.columns,
+      slots: const [],
+      buttons: const {},
+    );
+    return boards
+        .withPage(inside)
+        .putButton(page.id, slot, button.copyWith(targetPageId: inside.id));
+  }
+
+  Future<void> _moveToFolder(BoardPage page, AACButton button) async {
+    final boards = vocabulary.vocabulary;
+    // A folder can't be moved into itself or anything inside it.
+    final insideItself = button.action == ButtonAction.openFolder
+        ? boards.pagesWithin(button.targetPageId!).toSet()
+        : const <String>{};
+    final target = await showDialog<String>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: Text('Move "${button.label.en}" to'),
+        children: [
+          for (final id in boards.pagesWithin(boards.homePageId))
+            if (id != page.id && !insideItself.contains(id))
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(context, id),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Text(
+                    boards.pages[id]!.name.en,
+                    style: const TextStyle(fontSize: 17),
+                  ),
+                ),
+              ),
+        ],
+      ),
+    );
+    if (target == null) return;
+    final name = boards.pages[target]!.name.en;
+    final moved = boards.moveToPage(page.id, button.id, target);
+    if (moved == null) {
+      _showNotice('$name is full. Make its grid bigger first.');
+      return;
+    }
+    await _saving(vocabulary.change(moved));
+    _showNotice('Moved to $name.');
   }
 
   @override
@@ -309,13 +448,25 @@ class _TalkScreenState extends State<TalkScreen> {
                     key: const ValueKey('board'),
                     child: Column(
                       children: [
-                        MessageBar(
-                          key: _messageBarKey,
-                          message: message,
-                          onDeleteLast: message.removeLast,
-                          onClear: _clearMessage,
-                          onSpeak: _speakMessage,
-                        ),
+                        if (_editing)
+                          ListenableBuilder(
+                            listenable: vocabulary,
+                            builder: (_, _) => EditBar(
+                              onUndo: vocabulary.canUndo
+                                  ? () => _saving(vocabulary.undo())
+                                  : null,
+                              onGridSize: _editGridSize,
+                              onDone: _stopEditing,
+                            ),
+                          )
+                        else
+                          MessageBar(
+                            key: _messageBarKey,
+                            message: message,
+                            onDeleteLast: message.removeLast,
+                            onClear: _clearMessage,
+                            onSpeak: _speakMessage,
+                          ),
                         Expanded(
                           child: NoticeArea(
                             key: _notices,
@@ -354,12 +505,14 @@ class _TalkScreenState extends State<TalkScreen> {
       onHome: _phrasesOpen || !vocabulary.isHome ? _goHome : null,
       onBack: _phrasesOpen || vocabulary.canGoBack ? _goBack : null,
       phrasesOpen: _phrasesOpen,
-      onPhrases: () => _setPhrasesOpen(!_phrasesOpen),
+      onPhrases: _editing ? null : () => _setPhrasesOpen(!_phrasesOpen),
       alertPlaying: widget.alert.playing.value,
       onAlert: _toggleAlert,
       // Press and hold, so it isn't opened by accident while talking.
-      onSettingsTap: () => _showNotice('Press and hold to open settings.'),
-      onSettingsHold: _openSettings,
+      onSettingsTap: _editing
+          ? null
+          : () => _showNotice('Press and hold to open settings.'),
+      onSettingsHold: _editing ? null : _openSettings,
     );
   }
 
@@ -369,10 +522,24 @@ class _TalkScreenState extends State<TalkScreen> {
       builder: (_, _) => BoardGrid(
         page: vocabulary.currentPage,
         // The home page already has these words in their own places.
-        coreWords: settings.showCoreWords && !vocabulary.isHome
+        coreWords: settings.showCoreWords && !vocabulary.isHome && !_editing
             ? vocabulary.coreWords
             : const [],
         onTap: _onButtonTapped,
+        editor: _editing
+            ? BoardEditor(
+                onEdit: _editSlot,
+                onMove: (from, to) => _saving(
+                  vocabulary.change(
+                    vocabulary.vocabulary.swapSlots(
+                      vocabulary.currentPage.id,
+                      from,
+                      to,
+                    ),
+                  ),
+                ),
+              )
+            : null,
       ),
     );
   }
@@ -382,7 +549,7 @@ class _TalkScreenState extends State<TalkScreen> {
       phrases: widget.phrases,
       message: message,
       onSpeak: _speakPhrase,
-      onSave: () => _savePhrase(widget.phrases.add(message.buttons)),
+      onSave: () => _saving(widget.phrases.add(message.buttons)),
       onDelete: _deletePhrase,
     );
   }

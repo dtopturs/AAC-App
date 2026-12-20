@@ -8,6 +8,7 @@ abstract final class AppColors {
   static const control = Color(0xFF6E4C33);
   static const speak = Color(0xFF2E7D46);
   static const alert = Color(0xFFB3261E);
+  static const highlight = Color(0xFF1565C0);
 
   static const paper = Color(0xFFFFFFFF);
   static const softPaper = Color(0xFFFAF6F1);

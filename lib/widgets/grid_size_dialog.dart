@@ -2,20 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/aac_models.dart';
 
-sealed class GridSizeResult {
-  const GridSizeResult();
-}
-
-class GridSizeChanged extends GridSizeResult {
-  final int rows;
-  final int columns;
-
-  const GridSizeChanged(this.rows, this.columns);
-}
-
-class ResetBoards extends GridSizeResult {
-  const ResetBoards();
-}
+typedef GridSize = ({int rows, int columns});
 
 /// Lets a helper change how many rows and columns one page has.
 class GridSizeDialog extends StatefulWidget {
@@ -32,32 +19,6 @@ class GridSizeDialog extends StatefulWidget {
 class _GridSizeDialogState extends State<GridSizeDialog> {
   late int rows = widget.page.rows;
   late int columns = widget.page.columns;
-
-  Future<void> _confirmReset() async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Reset all boards?'),
-        content: const Text(
-          'Every board goes back to the original built-in version. '
-          'Your saved changes will be deleted.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Reset'),
-          ),
-        ],
-      ),
-    );
-    if (confirmed == true && mounted) {
-      Navigator.pop(context, const ResetBoards());
-    }
-  }
 
   String _hiddenMessage(int count) =>
       '$count ${count == 1 ? "button" : "buttons"} will be hidden. '
@@ -99,11 +60,6 @@ class _GridSizeDialogState extends State<GridSizeDialog> {
                 Text(hidden == 0 ? 'All buttons fit.' : _hiddenMessage(hidden)),
               ],
             ),
-            const SizedBox(height: 8),
-            TextButton(
-              onPressed: _confirmReset,
-              child: const Text('Reset all boards'),
-            ),
           ],
         ),
       ),
@@ -114,7 +70,7 @@ class _GridSizeDialogState extends State<GridSizeDialog> {
         ),
         FilledButton(
           onPressed: () =>
-              Navigator.pop(context, GridSizeChanged(rows, columns)),
+              Navigator.pop<GridSize>(context, (rows: rows, columns: columns)),
           child: const Text('Save'),
         ),
       ],
