@@ -1,0 +1,81 @@
+import 'package:flutter/material.dart';
+
+import 'app_colors.dart';
+
+/// Draws attention to the button to press next: a thick ring that pulses a few
+/// times and then stays.
+class Highlight extends StatefulWidget {
+  final bool on;
+  final Widget child;
+
+  const Highlight({super.key, required this.on, required this.child});
+
+  @override
+  State<Highlight> createState() => _HighlightState();
+}
+
+class _HighlightState extends State<Highlight>
+    with SingleTickerProviderStateMixin {
+  static const _pulses = 4;
+
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100 * _pulses),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.on) _pulse.forward();
+  }
+
+  @override
+  void didUpdateWidget(Highlight old) {
+    super.didUpdateWidget(old);
+    if (widget.on == old.on) return;
+    widget.on ? _pulse.forward(from: 0) : _pulse.reset();
+  }
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.on) return widget.child;
+    final still = MediaQuery.disableAnimationsOf(context);
+    return Semantics(
+      hint: 'Press this next',
+      child: Stack(
+        fit: StackFit.passthrough,
+        children: [
+          widget.child,
+          Positioned.fill(
+            child: IgnorePointer(
+              child: AnimatedBuilder(
+                animation: _pulse,
+                builder: (_, _) {
+                  final phase = (_pulse.value * _pulses * 2) % 2;
+                  final wave = still || _pulse.isCompleted
+                      ? 1.0
+                      : 1 - (phase - 1).abs();
+                  return DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(
+                        color: AppColors.highlight,
+                        width: 4 + 4 * wave,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

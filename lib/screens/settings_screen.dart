@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/settings.dart';
 import '../services/speech_service.dart';
+import '../services/word_predictor.dart';
 import '../state/settings_controller.dart';
 import '../widgets/about_dialog.dart';
 import '../widgets/app_colors.dart';
@@ -12,6 +13,7 @@ class SettingsScreen extends StatefulWidget {
   final SettingsController settings;
   final SpeechService speech;
 
+  final WordPredictor predictor;
   final VoidCallback onEditBoards;
 
   /// Puts back the original boards.
@@ -21,6 +23,7 @@ class SettingsScreen extends StatefulWidget {
     super.key,
     required this.settings,
     required this.speech,
+    required this.predictor,
     required this.onEditBoards,
     required this.onReset,
   });
@@ -123,6 +126,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           'The spoken message stays until the next word is '
                           'picked.',
                     ),
+                    _switch(
+                      'Learn my words',
+                      _settings.learnWords,
+                      (on) => _settings.copyWith(learnWords: on),
+                      detail:
+                          'Improves the suggestions above the keyboard. What '
+                          'it learns never leaves this device.',
+                    ),
+                    if (widget.predictor.hasLearned)
+                      ListTile(
+                        title: const Text('Forget what was learned'),
+                        onTap: _forgetWords,
+                      ),
                   ]),
                   const _Heading('Screen'),
                   _Section([
@@ -187,6 +203,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
         }
       },
     );
+  }
+
+  Future<void> _forgetWords() async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await widget.predictor.forget();
+      messenger.showSnackBar(const SnackBar(content: Text('Forgotten.')));
+    } catch (e) {
+      debugPrint('Forgetting words failed: $e');
+      messenger.showSnackBar(
+        const SnackBar(content: Text('That could not be deleted.')),
+      );
+    }
+    if (mounted) setState(() {});
   }
 
   Future<void> _confirmReset() async {

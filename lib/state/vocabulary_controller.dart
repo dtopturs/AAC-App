@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../models/aac_models.dart';
 import '../services/board_store.dart';
+import '../services/word_index.dart';
 
 /// Holds the vocabulary and which page is open, and saves every change.
 class VocabularyController extends ChangeNotifier {
@@ -32,6 +33,18 @@ class VocabularyController extends ChangeNotifier {
   BoardPage get currentPage => _vocabulary.pages[_currentPageId]!;
   bool get canGoBack => _history.isNotEmpty;
   bool get isHome => _currentPageId == _vocabulary.homePageId;
+
+  WordIndex? _index;
+  Vocabulary? _indexed;
+
+  /// Where every word is. Worked out again only after the boards change.
+  WordIndex get index {
+    if (!identical(_indexed, _vocabulary)) {
+      _indexed = _vocabulary;
+      _index = WordIndex(_vocabulary);
+    }
+    return _index!;
+  }
 
   /// The words that stay visible in every folder.
   List<AACButton> get coreWords {

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -8,6 +10,8 @@ import '../models/settings.dart';
 import '../services/alert_service.dart';
 import '../services/speech_service.dart';
 import '../services/talker.dart';
+import '../services/word_index.dart';
+import '../services/word_predictor.dart';
 import '../state/message_controller.dart';
 import '../state/phrases_controller.dart';
 import '../state/settings_controller.dart';
@@ -17,13 +21,18 @@ import '../widgets/board_grid.dart';
 import '../widgets/edit_bar.dart';
 import '../widgets/flying_tile.dart';
 import '../widgets/grid_size_dialog.dart';
+import '../widgets/keyboard_view.dart';
 import '../widgets/message_bar.dart';
 import '../widgets/notice.dart';
 import '../widgets/passcode_dialog.dart';
 import '../widgets/phrases_view.dart';
+import '../widgets/search_view.dart';
 import '../widgets/side_bar.dart';
 import 'button_editor.dart';
 import 'settings_screen.dart';
+
+/// What is shown below the message.
+enum _Panel { board, phrases, keyboard, search }
 
 /// The main screen: the message being built, above the board.
 class TalkScreen extends StatefulWidget {
@@ -31,6 +40,7 @@ class TalkScreen extends StatefulWidget {
   final MessageController message;
   final SettingsController settings;
   final PhrasesController phrases;
+  final WordPredictor predictor;
   final Talker talker;
   final AlertService alert;
 
@@ -43,6 +53,7 @@ class TalkScreen extends StatefulWidget {
     required this.message,
     required this.settings,
     required this.phrases,
+    required this.predictor,
     required this.talker,
     required this.alert,
     this.boardsDamaged = false,
@@ -58,7 +69,10 @@ class _TalkScreenState extends State<TalkScreen> {
   OverlayEntry? _flyingTile;
   bool _warnedAboutVoice = false;
   bool _speechWorks = true;
-  bool _phrasesOpen = false;
+  _Panel _panel = _Panel.board;
+
+  /// The word the person is being shown the way to.
+  WordPlace? _guide;
   bool _editing = false;
 
   VocabularyController get vocabulary => widget.vocabulary;
@@ -97,12 +111,10 @@ class _TalkScreenState extends State<TalkScreen> {
   }
 
   void _onButtonTapped(AACButton button, Rect position) {
+    if (button.id == _guide?.button.id) setState(() => _guide = null);
     switch (button.action) {
       case ButtonAction.speak:
-        final startNew = settings.newMessageAfterSpeaking;
-        if (settings.animateWords) _flyToMessage(button, position);
-        message.add(button, startNewIfSpoken: startNew);
-        if (settings.speakEachWord) _speakWord(button);
+        _pickWord(button, position);
       case ButtonAction.openFolder:
         vocabulary.openPage(button.targetPageId);
       case ButtonAction.home:
@@ -110,6 +122,59 @@ class _TalkScreenState extends State<TalkScreen> {
       case ButtonAction.back:
         vocabulary.goBack();
     }
+  }
+
+  void _pickWord(AACButton button, Rect position) {
+    if (settings.animateWords) _flyToMessage(button, position);
+    message.add(button, startNewIfSpoken: settings.newMessageAfterSpeaking);
+    if (settings.speakEachWord) _speakWord(button);
+  }
+
+  // ── Typing and searching ──────────────────────────────────────────────────
+
+  void _type(String letter) =>
+      message.type(letter, startNewIfSpoken: settings.newMessageAfterSpeaking);
+
+  /// Gives a typed word the picture of the same word on the boards.
+  void _finishTyping() {
+    if (message.typed.isEmpty) return;
+    message.finishTyping(vocabulary.index.placeOfWord(message.typed)?.button);
+  }
+
+  void _typeSpace() {
+    if (message.typed.isEmpty) return;
+    _finishTyping();
+    if (settings.speakEachWord) _speakWord(message.buttons.last);
+  }
+
+  void _pickPrediction(AACButton button, Rect position) {
+    if (message.typed.isNotEmpty) message.removeLast();
+    _pickWord(button, position);
+  }
+
+  List<AACButton> _predictions() {
+    final index = vocabulary.index;
+    final words = widget.predictor.predict(
+      previous: message.previousWord,
+      typed: message.typed,
+      known: [
+        for (final place in index.places)
+          if (place.button.action == ButtonAction.speak) place.button.label.en,
+      ],
+    );
+    return [
+      for (final word in words)
+        index.placeOfWord(word)?.button ??
+            AACButton(id: newId('word'), label: LocalizedText(word)),
+    ];
+  }
+
+  void _showWayTo(WordPlace place) {
+    vocabulary.goHome();
+    setState(() {
+      _panel = _Panel.board;
+      _guide = place;
+    });
   }
 
   void _removeFlyingTile() {
@@ -154,11 +219,19 @@ class _TalkScreenState extends State<TalkScreen> {
   }
 
   Future<void> _speakMessage() async {
+    _finishTyping();
     final words = message.buttons;
     final result = await widget.talker.say(words);
     final wasHeard =
         result == SpeechResult.spoken || result == SpeechResult.noEnglishVoice;
     if (wasHeard && identical(words, message.buttons)) message.markSpoken();
+    if (wasHeard && settings.learnWords) {
+      unawaited(
+        widget.predictor
+            .learn([for (final word in words) word.label.en])
+            .catchError((Object e) => debugPrint('Learning failed: $e')),
+      );
+    }
     _reportSpeech(result);
   }
 
@@ -240,6 +313,7 @@ class _TalkScreenState extends State<TalkScreen> {
         builder: (_) => SettingsScreen(
           settings: widget.settings,
           speech: widget.talker.speech,
+          predictor: widget.predictor,
           onEditBoards: _startEditing,
           onReset: _resetBoards,
         ),
@@ -253,11 +327,17 @@ class _TalkScreenState extends State<TalkScreen> {
     if (mounted) ScaffoldMessenger.of(context).clearSnackBars();
   }
 
-  void _setPhrasesOpen(bool open) => setState(() => _phrasesOpen = open);
+  void _togglePanel(_Panel panel) {
+    _finishTyping();
+    setState(() {
+      _panel = _panel == panel ? _Panel.board : panel;
+      _guide = null;
+    });
+  }
 
   void _goBack() {
-    if (_phrasesOpen) {
-      _setPhrasesOpen(false);
+    if (_panel != _Panel.board) {
+      _togglePanel(_Panel.board);
     } else if (_editing && !vocabulary.canGoBack) {
       _stopEditing();
     } else {
@@ -266,7 +346,8 @@ class _TalkScreenState extends State<TalkScreen> {
   }
 
   void _goHome() {
-    _setPhrasesOpen(false);
+    _finishTyping();
+    setState(() => _panel = _Panel.board);
     vocabulary.goHome();
   }
 
@@ -276,7 +357,8 @@ class _TalkScreenState extends State<TalkScreen> {
     Navigator.of(context).popUntil((route) => route.isFirst);
     setState(() {
       _editing = true;
-      _phrasesOpen = false;
+      _panel = _Panel.board;
+      _guide = null;
     });
   }
 
@@ -474,14 +556,15 @@ class _TalkScreenState extends State<TalkScreen> {
                               children: [
                                 ListenableBuilder(
                                   listenable: vocabulary,
-                                  builder: (_, _) => _PageTitle(
-                                    _phrasesOpen
-                                        ? 'Phrases'
-                                        : vocabulary.currentPage.name.en,
-                                  ),
+                                  builder: (_, _) => _PageTitle(_title()),
                                 ),
                                 Expanded(
-                                  child: _phrasesOpen ? _phrases() : _board(),
+                                  child: switch (_panel) {
+                                    _Panel.board => _board(),
+                                    _Panel.phrases => _phrases(),
+                                    _Panel.keyboard => _keyboard(),
+                                    _Panel.search => _search(),
+                                  },
                                 ),
                               ],
                             ),
@@ -500,12 +583,46 @@ class _TalkScreenState extends State<TalkScreen> {
     );
   }
 
+  String _title() {
+    final guide = _guide;
+    return switch (_panel) {
+      _Panel.phrases => 'Phrases',
+      _Panel.keyboard => 'Keyboard',
+      _Panel.search => 'Search',
+      _Panel.board when guide != null =>
+        'Finding "${guide.button.label.en}": press the button with the ring',
+      _Panel.board => vocabulary.currentPage.name.en,
+    };
+  }
+
+  /// The button to press next on the way to the word being looked for.
+  String? get _nextStep => _guide?.nextStep(
+    vocabulary.currentPage.id,
+    coreWordIds: {for (final word in _shownCoreWords) word.id},
+  );
+
+  /// The home page already has these words in their own places.
+  List<AACButton> get _shownCoreWords =>
+      settings.showCoreWords && !vocabulary.isHome && !_editing
+      ? vocabulary.coreWords
+      : const [];
+
   Widget _sideBar() {
+    final onBoard = _panel == _Panel.board;
     return SideBar(
-      onHome: _phrasesOpen || !vocabulary.isHome ? _goHome : null,
-      onBack: _phrasesOpen || vocabulary.canGoBack ? _goBack : null,
-      phrasesOpen: _phrasesOpen,
-      onPhrases: _editing ? null : () => _setPhrasesOpen(!_phrasesOpen),
+      onHome: !onBoard || !vocabulary.isHome ? _goHome : null,
+      onBack: !onBoard || vocabulary.canGoBack ? _goBack : null,
+      highlightHome: onBoard && _guide != null && _nextStep == null,
+      keyboardOpen: _panel == _Panel.keyboard,
+      onKeyboard: _editing ? null : () => _togglePanel(_Panel.keyboard),
+      searchOpen: _panel == _Panel.search || _guide != null,
+      onSearch: _editing
+          ? null
+          : _guide != null
+          ? () => setState(() => _guide = null)
+          : () => _togglePanel(_Panel.search),
+      phrasesOpen: _panel == _Panel.phrases,
+      onPhrases: _editing ? null : () => _togglePanel(_Panel.phrases),
       alertPlaying: widget.alert.playing.value,
       onAlert: _toggleAlert,
       // Press and hold, so it isn't opened by accident while talking.
@@ -521,10 +638,8 @@ class _TalkScreenState extends State<TalkScreen> {
       listenable: vocabulary,
       builder: (_, _) => BoardGrid(
         page: vocabulary.currentPage,
-        // The home page already has these words in their own places.
-        coreWords: settings.showCoreWords && !vocabulary.isHome && !_editing
-            ? vocabulary.coreWords
-            : const [],
+        coreWords: _shownCoreWords,
+        highlightId: _nextStep,
         onTap: _onButtonTapped,
         editor: _editing
             ? BoardEditor(
@@ -543,6 +658,18 @@ class _TalkScreenState extends State<TalkScreen> {
       ),
     );
   }
+
+  Widget _keyboard() {
+    return KeyboardView(
+      message: message,
+      predict: _predictions,
+      onLetter: _type,
+      onSpace: _typeSpace,
+      onWord: _pickPrediction,
+    );
+  }
+
+  Widget _search() => SearchView(index: vocabulary.index, onChosen: _showWayTo);
 
   Widget _phrases() {
     return PhrasesView(

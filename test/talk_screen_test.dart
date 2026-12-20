@@ -8,9 +8,11 @@ import 'package:flutter_application_1/main.dart';
 import 'package:flutter_application_1/models/aac_models.dart';
 import 'package:flutter_application_1/models/settings.dart';
 import 'package:flutter_application_1/services/vocabulary_format.dart';
+import 'package:flutter_application_1/services/word_predictor.dart';
 import 'package:flutter_application_1/state/phrases_controller.dart';
 import 'package:flutter_application_1/state/settings_controller.dart';
 import 'package:flutter_application_1/widgets/aac_grid_button.dart';
+import 'package:flutter_application_1/widgets/highlight.dart';
 import 'package:flutter_application_1/widgets/message_bar.dart';
 import 'package:flutter_application_1/widgets/notice.dart';
 import 'package:flutter_application_1/widgets/side_bar.dart';
@@ -83,6 +85,7 @@ void main() {
         saved: saved,
         settings: settings,
         phrases: phrases,
+        predictor: WordPredictor(),
         alert: alert,
       ),
     );
@@ -646,6 +649,105 @@ void main() {
     await tester.tap(find.text('Turn off'));
     await tester.pumpAndSettle();
     expect(settings.value.passcode, isNull);
+  });
+
+  Future<void> typeKeys(WidgetTester tester, String text) async {
+    for (final letter in text.split('')) {
+      await tester.tap(find.bySemanticsLabel(letter == ' ' ? 'space' : letter));
+      await tester.pump();
+    }
+  }
+
+  testWidgets('a message can be typed, and typed words get their picture', (
+    tester,
+  ) async {
+    await openApp(tester, withSettings: const Settings(speakEachWord: false));
+    await tester.tap(barButton('Keyboard'));
+    await tester.pumpAndSettle();
+    await typeKeys(tester, 'help sam');
+    await tester.tap(find.text('Speak'));
+    await tester.pumpAndSettle();
+    expect(spoken(), ['help sam']);
+    final words = tester
+        .widgetList<AACTile>(
+          find.descendant(
+            of: find.byType(MessageBar),
+            matching: find.byType(AACTile),
+          ),
+        )
+        .map((tile) => tile.button)
+        .toList();
+    expect(words.first.picture, isNotNull);
+    expect(words.last.picture, isNull);
+  });
+
+  testWidgets('a suggestion replaces the letters typed so far', (tester) async {
+    await openApp(tester, withSettings: const Settings(speakEachWord: false));
+    await tester.tap(barButton('Keyboard'));
+    await tester.pumpAndSettle();
+    await typeKeys(tester, 'wan');
+    await tester.tap(gridButton('want'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Speak'));
+    await tester.pumpAndSettle();
+    expect(spoken(), ['want']);
+  });
+
+  testWidgets('search shows the way to a word, step by step', (tester) async {
+    await openApp(tester);
+    await tester.tap(gridButton('off'));
+    await tester.pumpAndSettle();
+    await tester.tap(barButton('Search'));
+    await tester.pumpAndSettle();
+    await typeKeys(tester, 'amaz');
+    await tester.tap(gridButton('amazing').first);
+    await tester.pumpAndSettle();
+
+    String ringed() => tester
+        .widget<AACGridButton>(
+          find.descendant(
+            of: find.byWidgetPredicate((w) => w is Highlight && w.on),
+            matching: find.byType(AACGridButton),
+          ),
+        )
+        .button
+        .label
+        .en;
+    expect(find.textContaining('FINDING'), findsOneWidget);
+    expect(ringed(), 'off');
+    // Going the wrong way points back through Home.
+    await tester.tap(find.byKey(const ValueKey('home/59')));
+    await tester.pumpAndSettle();
+    expect(
+      find.ancestor(
+        of: barButton('Home'),
+        matching: find.byWidgetPredicate((w) => w is Highlight && w.on),
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(barButton('Home'));
+    await tester.pumpAndSettle();
+    await tester.tap(gridButton('off'));
+    await tester.pumpAndSettle();
+    expect(ringed(), 'amazing');
+    await tester.tap(gridButton('amazing'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('FINDING'), findsNothing);
+    expect(find.widgetWithText(MessageBar, 'amazing'), findsOneWidget);
+  });
+
+  testWidgets('keyboard and search fit small screens', (tester) async {
+    await openApp(tester);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    for (final size in const [Size(960, 600), Size(800, 360)]) {
+      tester.view.physicalSize = size;
+      for (final panel in ['Keyboard', 'Search', 'Phrases']) {
+        await tester.tap(barButton(panel));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: '$panel at $size');
+      }
+    }
   });
 
   testWidgets('device Back leaves editing, not the app', (tester) async {

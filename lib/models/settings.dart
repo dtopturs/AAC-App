@@ -65,6 +65,9 @@ class Settings {
   final bool animateWords;
   final bool barOnRight;
 
+  /// Learn which words are used together, to predict them better.
+  final bool learnWords;
+
   /// Null means settings and editing open without one.
   final Passcode? passcode;
 
@@ -77,6 +80,7 @@ class Settings {
     this.showCoreWords = true,
     this.animateWords = true,
     this.barOnRight = true,
+    this.learnWords = true,
     this.passcode,
   });
 
@@ -101,6 +105,7 @@ class Settings {
       showCoreWords: json['showCoreWords'] as bool? ?? defaults.showCoreWords,
       animateWords: json['animateWords'] as bool? ?? defaults.animateWords,
       barOnRight: json['barOnRight'] as bool? ?? defaults.barOnRight,
+      learnWords: json['learnWords'] as bool? ?? defaults.learnWords,
       passcode: switch (json['passcode']) {
         {'salt': final String salt, 'hash': final String hash} => Passcode._(
           salt,
@@ -121,6 +126,7 @@ class Settings {
     'showCoreWords': showCoreWords,
     'animateWords': animateWords,
     'barOnRight': barOnRight,
+    'learnWords': learnWords,
     if (passcode != null)
       'passcode': {'salt': passcode!._salt, 'hash': passcode!._hash},
   };
@@ -134,6 +140,7 @@ class Settings {
     bool? showCoreWords,
     bool? animateWords,
     bool? barOnRight,
+    bool? learnWords,
     Passcode? Function()? passcode,
   }) {
     return Settings(
@@ -146,6 +153,7 @@ class Settings {
       showCoreWords: showCoreWords ?? this.showCoreWords,
       animateWords: animateWords ?? this.animateWords,
       barOnRight: barOnRight ?? this.barOnRight,
+      learnWords: learnWords ?? this.learnWords,
       passcode: passcode == null ? this.passcode : passcode(),
     );
   }

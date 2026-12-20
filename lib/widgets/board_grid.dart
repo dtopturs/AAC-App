@@ -4,6 +4,7 @@ import '../models/aac_models.dart';
 import '../models/board_editing.dart';
 import 'aac_grid_button.dart';
 import 'app_colors.dart';
+import 'highlight.dart';
 
 /// What happens on the board while it is being edited.
 class BoardEditor {
@@ -24,6 +25,9 @@ class BoardGrid extends StatelessWidget {
   final List<AACButton> coreWords;
   final void Function(AACButton button, Rect position) onTap;
 
+  /// The button to draw attention to, if any.
+  final String? highlightId;
+
   /// Not null while the board is being edited.
   final BoardEditor? editor;
 
@@ -32,6 +36,7 @@ class BoardGrid extends StatelessWidget {
     required this.page,
     this.coreWords = const [],
     required this.onTap,
+    this.highlightId,
     this.editor,
   });
 
@@ -97,10 +102,13 @@ class BoardGrid extends StatelessWidget {
   }
 
   Widget _button(AACButton button) {
-    return AACGridButton(
+    return Highlight(
       key: ValueKey(button.id),
-      button: button,
-      onTap: (position) => onTap(button, position),
+      on: button.id == highlightId,
+      child: AACGridButton(
+        button: button,
+        onTap: (position) => onTap(button, position),
+      ),
     );
   }
 }

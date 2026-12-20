@@ -15,6 +15,7 @@ import 'services/file_board_store.dart';
 import 'services/media_library.dart';
 import 'services/speech_service.dart';
 import 'services/talker.dart';
+import 'services/word_predictor.dart';
 import 'services/vocabulary_format.dart';
 import 'state/message_controller.dart';
 import 'state/phrases_controller.dart';
@@ -34,7 +35,8 @@ Future<void> main() async {
   final saved = boards.vocabulary;
   final settings = SettingsController();
   final phrases = PhrasesController();
-  await Future.wait([settings.load(), phrases.load()]);
+  final predictor = WordPredictor();
+  await Future.wait([settings.load(), phrases.load(), predictor.load()]);
 
   runApp(
     AACApp(
@@ -46,6 +48,7 @@ Future<void> main() async {
       boardsDamaged: boards.damaged,
       settings: settings,
       phrases: phrases,
+      predictor: predictor,
       alert: AlertService(),
     ),
   );
@@ -81,6 +84,7 @@ class AACApp extends StatefulWidget {
   final bool boardsDamaged;
   final SettingsController settings;
   final PhrasesController phrases;
+  final WordPredictor predictor;
   final AlertService alert;
 
   const AACApp({
@@ -91,6 +95,7 @@ class AACApp extends StatefulWidget {
     this.boardsDamaged = false,
     required this.settings,
     required this.phrases,
+    required this.predictor,
     required this.alert,
   });
 
@@ -130,6 +135,7 @@ class _AACAppState extends State<AACApp> {
         message: _message,
         settings: widget.settings,
         phrases: widget.phrases,
+        predictor: widget.predictor,
         talker: _talker,
         alert: widget.alert,
         boardsDamaged: widget.boardsDamaged,

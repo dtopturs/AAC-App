@@ -1,0 +1,97 @@
+import '../models/aac_models.dart';
+
+/// Where a button is, and how to get to it from the home page.
+class WordPlace {
+  final AACButton button;
+
+  /// The pages on the way, from home to the one with the button.
+  final List<String> pageIds;
+
+  /// The folders to press on the way, one for each page but the last.
+  final List<AACButton> folders;
+
+  const WordPlace(this.button, this.pageIds, this.folders);
+
+  /// What to press next on [pageId], or null if the way there is through Home.
+  /// [coreWordIds] are the buttons that can be pressed on any page.
+  String? nextStep(String pageId, {Set<String> coreWordIds = const {}}) {
+    if (coreWordIds.contains(button.id)) return button.id;
+    final at = pageIds.indexOf(pageId);
+    if (at < 0) return null;
+    return at == pageIds.length - 1 ? button.id : folders[at].id;
+  }
+}
+
+/// Knows the shortest way to every button that can be seen.
+class WordIndex {
+  final List<WordPlace> _places = [];
+  final Map<String, WordPlace> _byWord = {};
+  final Map<String, WordPlace> _byId = {};
+
+  WordIndex(Vocabulary vocabulary) {
+    final seen = {vocabulary.homePageId};
+    final queue = [
+      (
+        page: vocabulary.homePage,
+        pageIds: [vocabulary.homePageId],
+        folders: const <AACButton>[],
+      ),
+    ];
+    // Nearest pages first, so the first place found for a word is the closest.
+    for (var i = 0; i < queue.length; i++) {
+      final (:page, :pageIds, :folders) = queue[i];
+      for (var row = 0; row < page.rows; row++) {
+        for (var column = 0; column < page.columns; column++) {
+          final button = page.buttonAt(row, column);
+          if (button == null || button.hidden) continue;
+          if (button.action == ButtonAction.openFolder) {
+            final target = vocabulary.pages[button.targetPageId];
+            if (target == null) continue;
+            if (seen.add(target.id)) {
+              queue.add((
+                page: target,
+                pageIds: [...pageIds, target.id],
+                folders: [...folders, button],
+              ));
+            }
+          } else if (button.action != ButtonAction.speak) {
+            continue;
+          }
+          final place = WordPlace(button, pageIds, folders);
+          _places.add(place);
+          _byId[button.id] = place;
+          if (button.action == ButtonAction.speak) {
+            _byWord.putIfAbsent(button.label.en.toLowerCase(), () => place);
+          }
+        }
+      }
+    }
+  }
+
+  List<WordPlace> get places => List.unmodifiable(_places);
+
+  WordPlace? placeOf(String buttonId) => _byId[buttonId];
+
+  /// The nearest place of exactly this word.
+  WordPlace? placeOfWord(String word) => _byWord[word.trim().toLowerCase()];
+
+  /// Best matches first: the exact word, then words starting with [text], then
+  /// phrases with a word that starts with it.
+  List<WordPlace> find(String text, {int limit = 24}) {
+    final query = text.trim().toLowerCase();
+    if (query.isEmpty) return const [];
+    final ranked = List.generate(3, (_) => <WordPlace>[]);
+    for (final place in _places) {
+      final name = place.button.label.en.toLowerCase();
+      final korean = place.button.label.ko;
+      if (name == query || korean == query) {
+        ranked[0].add(place);
+      } else if (name.startsWith(query) || (korean ?? '').startsWith(query)) {
+        ranked[1].add(place);
+      } else if (name.split(' ').any((part) => part.startsWith(query))) {
+        ranked[2].add(place);
+      }
+    }
+    return ranked.expand((places) => places).take(limit).toList();
+  }
+}

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 import 'control_button.dart';
+import 'highlight.dart';
 
 /// The controls that stay in the same place on every page.
 class SideBar extends StatelessWidget {
@@ -9,6 +10,13 @@ class SideBar extends StatelessWidget {
 
   final VoidCallback? onHome;
   final VoidCallback? onBack;
+
+  /// True when Home is the next step to a word being looked for.
+  final bool highlightHome;
+  final bool keyboardOpen;
+  final VoidCallback? onKeyboard;
+  final bool searchOpen;
+  final VoidCallback? onSearch;
   final bool phrasesOpen;
   final VoidCallback? onPhrases;
   final bool alertPlaying;
@@ -20,6 +28,11 @@ class SideBar extends StatelessWidget {
     super.key,
     required this.onHome,
     required this.onBack,
+    required this.highlightHome,
+    required this.keyboardOpen,
+    required this.onKeyboard,
+    required this.searchOpen,
+    required this.onSearch,
     required this.phrasesOpen,
     required this.onPhrases,
     required this.alertPlaying,
@@ -32,7 +45,22 @@ class SideBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final buttons = [
       ControlButton(Icons.arrow_back_rounded, 'Back', onTap: onBack),
-      ControlButton(Icons.home_rounded, 'Home', onTap: onHome),
+      Highlight(
+        on: highlightHome,
+        child: ControlButton(Icons.home_rounded, 'Home', onTap: onHome),
+      ),
+      ControlButton(
+        Icons.keyboard_rounded,
+        'Keyboard',
+        selected: keyboardOpen,
+        onTap: onKeyboard,
+      ),
+      ControlButton(
+        Icons.search_rounded,
+        'Search',
+        selected: searchOpen,
+        onTap: onSearch,
+      ),
       ControlButton(
         Icons.favorite_rounded,
         'Phrases',
