@@ -17,6 +17,8 @@ class SideBar extends StatelessWidget {
   final VoidCallback? onKeyboard;
   final bool searchOpen;
   final VoidCallback? onSearch;
+  final bool practiceOpen;
+  final VoidCallback? onPractice;
   final bool phrasesOpen;
   final VoidCallback? onPhrases;
   final bool alertPlaying;
@@ -33,6 +35,8 @@ class SideBar extends StatelessWidget {
     required this.onKeyboard,
     required this.searchOpen,
     required this.onSearch,
+    required this.practiceOpen,
+    required this.onPractice,
     required this.phrasesOpen,
     required this.onPhrases,
     required this.alertPlaying,
@@ -66,6 +70,12 @@ class SideBar extends StatelessWidget {
         'Phrases',
         selected: phrasesOpen,
         onTap: onPhrases,
+      ),
+      ControlButton(
+        Icons.school_rounded,
+        'Practice',
+        selected: practiceOpen,
+        onTap: onPractice,
       ),
       ControlButton(
         alertPlaying ? Icons.stop_rounded : Icons.notifications_active_rounded,

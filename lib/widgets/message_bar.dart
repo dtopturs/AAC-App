@@ -5,6 +5,7 @@ import '../state/message_controller.dart';
 import 'aac_grid_button.dart';
 import 'app_colors.dart';
 import 'control_button.dart';
+import 'highlight.dart';
 
 /// Shows the message being built, with buttons to fix it and say it.
 class MessageBar extends StatelessWidget {
@@ -17,12 +18,16 @@ class MessageBar extends StatelessWidget {
   final VoidCallback onClear;
   final VoidCallback onSpeak;
 
+  /// Draws attention to Speak, as the next thing to press.
+  final bool highlightSpeak;
+
   const MessageBar({
     super.key,
     required this.message,
     required this.onDeleteLast,
     required this.onClear,
     required this.onSpeak,
+    this.highlightSpeak = false,
   });
 
   @override
@@ -68,11 +73,14 @@ class MessageBar extends StatelessWidget {
             ),
             SizedBox(
               width: buttonWidth,
-              child: ControlButton(
-                Icons.volume_up_rounded,
-                'Speak',
-                color: AppColors.speak,
-                onTap: message.isEmpty ? null : onSpeak,
+              child: Highlight(
+                on: highlightSpeak,
+                child: ControlButton(
+                  Icons.volume_up_rounded,
+                  'Speak',
+                  color: AppColors.speak,
+                  onTap: message.isEmpty ? null : onSpeak,
+                ),
               ),
             ),
           ],

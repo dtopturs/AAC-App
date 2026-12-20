@@ -7,6 +7,11 @@ import '../models/aac_models.dart';
 import '../models/board_editing.dart';
 import '../models/phrase.dart';
 import '../models/settings.dart';
+import '../practice/practice_log.dart';
+import '../practice/practice_prompts.dart';
+import '../practice/practice_screen.dart';
+import '../practice/practice_session.dart';
+import '../practice/practice_views.dart';
 import '../services/alert_service.dart';
 import '../services/backup.dart';
 import '../services/media_library.dart';
@@ -35,7 +40,7 @@ import 'button_editor.dart';
 import 'settings_screen.dart';
 
 /// What is shown below the message.
-enum _Panel { board, phrases, keyboard, search }
+enum _Panel { board, phrases, keyboard, search, practice }
 
 /// The main screen: the message being built, above the board.
 class TalkScreen extends StatefulWidget {
@@ -44,6 +49,7 @@ class TalkScreen extends StatefulWidget {
   final SettingsController settings;
   final PhrasesController phrases;
   final WordPredictor predictor;
+  final PracticeLog practice;
   final Talker talker;
   final AlertService alert;
 
@@ -60,6 +66,7 @@ class TalkScreen extends StatefulWidget {
     required this.settings,
     required this.phrases,
     required this.predictor,
+    required this.practice,
     required this.talker,
     required this.alert,
     this.earlier,
@@ -80,6 +87,15 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
 
   /// The word the person is being shown the way to.
   WordPlace? _guide;
+
+  /// The round of practice going on, or just finished.
+  PracticeSession? _practice;
+  PracticeKind? _practiceKind;
+
+  /// What was being said before practice, to put back afterwards.
+  List<AACButton> _messageBefore = const [];
+
+  bool get _isPracticing => !(_practice?.isFinished ?? true);
   bool _editing = false;
 
   VocabularyController get vocabulary => widget.vocabulary;
@@ -134,7 +150,8 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
   void _pickWord(AACButton button, Rect position) {
     if (settings.animateWords) _flyToMessage(button, position);
     message.add(button, startNewIfSpoken: settings.newMessageAfterSpeaking);
-    if (settings.speakEachWord) _speakWord(button);
+    final spoken = settings.speakEachWord ? _speakWord(button) : null;
+    _respondToPractice([button], spoken: false, after: spoken);
   }
 
   // ── Typing and searching ──────────────────────────────────────────────────
@@ -232,7 +249,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     final wasHeard =
         result == SpeechResult.spoken || result == SpeechResult.noEnglishVoice;
     if (wasHeard && identical(words, message.buttons)) message.markSpoken();
-    if (wasHeard && settings.learnWords) {
+    if (wasHeard && settings.learnWords && !_isPracticing) {
       unawaited(
         widget.predictor
             .learn([for (final word in words) word.label.en])
@@ -240,6 +257,10 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
       );
     }
     _reportSpeech(result);
+    // Practice also works while speech doesn't.
+    if (result != SpeechResult.replaced) {
+      _respondToPractice(words, spoken: true);
+    }
   }
 
   Future<void> _speakWord(AACButton button) async {
@@ -323,6 +344,14 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
           predictor: widget.predictor,
           backup: widget.earlier == null ? null : this,
           onEditBoards: _startEditing,
+          onPractice: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => PracticeProgressScreen(
+                log: widget.practice,
+                index: vocabulary.index,
+              ),
+            ),
+          ),
           onReset: _resetBoards,
         ),
       ),
@@ -359,6 +388,140 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     vocabulary.goHome();
   }
 
+  // ── Practice ──────────────────────────────────────────────────────────────
+
+  List<String> get _words => [
+    for (final button in message.buttons) button.label.en,
+  ];
+
+  void _startPractice(PracticeKind? kind) {
+    final session = PracticeSession.start(
+      vocabulary.index,
+      kind: kind,
+      own: widget.practice.ownPrompts,
+    );
+    if (session == null) {
+      _showNotice(
+        'None of these can be answered with the words on the boards.',
+      );
+      return;
+    }
+    if (_practice == null) _messageBefore = message.buttons;
+    setState(() {
+      _practice = session;
+      _practiceKind = kind;
+      _guide = null;
+      _panel = _Panel.board;
+    });
+    _showPrompt();
+  }
+
+  /// Starts each prompt from the home page with an empty message.
+  void _showPrompt() {
+    message.clear();
+    vocabulary.goHome();
+    _sayPrompt();
+  }
+
+  void _sayPrompt() => _sayText(_practice!.prompt.text);
+
+  Future<SpeechResult> _sayText(String text) =>
+      widget.talker.say([AACButton(id: 'app', label: LocalizedText(text))]);
+
+  Future<void> _respondToPractice(
+    List<AACButton> buttons, {
+    required bool spoken,
+    Future<void>? after,
+  }) async {
+    final session = _practice;
+    if (session == null || !_isPracticing) return;
+    final response = session.respond([
+      for (final button in buttons) button.label.en,
+    ], spoken: spoken);
+    switch (response) {
+      case PracticeResponse.answered:
+        setState(() {});
+        // Let the person be heard before replying.
+        await after;
+        await widget.talker.speech.finished(
+          buttons.map((button) => button.spoken.of('en')).join(' '),
+        );
+        if (!mounted || _practice != session || !session.isAnswered) return;
+        _sayText(session.prompt.reply);
+      case PracticeResponse.tryAgain:
+        setState(() {});
+        _showNotice('Thank you. Here is a little help.');
+      case PracticeResponse.leave:
+        _endPractice();
+      case PracticeResponse.ignore:
+        break;
+    }
+  }
+
+  void _practiceHint() {
+    final session = _practice!;
+    setState(session.showHint);
+    if (session.hint == 1) _sayPrompt();
+  }
+
+  void _nextPrompt() {
+    final session = _practice!;
+    session.next();
+    if (!session.isFinished) {
+      setState(() {});
+      _showPrompt();
+      return;
+    }
+    widget.talker.stop();
+    message.clear();
+    _logPractice(session);
+    setState(() => _panel = _Panel.practice);
+  }
+
+  void _logPractice(PracticeSession session) {
+    unawaited(
+      widget.practice
+          .add(session)
+          .catchError((Object e) => debugPrint('Saving practice failed: $e')),
+    );
+  }
+
+  /// Goes back to talking, whether or not the round was finished.
+  void _endPractice() {
+    final session = _practice;
+    if (session != null && !session.isFinished) {
+      _logPractice(session);
+      widget.talker.stop();
+      _showNotice('Practice stopped.');
+    }
+    message.replace(_messageBefore);
+    setState(() {
+      _practice = null;
+      _messageBefore = const [];
+      _panel = _Panel.board;
+    });
+  }
+
+  /// The next word to press, once a hint shows the way.
+  WordPlace? get _practiceStep {
+    final session = _practice;
+    if (session == null || !_isPracticing) return null;
+    if (session.isAnswered || session.hint < 2) return null;
+    final word = session.nextWord(vocabulary.index, _words);
+    return word == null ? null : vocabulary.index.placeOfWord(word);
+  }
+
+  bool get _speakIsNext {
+    final session = _practice;
+    return session != null &&
+        _isPracticing &&
+        !session.isAnswered &&
+        session.hint >= 2 &&
+        session.prompt.answers.isNotEmpty &&
+        message.buttons.isNotEmpty &&
+        session.nextWord(vocabulary.index, _words) == null;
+  }
+
   // ── Backup ────────────────────────────────────────────────────────────────
 
   @override
@@ -391,6 +554,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
 
   void _startEditing() {
     Navigator.of(context).popUntil((route) => route.isFirst);
+    if (_practice != null) _endPractice();
     setState(() {
       _editing = true;
       _panel = _Panel.board;
@@ -560,7 +724,11 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
       builder: (context, _) {
         final look = FrameLook.of(context);
         final bar = ListenableBuilder(
-          listenable: Listenable.merge([vocabulary, widget.alert.playing]),
+          listenable: Listenable.merge([
+            vocabulary,
+            widget.alert.playing,
+            if (_practice != null) message,
+          ]),
           builder: (_, _) => _sideBar(),
         );
         return AnnotatedRegion(
@@ -593,12 +761,16 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
                             ),
                           )
                         else
-                          MessageBar(
-                            key: _messageBarKey,
-                            message: message,
-                            onDeleteLast: message.removeLast,
-                            onClear: _clearMessage,
-                            onSpeak: _speakMessage,
+                          ListenableBuilder(
+                            listenable: message,
+                            builder: (_, _) => MessageBar(
+                              key: _messageBarKey,
+                              message: message,
+                              onDeleteLast: message.removeLast,
+                              onClear: _clearMessage,
+                              onSpeak: _speakMessage,
+                              highlightSpeak: _speakIsNext,
+                            ),
                           ),
                         Expanded(
                           child: NoticeArea(
@@ -609,12 +781,14 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
                                   listenable: vocabulary,
                                   builder: (_, _) => _PageTitle(_title()),
                                 ),
+                                if (_isPracticing) _practiceBar(),
                                 Expanded(
                                   child: switch (_panel) {
                                     _Panel.board => _board(),
                                     _Panel.phrases => _phrases(),
                                     _Panel.keyboard => _keyboard(),
                                     _Panel.search => _search(),
+                                    _Panel.practice => _practicePanel(),
                                   },
                                 ),
                               ],
@@ -640,6 +814,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
       _Panel.phrases => 'Phrases',
       _Panel.keyboard => 'Keyboard',
       _Panel.search => 'Search',
+      _Panel.practice => 'Practice',
       _Panel.board when guide != null =>
         'Finding "${guide.button.label.en}": press the button with the ring',
       _Panel.board => vocabulary.currentPage.name.en,
@@ -647,7 +822,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
   }
 
   /// The button to press next on the way to the word being looked for.
-  String? get _nextStep => _guide?.nextStep(
+  String? get _nextStep => (_guide ?? _practiceStep)?.nextStep(
     vocabulary.currentPage.id,
     coreWordIds: {for (final word in _shownCoreWords) word.id},
   );
@@ -663,7 +838,8 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     return SideBar(
       onHome: !onBoard || !vocabulary.isHome ? _goHome : null,
       onBack: !onBoard || vocabulary.canGoBack ? _goBack : null,
-      highlightHome: onBoard && _guide != null && _nextStep == null,
+      highlightHome:
+          onBoard && (_guide ?? _practiceStep) != null && _nextStep == null,
       keyboardOpen: _panel == _Panel.keyboard,
       onKeyboard: _editing ? null : () => _togglePanel(_Panel.keyboard),
       searchOpen: _panel == _Panel.search || _guide != null,
@@ -672,6 +848,12 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
           : _guide != null
           ? () => setState(() => _guide = null)
           : () => _togglePanel(_Panel.search),
+      practiceOpen: _panel == _Panel.practice || _practice != null,
+      onPractice: _editing
+          ? null
+          : _practice != null
+          ? _endPractice
+          : () => _togglePanel(_Panel.practice),
       phrasesOpen: _panel == _Panel.phrases,
       onPhrases: _editing ? null : () => _togglePanel(_Panel.phrases),
       alertPlaying: widget.alert.playing.value,
@@ -686,7 +868,10 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
 
   Widget _board() {
     return ListenableBuilder(
-      listenable: vocabulary,
+      // During practice, the next step also depends on the message.
+      listenable: _practice == null
+          ? vocabulary
+          : Listenable.merge([vocabulary, message]),
       builder: (_, _) => BoardGrid(
         page: vocabulary.currentPage,
         coreWords: _shownCoreWords,
@@ -718,6 +903,31 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
       onSpace: _typeSpace,
       onWord: _pickPrediction,
     );
+  }
+
+  Widget _practiceBar() {
+    final session = _practice!;
+    return PracticeBar(
+      session: session,
+      answer: session.hint < PracticeSession.maxHint
+          ? null
+          : session.suggestedAnswer(vocabulary.index, _words).join(' '),
+      onRepeat: _sayPrompt,
+      onHint: _practiceHint,
+      onNext: _nextPrompt,
+    );
+  }
+
+  Widget _practicePanel() {
+    final session = _practice;
+    if (session != null && session.isFinished) {
+      return PracticeSummary(
+        session: session,
+        onAgain: () => _startPractice(_practiceKind),
+        onDone: _endPractice,
+      );
+    }
+    return PracticeMenu(onStart: _startPractice);
   }
 
   Widget _search() => SearchView(index: vocabulary.index, onChosen: _showWayTo);

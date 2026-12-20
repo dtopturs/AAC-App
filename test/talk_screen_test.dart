@@ -7,6 +7,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_application_1/main.dart';
 import 'package:flutter_application_1/models/aac_models.dart';
 import 'package:flutter_application_1/models/settings.dart';
+import 'package:flutter_application_1/practice/practice_log.dart';
+import 'package:flutter_application_1/practice/practice_prompts.dart';
+import 'package:flutter_application_1/practice/practice_views.dart';
 import 'package:flutter_application_1/services/vocabulary_format.dart';
 import 'package:flutter_application_1/services/word_predictor.dart';
 import 'package:flutter_application_1/state/phrases_controller.dart';
@@ -34,6 +37,7 @@ void main() {
   late SettingsController settings;
   late PhrasesController phrases;
   late FakeAlert alert;
+  late PracticeLog practice;
   var speechWorks = true;
 
   setUp(() {
@@ -58,6 +62,7 @@ void main() {
     settings = SettingsController();
     phrases = PhrasesController();
     alert = FakeAlert();
+    practice = PracticeLog();
     if (withSettings != null) await settings.update(withSettings);
     await settings.load();
     await phrases.load();
@@ -86,6 +91,7 @@ void main() {
         settings: settings,
         phrases: phrases,
         predictor: WordPredictor(),
+        practice: practice,
         alert: alert,
       ),
     );
@@ -734,6 +740,124 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('FINDING'), findsNothing);
     expect(find.widgetWithText(MessageBar, 'amazing'), findsOneWidget);
+  });
+
+  Finder practiceButton(String label) =>
+      find.descendant(of: find.byType(PracticeBar), matching: find.text(label));
+
+  testWidgets('a whole round of finding words, with hints that show the way', (
+    tester,
+  ) async {
+    await openApp(tester, withSettings: const Settings(speakEachWord: false));
+    await tester.tap(gridButton('more'));
+    await tester.pumpAndSettle();
+    await tester.tap(barButton('Practice'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Find words'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(MessageBar, 'more'), findsNothing);
+
+    for (var i = 1; i <= 5; i++) {
+      expect(find.text('$i of 5'), findsOneWidget);
+      expect(spoken().last, startsWith('Find "'));
+      await tester.tap(practiceButton('Hint'));
+      await tester.tap(practiceButton('Hint'));
+      await tester.pumpAndSettle();
+      final ringed = find.descendant(
+        of: find.byWidgetPredicate((w) => w is Highlight && w.on),
+        matching: find.byType(AACGridButton),
+      );
+      await tester.tap(ringed);
+      await tester.pump(const Duration(seconds: 8));
+      await tester.pumpAndSettle();
+      expect(spoken().last, startsWith('You found'));
+      await tester.tap(practiceButton('Next'));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Practice finished'), findsOneWidget);
+    expect(find.textContaining('5 prompts with a hint'), findsOneWidget);
+    expect(practice.rounds.single.withHints, 5);
+
+    await tester.tap(find.text('Back to talking'));
+    await tester.pumpAndSettle();
+    // What was being said before is back.
+    expect(find.widgetWithText(MessageBar, 'more'), findsOneWidget);
+    expect(find.byType(PracticeBar), findsNothing);
+  });
+
+  testWidgets('a helper\'s own prompt is answered by speaking', (tester) async {
+    await openApp(tester, withSettings: const Settings(speakEachWord: false));
+    await openSettings(tester);
+    await tapSetting(tester, find.text('Progress and your own prompts'));
+    await tester.tap(find.text('Add a prompt'));
+    await tester.pumpAndSettle();
+    await tester.enterText(field('Question or situation'), 'Lunch is ready.');
+    final answers = field('Answers, separated by commas (optional)');
+    await tester.enterText(answers, 'blorp');
+    await tester.tap(find.text('Add'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('not on the boards'), findsOneWidget);
+    await tester.enterText(answers, 'all done, want more');
+    await tester.tap(find.text('Add'));
+    await tester.pumpAndSettle();
+    final own = practice.ownPrompts.single;
+    expect(own.kind, PracticeKind.situation);
+    expect(own.answers, [
+      ['all done'],
+      ['want', 'more'],
+    ]);
+  });
+
+  testWidgets('practice can be left at any time, also by saying stop', (
+    tester,
+  ) async {
+    await openApp(tester, withSettings: const Settings(speakEachWord: false));
+    for (final leave in [
+      () => tester.tap(barButton('Practice')),
+      () async {
+        await tester.tap(gridButton('stop'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Speak'));
+      },
+    ]) {
+      await tester.tap(barButton('Practice'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Build phrases'));
+      await tester.pumpAndSettle();
+      // Not a phrase that "stop" answers.
+      while (find.text('Say "stop it".').evaluate().isNotEmpty) {
+        await tester.tap(practiceButton('Skip'));
+        await tester.pumpAndSettle();
+      }
+      await leave();
+      await tester.pumpAndSettle();
+      expect(find.byType(PracticeBar), findsNothing);
+      expect(gridButtons, findsNWidgets(60));
+    }
+  });
+
+  testWidgets('practice fits small screens and large text', (tester) async {
+    await openApp(tester);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    for (final size in const [Size(960, 600), Size(800, 360)]) {
+      tester.view.physicalSize = size;
+      await tester.pumpAndSettle();
+      await tester.tap(barButton('Practice'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.text('Start practicing'));
+      await tester.pumpAndSettle();
+      for (var i = 0; i < 5; i++) {
+        await tester.tap(practiceButton('Skip'));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      }
+      await tester.ensureVisible(find.text('Back to talking'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Back to talking'));
+      await tester.pumpAndSettle();
+    }
   });
 
   testWidgets('every look and bigger words work at once, everywhere', (

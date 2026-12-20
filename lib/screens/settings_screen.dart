@@ -20,6 +20,9 @@ class SettingsScreen extends StatefulWidget {
   final BackupSource? backup;
   final VoidCallback onEditBoards;
 
+  /// Opens practice progress and prompts.
+  final VoidCallback onPractice;
+
   /// Puts back the original boards.
   final Future<void> Function() onReset;
 
@@ -30,6 +33,7 @@ class SettingsScreen extends StatefulWidget {
     required this.predictor,
     required this.backup,
     required this.onEditBoards,
+    required this.onPractice,
     required this.onReset,
   });
 
@@ -90,6 +94,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       onTap: widget.onEditBoards,
                     ),
                     _passcodeTile(),
+                  ]),
+                  const _Heading('Practice'),
+                  _Section([
+                    ListTile(
+                      title: const Text('Progress and your own prompts'),
+                      subtitle: const Text(
+                        'See what needs work, and add questions from real '
+                        'life.',
+                      ),
+                      trailing: const Icon(Icons.school_rounded),
+                      onTap: widget.onPractice,
+                    ),
                   ]),
                   const _Heading('Voice'),
                   _Section([
@@ -177,10 +193,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   _Section([
                     ListTile(
                       title: const Text('Reset all boards'),
-                      subtitle: const Text(
-                        'Puts back the original boards and deletes your '
-                        'changes.',
-                      ),
+                      subtitle: const Text('Puts back the original boards.'),
                       trailing: const Icon(Icons.restart_alt_rounded),
                       onTap: _confirmReset,
                     ),
@@ -241,8 +254,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (context) => AlertDialog(
         title: const Text('Reset all boards?'),
         content: const Text(
-          'Every board goes back to the original version. Your changes to the '
-          'boards will be deleted. This cannot be undone.',
+          'Every board goes back to the original version. A copy of your boards '
+          'is kept under "Earlier versions" for a while.',
         ),
         actions: [
           TextButton(

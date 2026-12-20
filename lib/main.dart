@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'models/aac_models.dart';
+import 'practice/practice_log.dart';
 import 'screens/talk_screen.dart';
 import 'services/alert_service.dart';
 import 'services/backup.dart';
@@ -38,7 +39,13 @@ Future<void> main() async {
   final settings = SettingsController();
   final phrases = PhrasesController();
   final predictor = WordPredictor();
-  await Future.wait([settings.load(), phrases.load(), predictor.load()]);
+  final practice = PracticeLog();
+  await Future.wait([
+    settings.load(),
+    phrases.load(),
+    predictor.load(),
+    practice.load(),
+  ]);
 
   final earlier = folder == null ? null : EarlierVersions(folder);
   if (saved != null && !boards.damaged) {
@@ -61,6 +68,7 @@ Future<void> main() async {
       settings: settings,
       phrases: phrases,
       predictor: predictor,
+      practice: practice,
       alert: AlertService(),
       earlier: earlier,
     ),
@@ -98,6 +106,7 @@ class AACApp extends StatefulWidget {
   final SettingsController settings;
   final PhrasesController phrases;
   final WordPredictor predictor;
+  final PracticeLog practice;
   final AlertService alert;
   final EarlierVersions? earlier;
 
@@ -110,6 +119,7 @@ class AACApp extends StatefulWidget {
     required this.settings,
     required this.phrases,
     required this.predictor,
+    required this.practice,
     required this.alert,
     this.earlier,
   });
@@ -158,6 +168,7 @@ class _AACAppState extends State<AACApp> {
         settings: widget.settings,
         phrases: widget.phrases,
         predictor: widget.predictor,
+        practice: widget.practice,
         talker: _talker,
         alert: widget.alert,
         earlier: widget.earlier,
