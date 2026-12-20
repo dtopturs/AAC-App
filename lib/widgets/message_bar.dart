@@ -60,7 +60,8 @@ class MessageBar extends StatelessWidget {
               child: ControlButton(
                 Icons.backspace_rounded,
                 'Undo word',
-                onTap: message.isEmpty ? null : onDeleteLast,
+                looksEnabled: !message.isEmpty,
+                onTap: onDeleteLast,
               ),
             ),
             SizedBox(
@@ -68,7 +69,8 @@ class MessageBar extends StatelessWidget {
               child: ControlButton(
                 Icons.delete_rounded,
                 'Clear',
-                onTap: message.isEmpty ? null : onClear,
+                looksEnabled: !message.isEmpty,
+                onTap: onClear,
               ),
             ),
             SizedBox(
@@ -79,7 +81,8 @@ class MessageBar extends StatelessWidget {
                   Icons.volume_up_rounded,
                   'Speak',
                   color: AppColors.speak,
-                  onTap: message.isEmpty ? null : onSpeak,
+                  looksEnabled: !message.isEmpty,
+                  onTap: onSpeak,
                 ),
               ),
             ),

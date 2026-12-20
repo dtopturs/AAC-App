@@ -943,6 +943,21 @@ void main() {
     }
   });
 
+  testWidgets('Speak works even before the screen shows the first word', (
+    tester,
+  ) async {
+    await openApp(tester, withSettings: const Settings(speakEachWord: false));
+    final speak = find.text('Speak');
+    await tester.tap(speak);
+    await tester.pumpAndSettle();
+    expect(spoken(), isEmpty);
+    // No frame is drawn between these two taps, as on a slow device.
+    await tester.tap(gridButton('help'));
+    await tester.tap(speak);
+    await tester.pumpAndSettle();
+    expect(spoken(), ['help']);
+  });
+
   testWidgets('practice fits small screens and large text', (tester) async {
     await openApp(tester);
     tester.platformDispatcher.textScaleFactorTestValue = 2;

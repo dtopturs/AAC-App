@@ -243,6 +243,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
   }
 
   Future<void> _speakMessage() async {
+    if (message.isEmpty) return;
     _finishTyping();
     final words = message.buttons;
     final result = await widget.talker.say(words);

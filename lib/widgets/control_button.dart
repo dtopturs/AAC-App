@@ -11,6 +11,10 @@ class ControlButton extends StatelessWidget {
   /// Null means the usual color for controls.
   final Color? color;
   final bool? selected;
+
+  /// Whether it looks usable. Taps are passed on either way, so one that comes
+  /// before the screen has caught up is not lost.
+  final bool? looksEnabled;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
 
@@ -21,6 +25,7 @@ class ControlButton extends StatelessWidget {
     this.hint,
     this.color,
     this.selected,
+    this.looksEnabled,
     required this.onTap,
     this.onLongPress,
   });
@@ -28,11 +33,12 @@ class ControlButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isOn = selected ?? false;
+    final enabled = looksEnabled ?? onTap != null;
     final color = this.color ?? FrameLook.of(context).control;
     final foreground = isOn ? color : Colors.white;
     return Semantics(
       button: true,
-      enabled: onTap != null,
+      enabled: enabled,
       selected: selected,
       hint: hint,
       child: Material(
@@ -43,7 +49,7 @@ class ControlButton extends StatelessWidget {
           onLongPress: onLongPress,
           borderRadius: BorderRadius.circular(6),
           child: Opacity(
-            opacity: onTap == null ? 0.4 : 1,
+            opacity: enabled ? 1 : 0.4,
             child: Padding(
               padding: const EdgeInsets.all(5),
               child: Center(
