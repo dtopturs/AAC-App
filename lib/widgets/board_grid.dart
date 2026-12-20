@@ -4,6 +4,7 @@ import '../models/aac_models.dart';
 import '../models/board_editing.dart';
 import 'aac_grid_button.dart';
 import 'app_colors.dart';
+import 'frame_look.dart';
 import 'highlight.dart';
 
 /// What happens on the board while it is being edited.
@@ -131,7 +132,7 @@ class _EditableSlot extends StatelessWidget {
       onWillAcceptWithDetails: (details) => details.data != slot,
       onAcceptWithDetails: (details) => editor.onMove(details.data, slot),
       builder: (context, candidates, _) {
-        final content = _content();
+        final content = _content(context);
         final isTarget = candidates.isNotEmpty;
         return DecoratedBox(
           position: DecorationPosition.foreground,
@@ -147,19 +148,22 @@ class _EditableSlot extends StatelessWidget {
     );
   }
 
-  Widget _content() {
+  Widget _content(BuildContext context) {
     final button = this.button;
     if (button == null) {
       return Semantics(
         button: true,
         label: 'Empty, row ${slot.row + 1}, column ${slot.column + 1}',
         child: Material(
-          color: Colors.white10,
+          color: FrameLook.of(context).onFrame.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(5),
           child: InkWell(
             onTap: () => editor.onEdit(slot),
-            child: const Center(
-              child: Icon(Icons.add_rounded, color: Colors.white54),
+            child: Center(
+              child: Icon(
+                Icons.add_rounded,
+                color: FrameLook.of(context).onFrame.withValues(alpha: 0.6),
+              ),
             ),
           ),
         ),

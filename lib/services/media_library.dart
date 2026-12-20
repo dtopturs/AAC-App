@@ -98,6 +98,30 @@ class MediaLibrary {
     return mediaFile('${newId('recording')}.m4a');
   }
 
+  Future<Map<String, Uint8List>> allMedia() => _readAll(_media);
+  Future<Map<String, Uint8List>> allSymbols() => _readAll(_symbols);
+
+  Future<Map<String, Uint8List>> _readAll(Directory folder) async => {
+    if (await folder.exists())
+      await for (final file in folder.list())
+        if (file is File && !file.path.endsWith('.tmp'))
+          file.uri.pathSegments.last: await file.readAsBytes(),
+  };
+
+  /// Adds files from a backup. Ones that are already here stay as they are.
+  Future<void> addFiles(
+    Map<String, Uint8List> media,
+    Map<String, Uint8List> symbols,
+  ) async {
+    for (final (folder, files) in [(_media, media), (_symbols, symbols)]) {
+      await folder.create(recursive: true);
+      for (final MapEntry(key: name, value: bytes) in files.entries) {
+        final file = File('${folder.path}/$name');
+        if (!await file.exists()) await _write(file, bytes);
+      }
+    }
+  }
+
   Future<void> _write(File file, Uint8List bytes) async {
     final temporary = File('${file.path}.tmp');
     await temporary.writeAsBytes(bytes, flush: true);

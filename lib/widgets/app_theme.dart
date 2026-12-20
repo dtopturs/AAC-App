@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../models/settings.dart';
 import 'app_colors.dart';
+import 'frame_look.dart';
 
 /// The look of settings, dialogs and notices.
-ThemeData buildAppTheme() {
+ThemeData buildAppTheme(Settings settings) {
   final colors = ColorScheme.fromSeed(
     seedColor: AppColors.control,
     primary: AppColors.control,
@@ -13,6 +15,7 @@ ThemeData buildAppTheme() {
     borderRadius: BorderRadius.circular(8),
   );
   return ThemeData(
+    extensions: [FrameLook.from(settings)],
     colorScheme: colors,
     scaffoldBackgroundColor: AppColors.softPaper,
     appBarTheme: const AppBarTheme(

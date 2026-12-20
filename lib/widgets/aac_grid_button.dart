@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/aac_models.dart';
 import 'app_colors.dart';
+import 'frame_look.dart';
 import 'picture_view.dart';
 
 /// How a button looks: its picture above its word, or just its word.
@@ -24,6 +25,7 @@ class AACTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = button.color;
+    final fontSize = this.fontSize * FrameLook.of(context).wordScale;
     final content = Padding(
       padding: EdgeInsets.fromLTRB(3, _isFolder ? 7 : 4, 3, 2),
       child: button.picture == null

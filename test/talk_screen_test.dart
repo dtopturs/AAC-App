@@ -736,6 +736,24 @@ void main() {
     expect(find.widgetWithText(MessageBar, 'amazing'), findsOneWidget);
   });
 
+  testWidgets('every look and bigger words work at once, everywhere', (
+    tester,
+  ) async {
+    await openApp(tester);
+    for (final look in AppLook.values) {
+      await settings.update(Settings(look: look, bigWords: true));
+      await tester.pumpAndSettle();
+      for (final panel in ['Keyboard', 'Search', 'Phrases']) {
+        await tester.tap(barButton(panel));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull, reason: '$panel in $look');
+      }
+      await tester.tap(barButton('Home'));
+      await tester.pumpAndSettle();
+      expect(gridButtons, findsNWidgets(60));
+    }
+  });
+
   testWidgets('keyboard and search fit small screens', (tester) async {
     await openApp(tester);
     tester.platformDispatcher.textScaleFactorTestValue = 2;

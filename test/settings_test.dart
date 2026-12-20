@@ -26,6 +26,9 @@ void main() {
       showCoreWords: false,
       animateWords: false,
       barOnRight: false,
+      learnWords: false,
+      look: AppLook.black,
+      bigWords: true,
     );
     final json = jsonEncode(changed.toJson());
     final loaded = Settings.fromJson(jsonDecode(json) as Map<String, dynamic>);

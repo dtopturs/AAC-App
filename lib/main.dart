@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -9,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 import 'models/aac_models.dart';
 import 'screens/talk_screen.dart';
 import 'services/alert_service.dart';
+import 'services/backup.dart';
 import 'services/board_store.dart';
 import 'services/clip_player.dart';
 import 'services/file_board_store.dart';
@@ -38,6 +40,16 @@ Future<void> main() async {
   final predictor = WordPredictor();
   await Future.wait([settings.load(), phrases.load(), predictor.load()]);
 
+  final earlier = folder == null ? null : EarlierVersions(folder);
+  if (saved != null && !boards.damaged) {
+    // Doesn't hold up opening the app.
+    unawaited(
+      earlier
+          ?.keep(saved, phrases.phrases)
+          .catchError((Object e) => debugPrint('Automatic copy failed: $e')),
+    );
+  }
+
   runApp(
     AACApp(
       store: store,
@@ -50,6 +62,7 @@ Future<void> main() async {
       phrases: phrases,
       predictor: predictor,
       alert: AlertService(),
+      earlier: earlier,
     ),
   );
 }
@@ -86,6 +99,7 @@ class AACApp extends StatefulWidget {
   final PhrasesController phrases;
   final WordPredictor predictor;
   final AlertService alert;
+  final EarlierVersions? earlier;
 
   const AACApp({
     super.key,
@@ -97,6 +111,7 @@ class AACApp extends StatefulWidget {
     required this.phrases,
     required this.predictor,
     required this.alert,
+    this.earlier,
   });
 
   @override
@@ -126,10 +141,17 @@ class _AACAppState extends State<AACApp> {
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: widget.settings,
+      builder: (_, _) => _app(),
+    );
+  }
+
+  Widget _app() {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'My AAC App',
-      theme: buildAppTheme(),
+      theme: buildAppTheme(widget.settings.value),
       home: TalkScreen(
         vocabulary: _vocabulary,
         message: _message,
@@ -138,6 +160,7 @@ class _AACAppState extends State<AACApp> {
         predictor: widget.predictor,
         talker: _talker,
         alert: widget.alert,
+        earlier: widget.earlier,
         boardsDamaged: widget.boardsDamaged,
       ),
     );

@@ -42,6 +42,9 @@ class Passcode {
       sha256.convert(utf8.encode('$salt$digits')).toString();
 }
 
+/// The colors around the tiles.
+enum AppLook { classic, light, black }
+
 /// How the app talks and looks.
 class Settings {
   static const minSpeed = 0.4;
@@ -68,6 +71,9 @@ class Settings {
   /// Learn which words are used together, to predict them better.
   final bool learnWords;
 
+  final AppLook look;
+  final bool bigWords;
+
   /// Null means settings and editing open without one.
   final Passcode? passcode;
 
@@ -81,6 +87,8 @@ class Settings {
     this.animateWords = true,
     this.barOnRight = true,
     this.learnWords = true,
+    this.look = AppLook.classic,
+    this.bigWords = false,
     this.passcode,
   });
 
@@ -106,6 +114,8 @@ class Settings {
       animateWords: json['animateWords'] as bool? ?? defaults.animateWords,
       barOnRight: json['barOnRight'] as bool? ?? defaults.barOnRight,
       learnWords: json['learnWords'] as bool? ?? defaults.learnWords,
+      look: AppLook.values.asNameMap()[json['look']] ?? defaults.look,
+      bigWords: json['bigWords'] as bool? ?? defaults.bigWords,
       passcode: switch (json['passcode']) {
         {'salt': final String salt, 'hash': final String hash} => Passcode._(
           salt,
@@ -127,6 +137,8 @@ class Settings {
     'animateWords': animateWords,
     'barOnRight': barOnRight,
     'learnWords': learnWords,
+    'look': look.name,
+    'bigWords': bigWords,
     if (passcode != null)
       'passcode': {'salt': passcode!._salt, 'hash': passcode!._hash},
   };
@@ -141,6 +153,8 @@ class Settings {
     bool? animateWords,
     bool? barOnRight,
     bool? learnWords,
+    AppLook? look,
+    bool? bigWords,
     Passcode? Function()? passcode,
   }) {
     return Settings(
@@ -154,6 +168,8 @@ class Settings {
       animateWords: animateWords ?? this.animateWords,
       barOnRight: barOnRight ?? this.barOnRight,
       learnWords: learnWords ?? this.learnWords,
+      look: look ?? this.look,
+      bigWords: bigWords ?? this.bigWords,
       passcode: passcode == null ? this.passcode : passcode(),
     );
   }

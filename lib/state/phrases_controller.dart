@@ -38,6 +38,9 @@ class PhrasesController extends ChangeNotifier {
       if (!identical(other, phrase)) other,
   ]);
 
+  Future<void> replaceAll(List<Phrase> phrases) =>
+      _update(List.unmodifiable(phrases));
+
   Future<void> _update(List<Phrase> phrases) {
     _phrases = phrases;
     notifyListeners();

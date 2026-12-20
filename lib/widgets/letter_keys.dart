@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'frame_look.dart';
 
 /// A large on-screen keyboard that leaves the message in view.
 class LetterKeys extends StatefulWidget {
@@ -96,7 +97,7 @@ class _Key extends StatelessWidget {
       excludeSemantics: true,
       onTap: onTap,
       child: Material(
-        color: dark ? AppColors.control : AppColors.paper,
+        color: dark ? FrameLook.of(context).control : AppColors.paper,
         borderRadius: BorderRadius.circular(6),
         child: InkWell(
           onTap: onTap,

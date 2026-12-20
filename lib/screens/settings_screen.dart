@@ -6,6 +6,7 @@ import '../services/word_predictor.dart';
 import '../state/settings_controller.dart';
 import '../widgets/about_dialog.dart';
 import '../widgets/app_colors.dart';
+import '../widgets/backup_section.dart';
 import '../widgets/passcode_dialog.dart';
 
 /// Where a helper changes how the app talks and looks.
@@ -14,6 +15,9 @@ class SettingsScreen extends StatefulWidget {
   final SpeechService speech;
 
   final WordPredictor predictor;
+
+  /// Null if backups aren't possible here.
+  final BackupSource? backup;
   final VoidCallback onEditBoards;
 
   /// Puts back the original boards.
@@ -24,6 +28,7 @@ class SettingsScreen extends StatefulWidget {
     required this.settings,
     required this.speech,
     required this.predictor,
+    required this.backup,
     required this.onEditBoards,
     required this.onReset,
   });
@@ -142,6 +147,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ]),
                   const _Heading('Screen'),
                   _Section([
+                    _lookPicker(),
+                    _switch(
+                      'Bigger words on buttons',
+                      _settings.bigWords,
+                      (on) => _settings.copyWith(bigWords: on),
+                    ),
                     _switch(
                       'Show core words in every folder',
                       _settings.showCoreWords,
@@ -158,6 +169,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       (on) => _settings.copyWith(animateWords: on),
                     ),
                   ]),
+                  if (widget.backup case final backup?) ...[
+                    const _Heading('Backup'),
+                    _Section([BackupSection(source: backup)]),
+                  ],
                   const _Heading('More'),
                   _Section([
                     ListTile(
@@ -245,6 +260,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
     await widget.onReset();
     messenger.showSnackBar(
       const SnackBar(content: Text('The original boards are back.')),
+    );
+  }
+
+  Widget _lookPicker() {
+    const names = {
+      AppLook.classic: 'Brown',
+      AppLook.light: 'Light',
+      AppLook.black: 'Black',
+    };
+    return ListTile(
+      title: const Text('Background'),
+      subtitle: Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: SegmentedButton<AppLook>(
+          segments: [
+            for (final MapEntry(key: look, value: name) in names.entries)
+              ButtonSegment(value: look, label: Text(name)),
+          ],
+          selected: {_settings.look},
+          onSelectionChanged: (look) =>
+              _update(_settings.copyWith(look: look.single)),
+        ),
+      ),
     );
   }
 

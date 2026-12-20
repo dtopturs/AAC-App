@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../services/word_index.dart';
 import 'aac_grid_button.dart';
 import 'app_colors.dart';
+import 'frame_look.dart';
 import 'letter_keys.dart';
 
 /// Finds a word on the boards, then hands over to showing the way to it.
@@ -74,7 +75,10 @@ class _SearchViewState extends State<SearchView> {
               ? Center(
                   child: Text(
                     _text.isEmpty ? '' : 'That word is not on any board.',
-                    style: const TextStyle(fontSize: 18, color: Colors.white),
+                    style: TextStyle(
+                      fontSize: 18,
+                      color: FrameLook.of(context).onFrame,
+                    ),
                   ),
                 )
               : ListView.separated(
@@ -124,7 +128,10 @@ class _Result extends StatelessWidget {
             way,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(color: Colors.white, fontSize: 12),
+            style: TextStyle(
+              color: FrameLook.of(context).onFrame,
+              fontSize: 12,
+            ),
           ),
         ],
       ),

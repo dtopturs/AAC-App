@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 
-import 'app_colors.dart';
+import 'frame_look.dart';
 
 /// A button that controls the app, as opposed to one that says a word.
 class ControlButton extends StatelessWidget {
   final IconData icon;
   final String label;
   final String? hint;
-  final Color color;
+
+  /// Null means the usual color for controls.
+  final Color? color;
   final bool? selected;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
@@ -17,7 +19,7 @@ class ControlButton extends StatelessWidget {
     this.label, {
     super.key,
     this.hint,
-    this.color = AppColors.control,
+    this.color,
     this.selected,
     required this.onTap,
     this.onLongPress,
@@ -26,6 +28,7 @@ class ControlButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isOn = selected ?? false;
+    final color = this.color ?? FrameLook.of(context).control;
     final foreground = isOn ? color : Colors.white;
     return Semantics(
       button: true,

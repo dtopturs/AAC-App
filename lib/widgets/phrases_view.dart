@@ -4,6 +4,7 @@ import '../models/phrase.dart';
 import '../state/message_controller.dart';
 import '../state/phrases_controller.dart';
 import 'app_colors.dart';
+import 'frame_look.dart';
 import 'picture_view.dart';
 
 /// Saved messages that are spoken with one tap.
@@ -36,6 +37,7 @@ class _PhrasesViewState extends State<PhrasesView> {
       listenable: Listenable.merge([widget.phrases, widget.message]),
       builder: (context, _) {
         final phrases = widget.phrases.phrases;
+        final look = FrameLook.of(context);
         final message = widget.message.buttons;
         // Start afresh once the last one is gone, so a phrase saved next is
         // never deleted by a tap meant to speak it.
@@ -53,10 +55,11 @@ class _PhrasesViewState extends State<PhrasesView> {
                 children: [
                   FilledButton.icon(
                     style: FilledButton.styleFrom(
-                      disabledBackgroundColor: AppColors.control.withValues(
+                      backgroundColor: look.control,
+                      disabledBackgroundColor: look.control.withValues(
                         alpha: 0.5,
                       ),
-                      disabledForegroundColor: Colors.white60,
+                      disabledForegroundColor: Colors.white70,
                     ),
                     onPressed: canSave ? widget.onSave : null,
                     icon: const Icon(Icons.favorite_rounded),
@@ -64,8 +67,10 @@ class _PhrasesViewState extends State<PhrasesView> {
                   ),
                   TextButton(
                     style: TextButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      disabledForegroundColor: Colors.white38,
+                      foregroundColor: look.onFrame,
+                      disabledForegroundColor: look.onFrame.withValues(
+                        alpha: 0.4,
+                      ),
                     ),
                     onPressed: phrases.isEmpty
                         ? null
@@ -76,12 +81,12 @@ class _PhrasesViewState extends State<PhrasesView> {
               ),
               Expanded(
                 child: phrases.isEmpty
-                    ? const Center(
+                    ? Center(
                         child: Text(
                           'No saved phrases yet. Make a message, then choose '
                           '"Save this message".',
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontSize: 18, color: Colors.white),
+                          style: TextStyle(fontSize: 18, color: look.onFrame),
                         ),
                       )
                     : GridView.builder(

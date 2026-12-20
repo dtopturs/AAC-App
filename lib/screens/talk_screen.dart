@@ -8,6 +8,8 @@ import '../models/board_editing.dart';
 import '../models/phrase.dart';
 import '../models/settings.dart';
 import '../services/alert_service.dart';
+import '../services/backup.dart';
+import '../services/media_library.dart';
 import '../services/speech_service.dart';
 import '../services/talker.dart';
 import '../services/word_index.dart';
@@ -16,10 +18,11 @@ import '../state/message_controller.dart';
 import '../state/phrases_controller.dart';
 import '../state/settings_controller.dart';
 import '../state/vocabulary_controller.dart';
-import '../widgets/app_colors.dart';
+import '../widgets/backup_section.dart';
 import '../widgets/board_grid.dart';
 import '../widgets/edit_bar.dart';
 import '../widgets/flying_tile.dart';
+import '../widgets/frame_look.dart';
 import '../widgets/grid_size_dialog.dart';
 import '../widgets/keyboard_view.dart';
 import '../widgets/message_bar.dart';
@@ -44,6 +47,9 @@ class TalkScreen extends StatefulWidget {
   final Talker talker;
   final AlertService alert;
 
+  /// Null where files can't be kept, as in a browser.
+  final EarlierVersions? earlier;
+
   /// True if some saved boards could not be read.
   final bool boardsDamaged;
 
@@ -56,6 +62,7 @@ class TalkScreen extends StatefulWidget {
     required this.predictor,
     required this.talker,
     required this.alert,
+    this.earlier,
     this.boardsDamaged = false,
   });
 
@@ -63,7 +70,7 @@ class TalkScreen extends StatefulWidget {
   State<TalkScreen> createState() => _TalkScreenState();
 }
 
-class _TalkScreenState extends State<TalkScreen> {
+class _TalkScreenState extends State<TalkScreen> implements BackupSource {
   final GlobalKey _messageBarKey = GlobalKey();
   final GlobalKey<NoticeAreaState> _notices = GlobalKey();
   OverlayEntry? _flyingTile;
@@ -314,6 +321,7 @@ class _TalkScreenState extends State<TalkScreen> {
           settings: widget.settings,
           speech: widget.talker.speech,
           predictor: widget.predictor,
+          backup: widget.earlier == null ? null : this,
           onEditBoards: _startEditing,
           onReset: _resetBoards,
         ),
@@ -351,6 +359,34 @@ class _TalkScreenState extends State<TalkScreen> {
     vocabulary.goHome();
   }
 
+  // ── Backup ────────────────────────────────────────────────────────────────
+
+  @override
+  Future<BackupContents> collect() async => BackupContents(
+    vocabulary: vocabulary.vocabulary,
+    phrases: widget.phrases.phrases,
+    media: await MediaLibrary.instance.allMedia(),
+    symbols: await MediaLibrary.instance.allSymbols(),
+  );
+
+  @override
+  Future<void> restore(BackupContents contents) async {
+    await widget.earlier?.keep(
+      vocabulary.vocabulary,
+      widget.phrases.phrases,
+      always: true,
+    );
+    // Files first, so no board ever refers to one that isn't there yet.
+    await MediaLibrary.instance.addFiles(contents.media, contents.symbols);
+    await vocabulary.change(contents.vocabulary);
+    await widget.phrases.replaceAll(contents.phrases);
+    message.clear();
+  }
+
+  @override
+  Future<List<EarlierVersion>> earlierVersions() async =>
+      await widget.earlier?.list() ?? const [];
+
   // ── Editing ───────────────────────────────────────────────────────────────
 
   void _startEditing() {
@@ -380,9 +416,21 @@ class _TalkScreenState extends State<TalkScreen> {
     );
   }
 
+  Future<void> _keepVersion() async {
+    try {
+      await widget.earlier?.keep(
+        vocabulary.vocabulary,
+        widget.phrases.phrases,
+        always: true,
+      );
+    } catch (e) {
+      debugPrint('Keeping an earlier version failed: $e');
+    }
+  }
+
   Future<void> _resetBoards() async {
     message.clear();
-    await _saving(vocabulary.resetToStarter());
+    await _saving(_keepVersion().then((_) => vocabulary.resetToStarter()));
   }
 
   Future<void> _editSlot(Slot slot) async {
@@ -510,16 +558,19 @@ class _TalkScreenState extends State<TalkScreen> {
     return ListenableBuilder(
       listenable: widget.settings,
       builder: (context, _) {
+        final look = FrameLook.of(context);
         final bar = ListenableBuilder(
           listenable: Listenable.merge([vocabulary, widget.alert.playing]),
           builder: (_, _) => _sideBar(),
         );
         return AnnotatedRegion(
-          value: SystemUiOverlayStyle.light.copyWith(
-            statusBarColor: Colors.transparent,
-          ),
+          value:
+              (look.isLight
+                      ? SystemUiOverlayStyle.dark
+                      : SystemUiOverlayStyle.light)
+                  .copyWith(statusBarColor: Colors.transparent),
           child: Scaffold(
-            backgroundColor: AppColors.frame,
+            backgroundColor: look.frame,
             body: SafeArea(
               minimum: const EdgeInsets.all(5),
               child: Row(
@@ -700,11 +751,11 @@ class _PageTitle extends StatelessWidget {
             child: Text(
               text.toUpperCase(),
               semanticsLabel: text,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
                 letterSpacing: 1.2,
-                color: Colors.white,
+                color: FrameLook.of(context).onFrame,
               ),
             ),
           ),
