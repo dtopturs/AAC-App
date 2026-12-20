@@ -105,6 +105,14 @@ void main() {
     expect(changed.frozenRow, hasLength(9));
   });
 
+  test('core words inside a deleted folder are taken out too', () {
+    final kimchi = starter.pages['korean_food']!.buttons.keys.first;
+    final boards = starter.setCoreWord(kimchi, true);
+    expect(boards.frozenRow, hasLength(11));
+    final changed = boards.deleteButton('home', 'home/folder-food');
+    expect(changed.frozenRow, starter.frozenRow);
+  });
+
   test('every change can be undone, and undo is saved', () async {
     final store = MemoryBoardStore();
     final boards = VocabularyController(store: store, starter: starter);

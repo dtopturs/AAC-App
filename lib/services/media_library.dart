@@ -53,6 +53,10 @@ class MediaLibrary {
       (included?.contains(id) ?? true) ||
       (root != null && _symbolFile(id).existsSync());
 
+  /// Whether boards may use the ARASAAC picture. A browser keeps no pictures, so
+  /// there it always comes from the internet.
+  bool canShowSymbol(String id) => root == null || hasSymbol(id);
+
   ImageProvider imageFor(PictureRef picture) {
     final id = picture.id;
     switch (picture.source) {

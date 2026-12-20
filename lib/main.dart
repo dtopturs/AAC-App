@@ -63,7 +63,7 @@ Future<void> main() async {
       starter: starter,
       saved: saved == null
           ? null
-          : updateSavedBoards(saved, starter, hasPicture: media.hasSymbol),
+          : updateSavedBoards(saved, starter, hasPicture: media.canShowSymbol),
       boardsDamaged: boards.damaged,
       settings: settings,
       phrases: phrases,

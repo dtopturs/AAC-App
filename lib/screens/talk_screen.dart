@@ -315,6 +315,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        scrollable: true,
         title: const Text('Delete this phrase?'),
         content: Text(phrase.textIn('en')),
         actions: [
@@ -567,9 +568,25 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     );
     // Files first, so no board ever refers to one that isn't there yet.
     await MediaLibrary.instance.addFiles(contents.media, contents.symbols);
-    await vocabulary.change(contents.vocabulary);
-    await widget.phrases.replaceAll(contents.phrases);
+    final phrasesBefore = widget.phrases.phrases;
+    try {
+      await vocabulary.change(contents.vocabulary);
+      await widget.phrases.replaceAll(contents.phrases);
+    } catch (_) {
+      // All or nothing: show and keep what was there before.
+      await _ignoreErrors(vocabulary.undo());
+      await _ignoreErrors(widget.phrases.replaceAll(phrasesBefore));
+      rethrow;
+    }
     message.clear();
+  }
+
+  Future<void> _ignoreErrors(Future<void> work) async {
+    try {
+      await work;
+    } catch (e) {
+      debugPrint('Putting back the old version failed: $e');
+    }
   }
 
   @override
@@ -606,21 +623,22 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     );
   }
 
-  Future<void> _keepVersion() async {
+  /// Returns whether the original boards are back. Nothing is deleted unless a
+  /// copy was kept first.
+  Future<bool> _resetBoards() async {
     try {
       await widget.earlier?.keep(
         vocabulary.vocabulary,
         widget.phrases.phrases,
         always: true,
       );
+      await vocabulary.resetToStarter();
     } catch (e) {
-      debugPrint('Keeping an earlier version failed: $e');
+      debugPrint('Resetting failed: $e');
+      return false;
     }
-  }
-
-  Future<void> _resetBoards() async {
     message.clear();
-    await _saving(_keepVersion().then((_) => vocabulary.resetToStarter()));
+    return true;
   }
 
   Future<void> _editSlot(Slot slot) async {
@@ -662,11 +680,15 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
         }
         await _saving(vocabulary.change(boards));
       case DeleteButtonEdit():
-        await _saving(
-          vocabulary.change(
-            vocabulary.vocabulary.deleteButton(page.id, button.id),
-          ),
-        );
+        final boards = vocabulary.vocabulary.deleteButton(page.id, button.id);
+        if (boards.frozenRow.isEmpty && coreWords.isNotEmpty) {
+          _showNotice(
+            'This would remove the last core word. Make another button a core '
+            'word first.',
+          );
+          return;
+        }
+        await _saving(vocabulary.change(boards));
       case MoveButtonEdit():
         await _moveToFolder(page, button);
       case OpenFolderEdit():

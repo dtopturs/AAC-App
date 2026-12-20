@@ -23,8 +23,8 @@ class SettingsScreen extends StatefulWidget {
   /// Opens practice progress and prompts.
   final VoidCallback onPractice;
 
-  /// Puts back the original boards.
-  final Future<void> Function() onReset;
+  /// Puts back the original boards. Returns whether that worked.
+  final Future<bool> Function() onReset;
 
   const SettingsScreen({
     super.key,
@@ -252,6 +252,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        scrollable: true,
         title: const Text('Reset all boards?'),
         content: const Text(
           'Every board goes back to the original version. A copy of your boards '
@@ -270,9 +271,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
     );
     if (confirmed != true) return;
-    await widget.onReset();
+    final worked = await widget.onReset();
     messenger.showSnackBar(
-      const SnackBar(content: Text('The original boards are back.')),
+      SnackBar(
+        content: Text(
+          worked
+              ? 'The original boards are back.'
+              : 'Nothing was changed, because a copy of your boards could not '
+                    'be kept. The device may be full.',
+        ),
+      ),
     );
   }
 

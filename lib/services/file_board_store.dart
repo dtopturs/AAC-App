@@ -88,7 +88,15 @@ class FileBoardStore implements BoardStore {
       debugPrint('No saved boards could be rescued: $e');
     }
     await _folder.rename(aside.path);
-    if (rescued != null) await save(rescued);
+    if (rescued == null) return null;
+    try {
+      await save(rescued);
+    } catch (e) {
+      // Put the originals back, so the next start can try again.
+      debugPrint('Saving the rescued boards failed: $e');
+      if (await _folder.exists()) await _folder.delete(recursive: true);
+      await aside.rename(_folder.path);
+    }
     return rescued;
   }
 
@@ -122,7 +130,17 @@ class FileBoardStore implements BoardStore {
       'frozenRow': vocabulary.frozenRow,
       'pageIds': vocabulary.pages.keys.toList(),
     });
-    for (final page in changed) {
+    // Pages that gained a button go first. Stopping in the middle of moving one
+    // then leaves it in two places rather than in none.
+    bool gained(BoardPage page) {
+      final old = previous!.pages[page.id]!.buttons;
+      return page.buttons.keys.any((id) => !old.containsKey(id));
+    }
+
+    for (final page in [
+      ...changed.where(gained),
+      ...changed.where((page) => !gained(page)),
+    ]) {
       await _writeJson(_pageFile(page.id), page.toJson());
     }
 

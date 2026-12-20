@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_application_1/models/aac_models.dart';
+import 'package:flutter_application_1/models/board_editing.dart';
 import 'package:flutter_application_1/services/board_store.dart';
 import 'package:flutter_application_1/services/file_board_store.dart';
 import 'package:flutter_application_1/services/vocabulary_format.dart';
@@ -9,6 +10,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+class _FullDisk extends FileBoardStore {
+  _FullDisk(super.root);
+
+  @override
+  Future<void> save(Vocabulary vocabulary) =>
+      throw const FileSystemException('disk full');
+}
 
 void main() {
   final version1Text = File('test/fixtures/boards_v1.json').readAsStringSync();
@@ -151,6 +160,41 @@ void main() {
       final next = await FileBoardStore(root).load();
       expect(next.damaged, isFalse);
       expect(next.vocabulary, sameAs(loaded.vocabulary!));
+    });
+
+    test('a move that is cut short never loses the button', () async {
+      for (final (from, to) in [
+        ('home', 'futbol_board'),
+        ('futbol_board', 'home'),
+      ]) {
+        final store = FileBoardStore(root);
+        final boards = vocabulary.withPage(
+          vocabulary.homePage.copyWith(rows: 7),
+        );
+        await store.clear();
+        await store.save(boards);
+        final id = boards.pages[from]!.buttonAt(0, 0)!.id;
+        final blocker = Directory('${pageFile(from).path}.tmp')..createSync();
+        await expectLater(
+          store.save(boards.moveToPage(from, id, to)!),
+          throwsA(isA<FileSystemException>()),
+        );
+        blocker.deleteSync();
+        final left = (await FileBoardStore(root).load()).vocabulary!;
+        expect(left.pages[to]!.buttons, contains(id), reason: '$from to $to');
+      }
+    });
+
+    test('rescued boards are shown even if they cannot be saved', () async {
+      await FileBoardStore(root).save(resized);
+      pageFile('futbol_board').writeAsStringSync('{broken');
+      final loaded = await _FullDisk(root).load();
+      expect(loaded.damaged, isTrue);
+      expect(loaded.vocabulary!.homePage.rows, 4);
+      // The next start finds the same boards, and tries again.
+      final next = await FileBoardStore(root).load();
+      expect(next.damaged, isTrue);
+      expect(next.vocabulary!.homePage.rows, 4);
     });
 
     test('every damaged home page is kept, even after new saves', () async {

@@ -82,6 +82,7 @@ class _ButtonEditorState extends State<ButtonEditor> {
   late ButtonAction _action = widget.button.action;
   late bool _core = widget.isCoreWord;
   bool _triedToSave = false;
+  final GlobalKey<RecordingFieldState> _recording = GlobalKey();
 
   late final String _before = _snapshot();
 
@@ -126,7 +127,9 @@ class _ButtonEditorState extends State<ButtonEditor> {
   void _tell(String text) =>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
-  void _save() {
+  Future<void> _save() async {
+    await _recording.currentState?.finish();
+    if (!mounted) return;
     if (_word.isEmpty) {
       setState(() => _triedToSave = true);
       return;
@@ -138,6 +141,8 @@ class _ButtonEditorState extends State<ButtonEditor> {
   }
 
   Future<void> _confirmLeave() async {
+    await _recording.currentState?.finish();
+    if (!mounted) return;
     if (_snapshot() == _before ||
         await _confirm(
           title: 'Leave without saving?',
@@ -171,6 +176,7 @@ class _ButtonEditorState extends State<ButtonEditor> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        scrollable: true,
         title: Text(title),
         content: Text(text),
         actions: [
@@ -363,6 +369,7 @@ class _ButtonEditorState extends State<ButtonEditor> {
     if (MediaLibrary.instance.canKeepFiles) ...[
       const SizedBox(height: 16),
       RecordingField(
+        key: _recording,
         file: _audio,
         onChanged: (file) => setState(() => _audio = file),
       ),

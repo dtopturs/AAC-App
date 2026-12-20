@@ -112,6 +112,7 @@ class _BackupSectionState extends State<BackupSection> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        scrollable: true,
         title: const Text('Replace everything?'),
         content: Text(
           'The boards and phrases on this device are replaced by this version, '
@@ -133,7 +134,13 @@ class _BackupSectionState extends State<BackupSection> {
       ),
     );
     if (confirmed != true) return null;
-    await widget.source.restore(contents);
+    try {
+      await widget.source.restore(contents);
+    } catch (e) {
+      debugPrint('Restoring failed: $e');
+      return 'It could not be saved, so nothing was replaced. The device may be '
+          'full.';
+    }
     return 'Done. The boards and phrases were replaced.';
   }
 

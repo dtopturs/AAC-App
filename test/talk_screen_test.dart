@@ -6,15 +6,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_application_1/main.dart';
 import 'package:flutter_application_1/models/aac_models.dart';
+import 'package:flutter_application_1/models/phrase.dart';
 import 'package:flutter_application_1/models/settings.dart';
 import 'package:flutter_application_1/practice/practice_log.dart';
 import 'package:flutter_application_1/practice/practice_prompts.dart';
 import 'package:flutter_application_1/practice/practice_views.dart';
+import 'package:flutter_application_1/screens/talk_screen.dart';
+import 'package:flutter_application_1/services/backup.dart';
+import 'package:flutter_application_1/services/media_library.dart';
 import 'package:flutter_application_1/services/vocabulary_format.dart';
 import 'package:flutter_application_1/services/word_predictor.dart';
 import 'package:flutter_application_1/state/phrases_controller.dart';
 import 'package:flutter_application_1/state/settings_controller.dart';
 import 'package:flutter_application_1/widgets/aac_grid_button.dart';
+import 'package:flutter_application_1/widgets/backup_section.dart';
 import 'package:flutter_application_1/widgets/highlight.dart';
 import 'package:flutter_application_1/widgets/message_bar.dart';
 import 'package:flutter_application_1/widgets/notice.dart';
@@ -58,6 +63,7 @@ void main() {
     WidgetTester tester, {
     Vocabulary? saved,
     Settings? withSettings,
+    EarlierVersions? earlier,
   }) async {
     settings = SettingsController();
     phrases = PhrasesController();
@@ -93,6 +99,7 @@ void main() {
         predictor: WordPredictor(),
         practice: practice,
         alert: alert,
+        earlier: earlier,
       ),
     );
     await tester.pumpAndSettle();
@@ -998,6 +1005,66 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.byType(MessageBar), findsOneWidget);
+  });
+
+  testWidgets('nothing is reset unless a copy could be kept', (tester) async {
+    final small = starter.withPage(starter.homePage.copyWith(rows: 2));
+    final earlier = FakeEarlierVersions()..works = false;
+    await openApp(tester, saved: small, earlier: earlier);
+    await openSettings(tester);
+    Future<void> reset() async {
+      await tapSetting(tester, find.text('Reset all boards'));
+      await tester.tap(find.text('Reset'));
+      await tester.pumpAndSettle();
+    }
+
+    await reset();
+    expect(find.textContaining('Nothing was changed'), findsOneWidget);
+    expect(store.saved, same(small));
+
+    earlier.works = true;
+    await reset();
+    expect(store.saved, isNull);
+    expect(earlier.kept.single, same(small));
+  });
+
+  testWidgets('a restore that cannot be saved changes nothing', (tester) async {
+    final small = starter.withPage(starter.homePage.copyWith(rows: 2));
+    final media = FakeMediaLibrary();
+    MediaLibrary.instance = media;
+    addTearDown(() => MediaLibrary.instance = MediaLibrary());
+    await openApp(tester, saved: small, earlier: FakeEarlierVersions());
+    final source = tester.state(find.byType(TalkScreen)) as BackupSource;
+    const phrase = Phrase([AACButton(id: 'a', label: LocalizedText('hi'))]);
+    final backup = BackupContents(vocabulary: starter, phrases: const [phrase]);
+
+    store.failing = true;
+    await expectLater(
+      source.restore(backup),
+      throwsA(isA<FileSystemException>()),
+    );
+    await tester.pumpAndSettle();
+    expect(gridButtons, findsNWidgets(20));
+    expect(phrases.phrases, isEmpty);
+
+    store.failing = false;
+    await source.restore(backup);
+    await tester.pumpAndSettle();
+    expect(media.timesAdded, 2);
+    expect(gridButtons, findsNWidgets(60));
+    expect(phrases.phrases, hasLength(1));
+  });
+
+  testWidgets('editing fits small screens and large text', (tester) async {
+    await openApp(tester);
+    await startEditing(tester);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    for (final size in const [Size(960, 600), Size(800, 360)]) {
+      tester.view.physicalSize = size;
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: '$size');
+    }
   });
 
   testWidgets('a quick tap does not open settings', (tester) async {

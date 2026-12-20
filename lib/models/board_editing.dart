@@ -73,15 +73,13 @@ extension BoardEditing on Vocabulary {
   /// too.
   Vocabulary deleteButton(String pageId, String buttonId) {
     final changed = _withoutButton(pageId, buttonId);
+    final left = {
+      for (final id in changed.pagesWithin(homePageId)) id: changed.pages[id]!,
+    };
+    final buttons = {for (final page in left.values) ...page.buttons.keys};
     return changed.copyWith(
-      frozenRow: [
-        for (final id in frozenRow)
-          if (id != buttonId) id,
-      ],
-      pages: {
-        for (final id in changed.pagesWithin(homePageId))
-          id: changed.pages[id]!,
-      },
+      frozenRow: frozenRow.where(buttons.contains).toList(),
+      pages: left,
     );
   }
 

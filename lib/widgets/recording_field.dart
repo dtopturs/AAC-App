@@ -19,16 +19,26 @@ class RecordingField extends StatefulWidget {
   });
 
   @override
-  State<RecordingField> createState() => _RecordingFieldState();
+  State<RecordingField> createState() => RecordingFieldState();
 }
 
-class _RecordingFieldState extends State<RecordingField> {
+class RecordingFieldState extends State<RecordingField>
+    with AutomaticKeepAliveClientMixin {
   static const _longest = Duration(seconds: 30);
 
   final AudioRecorder _recorder = AudioRecorder();
   final ClipPlayer _player = ClipPlayer();
   Timer? _limit;
   String? _recordingTo;
+
+  /// Scrolling must not cut off a recording.
+  @override
+  bool get wantKeepAlive => _recordingTo != null;
+
+  /// Ends a recording that is still going, and keeps it.
+  Future<void> finish() async {
+    if (_recordingTo != null) await _stop();
+  }
 
   @override
   void dispose() {
@@ -53,6 +63,7 @@ class _RecordingFieldState extends State<RecordingField> {
       if (!mounted) return;
       _limit = Timer(_longest, _stop);
       setState(() => _recordingTo = file.uri.pathSegments.last);
+      updateKeepAlive();
     } catch (e) {
       debugPrint('Recording failed: $e');
       if (mounted) _tell('Recording did not start.');
@@ -63,10 +74,14 @@ class _RecordingFieldState extends State<RecordingField> {
     _limit?.cancel();
     final name = _recordingTo;
     if (name == null) return;
-    setState(() => _recordingTo = null);
+    _recordingTo = null;
+    if (mounted) {
+      setState(() {});
+      updateKeepAlive();
+    }
     try {
       await _recorder.stop();
-      widget.onChanged(name);
+      if (mounted) widget.onChanged(name);
     } catch (e) {
       debugPrint('Saving a recording failed: $e');
       if (mounted) _tell('The recording could not be saved.');
@@ -81,6 +96,7 @@ class _RecordingFieldState extends State<RecordingField> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final hasRecording = widget.file != null;
     return Wrap(
       spacing: 8,
