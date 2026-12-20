@@ -1,17 +1,89 @@
-# flutter_application_1
+# My AAC App
 
-A new Flutter project.
+A picture-based communication app (AAC) for adults who don't speak, with a
+built-in practice mode for learning where words are. Built with Flutter, for
+Android tablets first. Everything works without internet, except downloading
+extra pictures.
 
-## Getting Started
+> Not yet tested by the people it is for, or by a speech therapist. Keep using
+> your current AAC device for anything important.
 
-This project is a starting point for a Flutter application.
+## What it does
 
-A few resources to get you started if this is your first Flutter project:
+- **Talk:** 1,610 words in 39 folders, color-coded by kind of word, with core
+  words that stay in place in every folder. Words can be spoken one by one or as
+  a whole message.
+- **Type:** a large keyboard with suggestions that learn from use.
+- **Search:** finds a word and rings each button on the way to it.
+- **Practice:** short rounds with no timers, points or wrong answers. Hints get
+  gradually more helpful. Helpers can add their own prompts and see progress.
+- **Phrases and alert:** saved messages, and a loud chime to get attention.
+- **Make it yours:** change, add, move or hide buttons and folders, with photos
+  or recorded voices. Every change can be undone.
+- **Backups:** one file with everything, plus automatic earlier versions.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Press and hold **Settings** to open it.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Run it
+
+```bash
+flutter pub get
+flutter run
+```
+
+Chrome works for a quick look, but photos, recordings and backups need a device.
+
+**Emulator on an M4 or M5 Mac:** Google's speech engine crashes because the
+emulator reports a processor feature (SME) that it can't run. Add this line to
+the emulator's `config.ini`, then cold boot it:
+
+```
+kernel.parameters=arm64.nosme
+```
+
+## Check it
+
+```bash
+dart analyze && flutter test
+```
+
+## Change the starter words
+
+| File | What it holds |
+|---|---|
+| `tool/starter_home.csv` | Core words on the home page, in order |
+| `tool/starter_words.csv` | Words in every folder, in order |
+| `tool/starter_pages.csv` | The folders |
+
+Then rebuild the vocabulary. This downloads any new pictures and writes
+`build/picture_review.html`, a page for checking them by eye:
+
+```bash
+dart run tool/fetch_symbols.dart
+```
+
+Boards that were already changed on a device keep their changes. To see the new
+starter words there, use **Settings → Reset all boards**.
+
+## How the code is organized
+
+| Folder | What it holds |
+|---|---|
+| `lib/models` | Plain data, and changes to boards |
+| `lib/services` | Storage, speech, search, prediction, media, backup |
+| `lib/state` | What the screens listen to |
+| `lib/practice` | Practice prompts, rounds, progress and screens |
+| `lib/screens`, `lib/widgets` | Everything visible |
+
+## Privacy
+
+Boards, phrases, photos, recordings, learned words and practice progress stay on
+the device. The internet is only used to fetch a picture someone chooses.
+Backups hold personal information, so keep them somewhere private.
+
+## Pictures
+
+The pictographic symbols used are the property of the Government of Aragón and
+have been created by Sergio Palao for ARASAAC (https://arasaac.org), that
+distributes them under Creative Commons License BY-NC-SA. They may not be used
+commercially.
