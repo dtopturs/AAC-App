@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_application_1/models/aac_models.dart';
@@ -55,4 +56,15 @@ void main() {
       expect(await prefs.getString('aac_phrases_damaged'), '{"not": "a list"}');
     },
   );
+
+  test('the newest of several quick changes is the one kept', () async {
+    final settings = SettingsController();
+    for (var i = 0; i < 10; i++) {
+      unawaited(settings.update(Settings(speed: 0.5 + i / 20)));
+    }
+    await settings.update(const Settings(speed: 1.3));
+    final reopened = SettingsController();
+    await reopened.load();
+    expect(reopened.value.speed, 1.3);
+  });
 }

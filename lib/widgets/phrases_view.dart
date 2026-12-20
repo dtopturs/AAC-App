@@ -37,7 +37,10 @@ class _PhrasesViewState extends State<PhrasesView> {
       builder: (context, _) {
         final phrases = widget.phrases.phrases;
         final message = widget.message.buttons;
-        final deleting = _deleting && phrases.isNotEmpty;
+        // Start afresh once the last one is gone, so a phrase saved next is
+        // never deleted by a tap meant to speak it.
+        if (phrases.isEmpty) _deleting = false;
+        final deleting = _deleting;
         final canSave = message.isNotEmpty && !widget.phrases.contains(message);
         return Padding(
           padding: const EdgeInsets.only(bottom: 4),
@@ -82,13 +85,13 @@ class _PhrasesViewState extends State<PhrasesView> {
                         ),
                       )
                     : GridView.builder(
-                        gridDelegate:
-                            const SliverGridDelegateWithMaxCrossAxisExtent(
-                              maxCrossAxisExtent: 300,
-                              mainAxisExtent: 104,
-                              crossAxisSpacing: 8,
-                              mainAxisSpacing: 8,
-                            ),
+                        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent: 300,
+                          mainAxisExtent:
+                              64 + MediaQuery.textScalerOf(context).scale(44),
+                          crossAxisSpacing: 8,
+                          mainAxisSpacing: 8,
+                        ),
                         itemCount: phrases.length,
                         itemBuilder: (context, index) => _PhraseTile(
                           phrase: phrases[index],
@@ -171,19 +174,15 @@ class _PhraseTile extends StatelessWidget {
                             ],
                           ),
                         ),
-                      Flexible(
-                        child: Center(
-                          child: Text(
-                            text,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.text,
-                            ),
-                          ),
+                      Text(
+                        text,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.text,
                         ),
                       ),
                     ],

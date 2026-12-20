@@ -135,7 +135,40 @@ void main() {
       final first = speech.speak('a');
       await tester.pump(const Duration(milliseconds: 100));
       expect(await wait(tester, speech.speak('b'), 1), SpeechResult.spoken);
-      expect(await wait(tester, first, 1), SpeechResult.spoken);
+      expect(await wait(tester, first, 1), SpeechResult.replaced);
+      expect(calls, isNot(contains('setEngine')));
+    },
+  );
+
+  withEngine(
+    'a late start from the last word does not count for the next message',
+    onSpeak: (attempt) => 1,
+    onSetLanguage: () async {
+      // The previous word's sound begins while this message is being set up.
+      await sendSpeechEvent('speak.onStart');
+      return 1;
+    },
+    body: (tester, speech) async {
+      final word = speech.speak('want');
+      await tester.pump(const Duration(milliseconds: 50));
+      final message = speech.speak('want more');
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(calls.where((c) => c == 'speak'), hasLength(2));
+      unawaited(sendSpeechEvent('speak.onStart'));
+      expect(await wait(tester, message, 1), SpeechResult.spoken);
+      expect(await wait(tester, word, 6), SpeechResult.replaced);
+    },
+  );
+
+  withEngine(
+    'a word waiting for an engine restart is not said after Clear',
+    onSpeak: (_) => 1,
+    body: (tester, speech) async {
+      final word = speech.speak('want');
+      await tester.pump(const Duration(seconds: 3));
+      await speech.stop();
+      expect(await wait(tester, word, 12), SpeechResult.replaced);
+      expect(calls.where((c) => c == 'speak'), hasLength(1));
       expect(calls, isNot(contains('setEngine')));
     },
   );

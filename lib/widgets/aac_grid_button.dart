@@ -146,8 +146,10 @@ class _AACGridButtonState extends State<AACGridButton> {
 
   @override
   Widget build(BuildContext context) {
+    final isFolder = widget.button.action == ButtonAction.openFolder;
     return Semantics(
       button: true,
+      hint: isFolder ? 'Opens a folder' : null,
       child: GestureDetector(
         onTapDown: (_) => _setPressed(true),
         onTapUp: (_) => _setPressed(false),

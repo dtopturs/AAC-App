@@ -8,6 +8,9 @@ class JsonStore {
   final String key;
   final SharedPreferencesAsync _prefs = SharedPreferencesAsync();
 
+  /// The last save. Each one waits for the one before, so the newest wins.
+  Future<void> _lastSave = Future.value();
+
   JsonStore(this.key);
 
   /// Reads the saved value with [parse]. Null if there is none, or if it is
@@ -30,5 +33,10 @@ class JsonStore {
     }
   }
 
-  Future<void> save(Object? json) => _prefs.setString(key, jsonEncode(json));
+  Future<void> save(Object? json) {
+    final text = jsonEncode(json);
+    final result = _lastSave.then((_) => _prefs.setString(key, text));
+    _lastSave = result.catchError((_) {});
+    return result;
+  }
 }

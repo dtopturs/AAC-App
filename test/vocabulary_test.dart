@@ -179,6 +179,20 @@ void main() {
     expect(updated.frozenRow, starter.frozenRow);
   });
 
+  test('boards from version 1 get core words by matching the word', () {
+    final starter = readVocabulary(readJson('assets/vocab/starter.json'));
+    final old = readVocabulary(readJson('test/fixtures/boards_v1.json'));
+    final updated = updateSavedBoards(old, starter);
+    final words = [
+      for (final id in updated.frozenRow)
+        updated.homePage.buttons[id]!.label.en,
+    ];
+    // That home page had no "I".
+    expect(words, [
+      'you', 'want', 'like', "don't", 'help', 'more', 'stop', 'yes', 'no', //
+    ]);
+  });
+
   test('every button field survives saving', () {
     const button = AACButton(
       id: 'b',

@@ -83,8 +83,25 @@ Vocabulary updateSavedBoards(Vocabulary saved, Vocabulary starter) {
   // The core words can't be edited yet, so none means the boards were saved
   // before this feature existed.
   return updated.frozenRow.isEmpty
-      ? updated.copyWith(frozenRow: starter.frozenRow)
+      ? updated.copyWith(frozenRow: _findCoreWords(updated, starter))
       : updated;
+}
+
+/// The buttons in [saved] that match the core words of [starter], by id or, for
+/// boards from before ids were shared, by word.
+List<String> _findCoreWords(Vocabulary saved, Vocabulary starter) {
+  final ids = <String, String>{
+    for (final button in saved.homePage.buttons.values)
+      if (button.action == ButtonAction.speak)
+        button.label.en.toLowerCase(): button.id,
+  };
+  return [
+    for (final id in starter.frozenRow)
+      if (saved.homePage.buttons.containsKey(id))
+        id
+      else
+        ?ids[starter.homePage.buttons[id]?.label.en.toLowerCase()],
+  ];
 }
 
 /// Gives buttons whose picture is no longer included in the app the picture

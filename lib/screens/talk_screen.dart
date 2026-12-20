@@ -15,6 +15,7 @@ import '../widgets/board_grid.dart';
 import '../widgets/flying_tile.dart';
 import '../widgets/grid_size_dialog.dart';
 import '../widgets/message_bar.dart';
+import '../widgets/notice.dart';
 import '../widgets/phrases_view.dart';
 import '../widgets/side_bar.dart';
 import 'settings_screen.dart';
@@ -48,6 +49,7 @@ class TalkScreen extends StatefulWidget {
 
 class _TalkScreenState extends State<TalkScreen> {
   final GlobalKey _messageBarKey = GlobalKey();
+  final GlobalKey<NoticeAreaState> _notices = GlobalKey();
   OverlayEntry? _flyingTile;
   bool _warnedAboutVoice = false;
   bool _speechWorks = true;
@@ -78,6 +80,11 @@ class _TalkScreenState extends State<TalkScreen> {
 
   void _showNotice(String text) {
     if (!mounted) return;
+    if (ModalRoute.of(context)?.isCurrent ?? true) {
+      _notices.currentState?.show(text);
+      return;
+    }
+    // Settings is open on top of this screen.
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(text)));
@@ -141,8 +148,12 @@ class _TalkScreenState extends State<TalkScreen> {
   }
 
   Future<void> _speakMessage() async {
-    message.markSpoken();
-    _reportSpeech(await widget.speech.speak(message.textIn('en')));
+    final words = message.buttons;
+    final result = await widget.speech.speak(message.textIn('en'));
+    final wasHeard =
+        result == SpeechResult.spoken || result == SpeechResult.noEnglishVoice;
+    if (wasHeard && identical(words, message.buttons)) message.markSpoken();
+    _reportSpeech(result);
   }
 
   Future<void> _speakWord(AACButton button) async {
@@ -158,9 +169,10 @@ class _TalkScreenState extends State<TalkScreen> {
   }
 
   void _reportSpeech(SpeechResult result) {
+    if (result == SpeechResult.replaced) return;
     _speechWorks = result != SpeechResult.failed;
     switch (result) {
-      case SpeechResult.spoken:
+      case SpeechResult.spoken || SpeechResult.replaced:
         break;
       case SpeechResult.noEnglishVoice:
         if (_warnedAboutVoice) return;
@@ -304,15 +316,26 @@ class _TalkScreenState extends State<TalkScreen> {
                           onClear: _clearMessage,
                           onSpeak: _speakMessage,
                         ),
-                        ListenableBuilder(
-                          listenable: vocabulary,
-                          builder: (_, _) => _PageTitle(
-                            _phrasesOpen
-                                ? 'Phrases'
-                                : vocabulary.currentPage.name.en,
+                        Expanded(
+                          child: NoticeArea(
+                            key: _notices,
+                            child: Column(
+                              children: [
+                                ListenableBuilder(
+                                  listenable: vocabulary,
+                                  builder: (_, _) => _PageTitle(
+                                    _phrasesOpen
+                                        ? 'Phrases'
+                                        : vocabulary.currentPage.name.en,
+                                  ),
+                                ),
+                                Expanded(
+                                  child: _phrasesOpen ? _phrases() : _board(),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                        Expanded(child: _phrasesOpen ? _phrases() : _board()),
                       ],
                     ),
                   ),

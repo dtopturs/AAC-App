@@ -14,6 +14,7 @@ import 'package:flutter_application_1/state/phrases_controller.dart';
 import 'package:flutter_application_1/state/settings_controller.dart';
 import 'package:flutter_application_1/widgets/aac_grid_button.dart';
 import 'package:flutter_application_1/widgets/message_bar.dart';
+import 'package:flutter_application_1/widgets/notice.dart';
 import 'package:flutter_application_1/widgets/side_bar.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -64,6 +65,7 @@ void main() {
   late SettingsController settings;
   late PhrasesController phrases;
   late FakeAlert alert;
+  var speechWorks = true;
 
   setUp(() {
     SharedPreferencesAsyncPlatform.instance =
@@ -92,11 +94,15 @@ void main() {
     await phrases.load();
     store = MemoryBoardStore()..saved = saved;
     speechCalls = [];
+    speechWorks = true;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('flutter_tts'),
       (call) async {
         speechCalls.add(call);
-        if (call.method == 'speak') unawaited(sendSpeechEvent('speak.onStart'));
+        if (call.method == 'speak') {
+          if (!speechWorks) return 0;
+          unawaited(sendSpeechEvent('speak.onStart'));
+        }
         return 1;
       },
     );
@@ -344,6 +350,64 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(gridButtons, findsNWidgets(60));
+  });
+
+  testWidgets('deleting the last phrase does not endanger the next one', (
+    tester,
+  ) async {
+    await openApp(tester);
+    const button = AACButton(id: 'x', label: LocalizedText('hi'));
+    await phrases.add([button]);
+    await tester.tap(gridButton('want'));
+    await tester.tap(barButton('Phrases'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete phrases'));
+    await phrases.remove(phrases.phrases.single);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save this message'));
+    await tester.pumpAndSettle();
+    expect(find.text('Delete phrases'), findsOneWidget);
+    expect(find.text('Done'), findsNothing);
+  });
+
+  testWidgets('a message that could not be spoken is not replaced', (
+    tester,
+  ) async {
+    await openApp(
+      tester,
+      withSettings: const Settings(
+        newMessageAfterSpeaking: true,
+        speakEachWord: false,
+      ),
+    );
+    speechWorks = false;
+    await tester.tap(gridButton('want'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Speak'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('could not be spoken'), findsOneWidget);
+    await tester.tap(gridButton('more'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(MessageBar, 'want'), findsOneWidget);
+  });
+
+  testWidgets('notices go away, and never block the buttons under them', (
+    tester,
+  ) async {
+    await openApp(tester);
+    await tester.tap(barButton('Settings'));
+    await tester.pumpAndSettle();
+    final notice = find.text('Press and hold to open settings.');
+    expect(notice, findsOneWidget);
+    // The notice overlaps the top of the first row.
+    final help = tester.getRect(gridButton('help'));
+    final covered = Offset(help.center.dx, help.top + 4);
+    expect(tester.getRect(find.byType(NoticeArea)).contains(covered), isTrue);
+    await tester.tapAt(covered);
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(MessageBar, 'help'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 7));
+    expect(notice, findsNothing);
   });
 
   testWidgets('the alert can be started and stopped, and warns if broken', (

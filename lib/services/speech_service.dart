@@ -10,6 +10,9 @@ enum SpeechResult {
 
   /// It was spoken, but by a voice for another language.
   noEnglishVoice,
+
+  /// Something newer was said, or it was stopped, before its sound began.
+  replaced,
   failed,
 }
 
@@ -25,24 +28,33 @@ class SpeechService {
   /// Asked before every message, so changes apply right away.
   final Settings Function() _settings;
 
-  /// The message being started. Completes with whether its sound began.
+  /// Goes up with every message and every stop, so work for an older message
+  /// can tell that it is no longer wanted.
+  int _turn = 0;
+
+  /// Completes with whether the newest message's sound began. Null until that
+  /// message has been handed to the engine, because anything reported before
+  /// then is about an older one.
   Completer<bool>? _starting;
 
   SpeechService([this._settings = Settings.new]) {
-    _tts.setStartHandler(() => _finish(true));
+    _tts.setStartHandler(() => _report(true));
     _tts.setErrorHandler((error) {
       // Browsers report being interrupted by the next message as an error.
       if (error == 'canceled' || error == 'interrupted') return;
       debugPrint('Speech error: $error');
-      _finish(false);
+      _report(false);
     });
   }
 
   /// Replaces whatever is being said.
   Future<SpeechResult> speak(String text) async {
-    _finish(true);
-    final attempt = _Attempt();
-    if (await _try(text, attempt)) return attempt.result;
+    final turn = ++_turn;
+    _abandon();
+    final attempt = _Attempt(turn);
+    final first = await _try(text, attempt);
+    if (turn != _turn) return SpeechResult.replaced;
+    if (first) return attempt.result;
 
     // The engine answers but nothing is heard: it may have crashed, and it
     // stays broken until it is started again. If it isn't answering at all it
@@ -50,13 +62,77 @@ class SpeechService {
     if (!attempt.engineAnswered || kIsWeb) return SpeechResult.failed;
     try {
       final engine = await _tts.getDefaultEngine.timeout(_patience);
+      if (turn != _turn) return SpeechResult.replaced;
       if (engine is! String) return SpeechResult.failed;
       await _tts.setEngine(engine).timeout(_patience);
     } catch (e) {
       debugPrint('Restarting speech failed: $e');
-      return SpeechResult.failed;
+      return turn == _turn ? SpeechResult.failed : SpeechResult.replaced;
     }
-    return await _try(text, attempt) ? attempt.result : SpeechResult.failed;
+    if (turn != _turn) return SpeechResult.replaced;
+    final second = await _try(text, attempt);
+    if (turn != _turn) return SpeechResult.replaced;
+    return second ? attempt.result : SpeechResult.failed;
+  }
+
+  Future<void> stop() async {
+    _turn++;
+    _abandon();
+    try {
+      await _tts.stop();
+    } catch (e) {
+      debugPrint('Stopping speech failed: $e');
+    }
+  }
+
+  /// Returns whether the sound began.
+  Future<bool> _try(String text, _Attempt attempt) async {
+    _starting = null;
+    try {
+      return await _send(text, attempt).timeout(_patience);
+    } catch (e) {
+      debugPrint('Speaking failed: $e');
+      return false;
+    }
+  }
+
+  Future<bool> _send(String text, _Attempt attempt) async {
+    // Set every time: the plugin goes back to the device's own language
+    // whenever its engine starts, including after a crash.
+    attempt.hasEnglish = await _tts.setLanguage('en-US') != 0;
+    attempt.engineAnswered = true;
+    final settings = _settings();
+    final voice = settings.voice;
+    if (voice != null) {
+      // If the voice was removed, the usual English one stays in use.
+      await _tts.setVoice({'name': voice.name, 'locale': voice.locale});
+    }
+    // The plugin's normal speed is 1 in browsers and 0.5 everywhere else.
+    await _tts.setSpeechRate(kIsWeb ? settings.speed : settings.speed / 2);
+    await _tts.setPitch(settings.pitch);
+    if (attempt.turn != _turn) return false;
+    await _tts.stop();
+    // Browsers finish stopping a moment later, and the plugin ignores new text
+    // until then.
+    if (kIsWeb) await Future<void>.delayed(const Duration(milliseconds: 80));
+    if (attempt.turn != _turn) return false;
+
+    final starting = _starting = Completer<bool>();
+    final answer = await _tts.speak(text);
+    // Browsers don't reliably say when sound starts, only when it fails.
+    if (kIsWeb) return true;
+    return answer == 0 ? false : starting.future;
+  }
+
+  /// Stops waiting for the last message, and ignores what is reported about it.
+  void _abandon() {
+    _report(false);
+    _starting = null;
+  }
+
+  void _report(bool started) {
+    final starting = _starting;
+    if (starting != null && !starting.isCompleted) starting.complete(started);
   }
 
   /// The English voices that work without internet, in a steady order.
@@ -79,66 +155,14 @@ class SpeechService {
       return const [];
     }
   }
-
-  Future<void> stop() async {
-    _finish(true);
-    try {
-      await _tts.stop();
-    } catch (e) {
-      debugPrint('Stopping speech failed: $e');
-    }
-  }
-
-  Future<bool> _try(String text, _Attempt attempt) {
-    final starting = _starting = Completer<bool>();
-    unawaited(
-      _send(text, attempt, starting).catchError((Object e) {
-        debugPrint('Speaking failed: $e');
-        if (!starting.isCompleted) starting.complete(false);
-      }),
-    );
-    return starting.future.timeout(_patience, onTimeout: () => false);
-  }
-
-  Future<void> _send(
-    String text,
-    _Attempt attempt,
-    Completer<bool> starting,
-  ) async {
-    // Set every time: the plugin goes back to the device's own language
-    // whenever its engine starts, including after a crash.
-    attempt.hasEnglish = await _tts.setLanguage('en-US') != 0;
-    attempt.engineAnswered = true;
-    final settings = _settings();
-    final voice = settings.voice;
-    if (voice != null) {
-      // If the voice was removed, the usual English one stays in use.
-      await _tts.setVoice({'name': voice.name, 'locale': voice.locale});
-    }
-    // The plugin's normal speed is 1 in browsers and 0.5 everywhere else.
-    await _tts.setSpeechRate(kIsWeb ? settings.speed : settings.speed / 2);
-    await _tts.setPitch(settings.pitch);
-    await _tts.stop();
-    // Browsers finish stopping a moment later, and the plugin ignores new text
-    // until then.
-    if (kIsWeb) await Future<void>.delayed(const Duration(milliseconds: 80));
-    if (starting.isCompleted) return;
-
-    final answer = await _tts.speak(text);
-    // Browsers don't reliably say when sound starts, only when it fails.
-    if (kIsWeb) _finish(true);
-    if (answer == 0) _finish(false);
-  }
-
-  void _finish(bool started) {
-    final starting = _starting;
-    if (starting != null && !starting.isCompleted) starting.complete(started);
-  }
 }
 
 class _Attempt {
+  final int turn;
   bool engineAnswered = false;
   bool hasEnglish = true;
+
+  _Attempt(this.turn);
 
   SpeechResult get result =>
       hasEnglish ? SpeechResult.spoken : SpeechResult.noEnglishVoice;

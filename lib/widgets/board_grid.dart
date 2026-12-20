@@ -6,6 +6,7 @@ import 'aac_grid_button.dart';
 /// All the buttons of one page, sized to fill the space exactly.
 class BoardGrid extends StatelessWidget {
   static const _spacing = 4.0;
+  static const _minRowHeight = 40.0;
 
   final BoardPage page;
 
@@ -22,6 +23,20 @@ class BoardGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final rowCount = page.rows + (coreWords.isEmpty ? 0 : 1);
+        final smallest = rowCount * (_minRowHeight + _spacing);
+        if (constraints.maxHeight >= smallest) return _grid();
+        // On a phone the rows would be too small to see, so scroll instead.
+        return SingleChildScrollView(
+          child: SizedBox(height: smallest, child: _grid()),
+        );
+      },
+    );
+  }
+
+  Widget _grid() {
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
       child: Column(
