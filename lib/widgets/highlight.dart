@@ -26,14 +26,34 @@ class _HighlightState extends State<Highlight>
   @override
   void initState() {
     super.initState();
-    if (widget.on) _pulse.forward();
+    if (widget.on) {
+      _pulse.forward();
+      _bringIntoView();
+    }
+  }
+
+  /// On small screens the board scrolls, and the button could be out of sight.
+  void _bringIntoView() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || Scrollable.maybeOf(context) == null) return;
+      Scrollable.ensureVisible(
+        context,
+        alignment: 0.5,
+        duration: const Duration(milliseconds: 250),
+      );
+    });
   }
 
   @override
   void didUpdateWidget(Highlight old) {
     super.didUpdateWidget(old);
     if (widget.on == old.on) return;
-    widget.on ? _pulse.forward(from: 0) : _pulse.reset();
+    if (widget.on) {
+      _pulse.forward(from: 0);
+      _bringIntoView();
+    } else {
+      _pulse.reset();
+    }
   }
 
   @override

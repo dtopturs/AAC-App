@@ -9,6 +9,9 @@ class Talker {
   final ClipPlayer clips;
   int _turn = 0;
 
+  /// Changes whenever something new is said, or speech is stopped.
+  int get turn => _turn;
+
   Talker(this.speech, this.clips);
 
   /// Replaces whatever is being said.

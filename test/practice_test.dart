@@ -107,6 +107,37 @@ void main() {
     );
   });
 
+  test('stop at the end of any message ends practice', () {
+    final open = builtInPrompts.firstWhere((p) => p.kind == PracticeKind.open);
+    for (final (prompt, words) in [
+      (thirsty, ['like', 'stop']),
+      (thirsty, ['I', 'want', 'all done']),
+      (open, ['stop']),
+    ]) {
+      expect(
+        only(prompt).respond(words, spoken: true),
+        PracticeResponse.leave,
+        reason: '$words',
+      );
+    }
+    expect(only(open).respond(['no'], spoken: true), PracticeResponse.answered);
+  });
+
+  test('saying the opposite is not taken as the answer', () {
+    const like = PracticePrompt(PracticeKind.phrase, 'Say it.', [
+      ['I', 'like', 'it'],
+    ]);
+    const dislike = PracticePrompt(PracticeKind.phrase, 'Say it.', [
+      ["don't", 'like', 'it'],
+    ]);
+    const words = ['I', "don't", 'like', 'it'];
+    expect(only(like).respond(words, spoken: true), PracticeResponse.tryAgain);
+    expect(
+      only(dislike).respond(words, spoken: true),
+      PracticeResponse.answered,
+    );
+  });
+
   test('open questions accept anything', () {
     final open = builtInPrompts.firstWhere((p) => p.kind == PracticeKind.open);
     expect(

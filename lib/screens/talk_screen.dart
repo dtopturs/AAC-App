@@ -364,7 +364,13 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     if (mounted) ScaffoldMessenger.of(context).clearSnackBars();
   }
 
+  /// Leaving the summary in any way brings back the message from before.
+  void _leaveSummary() {
+    if (_practice?.isFinished ?? false) _endPractice();
+  }
+
   void _togglePanel(_Panel panel) {
+    _leaveSummary();
     _finishTyping();
     setState(() {
       _panel = _panel == panel ? _Panel.board : panel;
@@ -383,6 +389,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
   }
 
   void _goHome() {
+    _leaveSummary();
     _finishTyping();
     setState(() => _panel = _Panel.board);
     vocabulary.goHome();
@@ -441,21 +448,40 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     switch (response) {
       case PracticeResponse.answered:
         setState(() {});
-        // Let the person be heard before replying.
-        await after;
-        await widget.talker.speech.finished(
-          buttons.map((button) => button.spoken.of('en')).join(' '),
-        );
-        if (!mounted || _practice != session || !session.isAnswered) return;
-        _sayText(session.prompt.reply);
+        if (await _hasBeenHeard(buttons, after) && _practice == session) {
+          _sayText(session.prompt.reply);
+        }
       case PracticeResponse.tryAgain:
         setState(() {});
-        _showNotice('Thank you. Here is a little help.');
+        if (session.hint > 1) {
+          _showNotice('Thank you. Press the button with the ring.');
+        } else {
+          _showNotice('Thank you. Here is the prompt again.');
+          if (await _hasBeenHeard(buttons, after) && _practice == session) {
+            _sayPrompt();
+          }
+        }
       case PracticeResponse.leave:
-        _endPractice();
+        // What they just said is still being spoken, so let it finish.
+        _endPractice(stopTalking: false);
       case PracticeResponse.ignore:
         break;
     }
+  }
+
+  /// Waits for the person's own words to end. False if they have said something
+  /// else since, or stopped: the app never talks over them.
+  Future<bool> _hasBeenHeard(
+    List<AACButton> buttons,
+    Future<void>? speaking,
+  ) async {
+    final turn = widget.talker.turn;
+    await speaking;
+    if (turn != widget.talker.turn) return false;
+    await widget.talker.speech.finished(
+      buttons.map((button) => button.spoken.of('en')).join(' '),
+    );
+    return mounted && turn == widget.talker.turn;
   }
 
   void _practiceHint() {
@@ -487,11 +513,11 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
   }
 
   /// Goes back to talking, whether or not the round was finished.
-  void _endPractice() {
+  void _endPractice({bool stopTalking = true}) {
     final session = _practice;
     if (session != null && !session.isFinished) {
       _logPractice(session);
-      widget.talker.stop();
+      if (stopTalking) widget.talker.stop();
       _showNotice('Practice stopped.');
     }
     message.replace(_messageBefore);

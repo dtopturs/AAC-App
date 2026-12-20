@@ -102,6 +102,8 @@ class PracticeSession extends ChangeNotifier {
     if (!spoken && prompt.kind != PracticeKind.find) {
       return PracticeResponse.ignore;
     }
+    // Practice never gets in the way of meaning it.
+    if (spoken && _wantsToStop(words)) return PracticeResponse.leave;
     if (_fits(words)) {
       results.add(PracticeResult(prompt, usedHint: _hint > 1));
       _answered = true;
@@ -109,19 +111,37 @@ class PracticeSession extends ChangeNotifier {
       return PracticeResponse.answered;
     }
     if (!spoken) return PracticeResponse.ignore;
-    // Practice never gets in the way of meaning it.
-    if (const ['stop', 'all done', 'no'].contains(_plain(words.join(' ')))) {
-      return PracticeResponse.leave;
-    }
     showHint();
     return PracticeResponse.tryAgain;
   }
+
+  /// True if the last thing said asks to stop, unless that answers the prompt.
+  bool _wantsToStop(List<String> words) {
+    final last = _plain(words.last);
+    final all = _plain(words.join(' '));
+    final asks =
+        last == 'stop' ||
+        last == 'all done' ||
+        // To an open question, "no" is an answer like any other.
+        (all == 'no' && prompt.answers.isNotEmpty);
+    if (!asks) return false;
+    return !prompt.answers.any(
+      (answer) => answer.any((word) => _plain(word) == last),
+    );
+  }
+
+  static const _negations = {"don't", 'not', 'no', 'never', "can't"};
+
+  static int _countNegations(List<String> words) =>
+      words.where(_negations.contains).length;
 
   bool _fits(List<String> words) {
     if (prompt.answers.isEmpty) return true;
     final said = _plain(words.join(' ')).split(' ');
     return prompt.answers.any((answer) {
       final wanted = _plain(answer.join(' ')).split(' ');
+      // "I don't like it" is not "I like it".
+      if (_countNegations(said) > _countNegations(wanted)) return false;
       var found = 0;
       for (final word in said) {
         if (found < wanted.length && word == wanted[found]) found++;

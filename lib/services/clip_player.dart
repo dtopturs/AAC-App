@@ -12,10 +12,15 @@ class ClipPlayer {
   AudioPlayer? _player;
   Completer<bool>? _playing;
 
+  /// Goes up with every request, so an older one can't start late.
+  int _turn = 0;
+
   /// Plays a recording to the end. Returns false if it could not be played or
   /// was stopped.
   Future<bool> play(String name) async {
-    await stop();
+    final turn = ++_turn;
+    await _halt();
+    if (turn != _turn) return false;
     final playing = _playing = Completer<bool>();
     try {
       final file = MediaLibrary.instance.mediaFile(name);
@@ -31,7 +36,12 @@ class ClipPlayer {
     }
   }
 
-  Future<void> stop() async {
+  Future<void> stop() {
+    _turn++;
+    return _halt();
+  }
+
+  Future<void> _halt() async {
     if (_playing == null) return;
     _finish(false);
     _playing = null;
