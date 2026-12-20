@@ -45,7 +45,7 @@ class _AACGridButtonState extends State<AACGridButton> {
             border: Border.all(color: const Color(0xFFD9D0C3), width: 1.3),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.07),
+                color: Colors.black.withValues(alpha: 0.07),
                 blurRadius: 5,
                 offset: const Offset(0, 2),
               ),
@@ -59,7 +59,7 @@ class _AACGridButtonState extends State<AACGridButton> {
                     ? Image.asset(
                         widget.imagePath!,
                         fit: BoxFit.contain,
-                        errorBuilder: (_, __, ___) =>
+                        errorBuilder: (_, _, _) =>
                             const Icon(Icons.image_not_supported, size: 22),
                       )
                     : const Icon(Icons.image_not_supported, size: 22),

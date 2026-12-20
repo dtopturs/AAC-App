@@ -431,7 +431,8 @@ final AACData aacData = AACData(
           label: 'off',
           vocalization: 'off',
           imageId: 'off',
-          action: ButtonAction.speak,
+          action: ButtonAction.navigate,
+          loadBoardId: 'futbol_board',
         ),
 
         // This is now a FOLDER that goes to the second board
@@ -451,6 +452,127 @@ final AACData aacData = AACData(
     'amazing_board': Board(
       id: 'amazing_board',
       name: 'Amazing',
+      order: [
+        // You can keep some core words in the same positions for motor planning
+        ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09'],
+        [null, null, null, null, null, null, null, null, null, null],
+        [null, null, null, null, 'amazing', null, null, null, null, null],
+        [null, null, null, null, null, null, null, null, null, null],
+        [null, null, null, null, null, null, null, null, null, null],
+        // Bottom row – Home + Back
+        [
+          'home_btn',
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          'back_btn',
+        ],
+      ],
+      buttons: {
+        // Re-using some core buttons (same IDs = same motor plan)
+        '00': const AACButton(
+          id: '00',
+          label: 'yes',
+          vocalization: 'yes',
+          imageId: 'yes',
+          action: ButtonAction.speak,
+        ),
+        '01': const AACButton(
+          id: '01',
+          label: 'who',
+          vocalization: 'who',
+          imageId: 'who',
+          action: ButtonAction.speak,
+        ),
+        '02': const AACButton(
+          id: '02',
+          label: 'all',
+          vocalization: 'all',
+          imageId: 'all',
+          action: ButtonAction.speak,
+        ),
+        '03': const AACButton(
+          id: '03',
+          label: "don't",
+          vocalization: "don't",
+          imageId: 'dont',
+          action: ButtonAction.speak,
+        ),
+        '04': const AACButton(
+          id: '04',
+          label: 'help',
+          vocalization: 'help',
+          imageId: 'help',
+          action: ButtonAction.speak,
+        ),
+        '05': const AACButton(
+          id: '05',
+          label: 'turn',
+          vocalization: 'turn',
+          imageId: 'turn',
+          action: ButtonAction.speak,
+        ),
+        '06': const AACButton(
+          id: '06',
+          label: 'open',
+          vocalization: 'open',
+          imageId: 'open',
+          action: ButtonAction.speak,
+        ),
+        '07': const AACButton(
+          id: '07',
+          label: 'a',
+          vocalization: 'a',
+          imageId: 'a',
+          action: ButtonAction.speak,
+        ),
+        '08': const AACButton(
+          id: '08',
+          label: 'here',
+          vocalization: 'here',
+          imageId: 'here',
+          action: ButtonAction.speak,
+        ),
+        '09': const AACButton(
+          id: '09',
+          label: 'different',
+          vocalization: 'different',
+          imageId: 'different',
+          action: ButtonAction.speak,
+        ),
+
+        // New button
+        'amazing': const AACButton(
+          id: 'amazing',
+          label: 'amazing',
+          vocalization: 'amazing',
+          imageId: 'amazing',
+          action: ButtonAction.speak,
+        ),
+
+        // Navigation buttons
+        'home_btn': const AACButton(
+          id: 'home_btn',
+          label: 'Home',
+          action: ButtonAction.special,
+          specialAction: 'home',
+        ),
+        'back_btn': const AACButton(
+          id: 'back_btn',
+          label: 'Back',
+          action: ButtonAction.special,
+          specialAction: 'back',
+        ),
+      },
+    ),
+    'futbol_board': Board(
+      id: 'futbol_board',
+      name: 'Futbol',
       order: [
         // You can keep some core words in the same positions for motor planning
         ['00', '01', '02', '03', '04', '05', '06', '07', '08', '09'],

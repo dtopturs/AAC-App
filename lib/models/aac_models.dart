@@ -60,7 +60,7 @@ class AACButton {
     'label': label,
     if (vocalization != null) 'vocalization': vocalization,
     if (imageId != null) 'imageId': imageId,
-    if (backgroundColor != null) 'backgroundColor': backgroundColor!.value,
+    if (backgroundColor != null) 'backgroundColor': backgroundColor!.toARGB32(),
     'action': action.name,
     if (loadBoardId != null) 'loadBoardId': loadBoardId,
     if (specialAction != null) 'specialAction': specialAction,

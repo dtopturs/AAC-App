@@ -177,7 +177,7 @@ class _AACHomePageState extends State<AACHomePage>
               border: Border.all(color: const Color(0xFFD9D0C3)),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.06),
+                  color: Colors.black.withValues(alpha: 0.06),
                   blurRadius: 8,
                   offset: const Offset(0, 2),
                 ),
@@ -222,7 +222,7 @@ class _AACHomePageState extends State<AACHomePage>
                                         ? Image.asset(
                                             imagePath,
                                             fit: BoxFit.contain,
-                                            errorBuilder: (_, __, ___) =>
+                                            errorBuilder: (_, _, _) =>
                                                 const Icon(
                                                   Icons.image_not_supported,
                                                   size: 20,
@@ -465,7 +465,7 @@ class _FlyingButtonState extends State<_FlyingButton>
                     border: Border.all(color: const Color(0xFFD9D0C3)),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.15),
+                        color: Colors.black.withValues(alpha: 0.15),
                         blurRadius: 12,
                         offset: const Offset(0, 4),
                       ),

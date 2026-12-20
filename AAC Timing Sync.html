@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AAC Timing Sync</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1f2328; --muted:#6a6f76; --line:#e2e0db; --accent:#2f6fde; --ok:#1f8a4c; --warn:#b26a00; --bad:#c0392b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:18px 28px 6px; }
+  header h1 { margin:0; font-size:22px; }
+  header p { margin:4px 0 0; color:var(--muted); }
+  main { padding:8px 28px 60px; max-width:1400px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:14px 0; }
+  .card h2 { margin:0 0 12px; font-size:16px; }
+  .row { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  label.inline { display:flex; gap:8px; align-items:center; }
+  input[type=text], input[type=number] { padding:7px 9px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+  input[type=number] { width:90px; }
+  button { font:inherit; padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; }
+  button:disabled { opacity:.5; cursor:default; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg button { border:0; border-radius:0; padding:8px 18px; }
+  .seg button.on { background:var(--ink); color:#fff; }
+  #drop { border:2px dashed #b9b6ae; border-radius:12px; padding:22px; text-align:center; color:var(--muted); cursor:pointer; }
+  #drop.hover { border-color:var(--accent); background:#eef3fd; }
+  .slots { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+  .slot { border:1px solid var(--line); border-radius:10px; padding:10px 12px; min-height:56px; }
+  .slot b { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .progress { height:8px; background:#ebe9e4; border-radius:4px; overflow:hidden; margin-top:12px; }
+  .progress > div { height:100%; width:0; background:var(--accent); transition:width .2s; }
+  #status { margin-top:6px; color:var(--muted); min-height:20px; }
+  .players { display:grid; grid-template-columns:1fr 2fr; gap:12px; align-items:start; }
+  .players video { width:100%; max-height:420px; background:#000; border-radius:8px; }
+  .players .cap { font-size:12px; color:var(--muted); margin-top:2px; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { padding:6px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
+  th { font-size:12px; color:var(--muted); font-weight:600; }
+  td.num { font-variant-numeric:tabular-nums; text-align:right; }
+  tr.flag td { background:#fff6e6; }
+  tr.bad td { background:#fdecea; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .pill.ok { background:#e3f4ea; color:var(--ok); }
+  .pill.warn { background:#fdf0d9; color:var(--warn); }
+  .pill.bad { background:#fbe1de; color:var(--bad); }
+  .note { font-size:12px; color:var(--muted); }
+  img.snap { height:34px; border:1px solid var(--line); border-radius:4px; display:block; }
+  .summary { display:flex; gap:22px; flex-wrap:wrap; margin-bottom:12px; }
+  .summary div b { display:block; font-size:20px; }
+  .summary div span { font-size:12px; color:var(--muted); }
+  textarea { width:100%; min-height:260px; font:13px/1.4 ui-monospace, Menlo, monospace; border:1px solid var(--line); border-radius:8px; padding:8px; }
+  details summary { cursor:pointer; font-weight:600; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .hidden { display:none !important; }
+  select { font:inherit; padding:4px 6px; border-radius:6px; border:1px solid var(--line); }
+  .custom { width:70px; }
+  canvas.preview { max-width:100%; max-height:360px; border:1px solid var(--line); border-radius:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AAC Timing Sync</h1>
+  <p>Lines up the stopwatch recording with the AAC recording and flags extra laps and mismatched times. Everything runs on this computer: the videos are never uploaded. Use Chrome or Safari.</p>
+</header>
+<main>
+
+<section class="card" id="setupCard">
+  <h2>1. New session</h2>
+  <div class="row">
+    <label class="inline">Participant ID <input type="text" id="pid" placeholder="e.g. P07"></label>
+    <span>Version</span>
+    <div class="seg" id="versionSeg"><button data-v="A" class="on">Version A</button><button data-v="B">Version B</button></div>
+  </div>
+  <div id="drop" style="margin-top:14px">Drop both screen recordings here (stopwatch and AAC app), or click to choose them.<input type="file" id="fileIn" accept="video/*,.mp4,.mov" multiple class="hidden"></div>
+  <div class="slots">
+    <div class="slot"><b>Stopwatch recording</b><span id="timerName" class="note">none yet</span></div>
+    <div class="slot"><b>AAC app recording</b><span id="aacName" class="note">none yet</span></div>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <button id="swapBtn">Swap the two</button>
+    <button class="primary" id="analyzeBtn" disabled>Analyze</button>
+    <span class="note">Keep this tab in front while it runs (about a third of the video length).</span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="status"></div>
+</section>
+
+<section class="card hidden" id="reviewCard">
+  <h2>2. Review <span id="reviewTitle" class="note"></span></h2>
+  <div class="summary" id="summary"></div>
+  <div id="warnings"></div>
+  <div class="players">
+    <div><video id="vTimer" controls playsinline muted></video><div class="cap">Stopwatch</div></div>
+    <div><video id="vAac" controls playsinline></video><div class="cap">AAC app (press ▶ on a row to watch both, lined up, around that word)</div></div>
+  </div>
+  <table style="margin-top:14px">
+    <thead><tr><th>#</th><th>Target word</th><th>AAC message bar after the pick</th><th class="num">Stopwatch lap (s)</th><th class="num">AAC time (s)</th><th class="num">Gap (s)</th><th>Check</th><th>Use</th><th class="num">Final (s)</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+    <tfoot><tr><td></td><td><b>Total</b></td><td></td><td class="num" id="totLap"></td><td class="num" id="totAac"></td><td></td><td></td><td></td><td class="num"><b id="totFinal"></b></td><td></td></tr></tfoot>
+  </table>
+  <div class="row" style="margin-top:14px">
+    <button class="primary" id="saveBtn">Save to dataset</button>
+    <span class="note" id="saveNote"></span>
+  </div>
+</section>
+
+<section class="card" id="dataCard">
+  <h2>3. Dataset (all saved sessions)</h2>
+  <div class="row" style="margin-bottom:10px">
+    <button id="csvLong">Download CSV: one row per word</button>
+    <button id="csvWide">Download CSV: one row per participant</button>
+    <button id="importBtn">Import a saved CSV</button><input type="file" id="importIn" accept=".csv" class="hidden">
+  </div>
+  <p class="note">Saved in this browser on this computer. Download the CSV now and then as a backup; you can import it again later.</p>
+  <table><thead><tr><th>Participant</th><th>Version</th><th class="num">Words</th><th class="num">Total (s)</th><th>Flags</th><th>Saved</th><th></th></tr></thead><tbody id="sessions"></tbody></table>
+</section>
+
+<section class="card">
+  <details>
+    <summary>Settings: word order per version, tolerance, detection areas</summary>
+    <div class="grid2" style="margin-top:12px">
+      <div><b>Version A word order</b> (one per line, in the order participants find them)<textarea id="wordsA"></textarea></div>
+      <div><b>Version B word order</b><textarea id="wordsB"></textarea></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label class="inline">Default time for each word <select id="source"><option value="aac">AAC pick (stopwatch as backup)</option><option value="lap">Stopwatch lap</option></select></label>
+      <label class="inline">Flag a word when the stopwatch and AAC differ by more than <input type="number" id="tol" step="0.1" min="0.1"> s</label>
+      <button id="saveSettings">Save settings</button>
+      <button id="resetSettings">Reset to defaults</button>
+    </div>
+    <p class="note">Detection areas are fractions of the screen (x, y, width, height). The defaults match the sample recordings (iPhone Clock app, AVAZ on iPad). Load recordings above, then press "Show detection areas" to check the boxes sit on the lap list, the Start/Stop button and the AAC message bar.</p>
+    <div class="row">
+      <label class="inline">Lap list <input type="text" id="rLap" size="26"></label>
+      <label class="inline">Start/Stop button <input type="text" id="rBtn" size="26"></label>
+      <label class="inline">AAC message bar <input type="text" id="rBar" size="26"></label>
+      <button id="showAreas">Show detection areas</button>
+    </div>
+    <div class="row" style="margin-top:10px"><canvas class="preview" id="pvTimer"></canvas><canvas class="preview" id="pvAac"></canvas></div>
+  </details>
+</section>
+
+</main>
+<script>
+"use strict";
+/* ====================== defaults & storage ====================== */
+const DEFAULTS = {
+  wordsA: ["Paintbrush","Christmas-sweater","Barista","Disco-ball","Stadium-soft-pretzel","Matcha","Goalkeeper","Peppermint Candy","Electric-guitar","Halloween-mask","Espresso","Blood Orange Punch","Microphone","Caramel-apple","Soccer-ball"],
+  wordsB: ["Matcha","Soccer-ball","Microphone","Caramel-apple","Barista","Christmas-sweater","Electric-guitar","Espresso","Halloween-mask","Stadium-soft-pretzel","Paintbrush","Peppermint Candy","Goalkeeper","Disco-ball","Blood Orange Punch"],
+  tol: 0.5,
+  source: "aac",   // default time per word: "aac" (AAC pick, stopwatch as backup) or "lap"
+  rLap: [0.034, 0.630, 0.932, 0.205],   // iPhone Clock: lap rows below the running lap
+  rBtn: [0.830, 0.498, 0.045, 0.021],   // iPhone Clock: Start/Stop button
+  rBar: [0.214, 0.018, 0.358, 0.122],   // AVAZ: message bar (pictures + text)
+};
+const STORE = "aacTimingSync.v1";
+function loadStore() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } }
+function saveStore(s) { localStorage.setItem(STORE, JSON.stringify(s)); }
+let store = loadStore();
+store.sessions = store.sessions || [];
+let settings = Object.assign({}, DEFAULTS, store.settings || {});
+
+/* ====================== small helpers ====================== */
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmt = (x, d = 2) => (x == null || isNaN(x)) ? "" : x.toFixed(d);
+function setStatus(msg, frac) { $("#status").textContent = msg; if (frac != null) $("#bar").style.width = Math.round(frac * 100) + "%"; }
+function median(a) { if (!a.length) return NaN; const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+
+/* ====================== MP4 creation time (rough clock for pairing) ====================== */
+//This reformats the mp4 video into more managable formats like something javascript can quickly process. It also extracts the creation time of the mp4 file, which is used to roughly pair the two recordings together.
+async function mp4CreationTime(file) {
+  try {
+    let pos = 0;
+    while (pos + 8 <= file.size) {
+      const h = new DataView(await file.slice(pos, pos + 16).arrayBuffer());
+      let size = h.getUint32(0), hdr = 8;
+      const type = String.fromCharCode(h.getUint8(4), h.getUint8(5), h.getUint8(6), h.getUint8(7));
+      if (size === 1) { size = Number(h.getBigUint64(8)); hdr = 16; } else if (size === 0) size = file.size - pos;
+      if (size < 8) return null;
+      if (type === "moov") {
+        const m = new DataView(await file.slice(pos, pos + Math.min(size, 4 << 20)).arrayBuffer());
+        let p = hdr;
+        while (p + 8 <= m.byteLength) {
+          const cs = m.getUint32(p);
+          const ct = String.fromCharCode(m.getUint8(p + 4), m.getUint8(p + 5), m.getUint8(p + 6), m.getUint8(p + 7));
+          if (ct === "mvhd") {
+            const ver = m.getUint8(p + 8);
+            const secs = ver === 1 ? Number(m.getBigUint64(p + 12)) : m.getUint32(p + 12);
+            return secs ? (secs - 2082844800) * 1000 : null;
+          }
+          if (cs < 8) break; p += cs;
+        }
+        return null;
+      }
+      pos += size;
+    }
+  } catch (e) { console.warn(e); }
+  return null;
+}
+
+/* ====================== video sampling ====================== */
+function loadVideo(file) {
+  return new Promise((res, rej) => {
+    const v = document.createElement("video");
+    v.muted = true; v.playsInline = true; v.preload = "auto";
+    v.style.cssText = "position:fixed;left:0;bottom:0;width:160px;opacity:0.01;pointer-events:none;";
+    document.body.appendChild(v);
+    v.onloadeddata = () => res(v);
+    v.onerror = () => rej(new Error("This browser cannot play " + file.name + ". Try Chrome or Safari on a Mac."));
+    v.src = URL.createObjectURL(file);
+  });
+}
+function seekTo(v, t) {
+  return new Promise(res => {
+    const done = () => { clearTimeout(to); res(); };
+    const to = setTimeout(done, 4000);
+    v.addEventListener("seeked", done, { once: true });
+    v.currentTime = Math.max(0, Math.min(t, v.duration - 0.001));
+  });
+}
+// read a small grayscale (or rgb) signature of a region given in screen fractions
+function makeReader(v, region, W, H) {
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const ctx = c.getContext("2d", { willReadFrequently: true });
+  const vw = v.videoWidth, vh = v.videoHeight;
+  const [fx, fy, fw, fh] = region;
+  return {
+    gray() {
+      ctx.drawImage(v, fx * vw, fy * vh, fw * vw, fh * vh, 0, 0, W, H);
+      const d = ctx.getImageData(0, 0, W, H).data, g = new Float32Array(W * H);
+      for (let i = 0, j = 0; j < g.length; i += 4, j++) g[j] = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      return g;
+    },
+    rgb() {
+      ctx.drawImage(v, fx * vw, fy * vh, fw * vw, fh * vh, 0, 0, W, H);
+      const d = ctx.getImageData(0, 0, W, H).data; let r = 0, g = 0, b = 0, n = W * H;
+      for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+      return [r / n, g / n, b / n];
+    },
+  };
+}
+function dist(a, b) { let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s / a.length; }
+
+// Play the whole video quickly and call sample(t) on every decoded frame we get.
+function playScan(v, rate, sample, onProg) {
+  return new Promise((res, rej) => {
+    if (!("requestVideoFrameCallback" in HTMLVideoElement.prototype)) { rej(new Error("Please use Chrome or Safari (this browser lacks a feature the tool needs).")); return; }
+    let finished = false;
+    const finish = () => { if (!finished) { finished = true; v.pause(); res(); } };
+    const cb = (now, meta) => {
+      if (finished) return;
+      sample(meta.mediaTime);
+      onProg && onProg(meta.mediaTime / v.duration);
+      if (!v.ended) v.requestVideoFrameCallback(cb);
+    };
+    v.onended = finish;
+    seekTo(v, 0).then(() => {
+      sample(0);
+      v.requestVideoFrameCallback(cb);
+      v.playbackRate = rate;
+      v.play().catch(rej);
+      // safety: some browsers stop firing 'ended' on odd files
+      const guard = setInterval(() => { if (finished) clearInterval(guard); else if (v.currentTime >= v.duration - 0.05 || v.ended) { clearInterval(guard); finish(); } }, 500);
+    });
+  });
+}
+// Binary search with seeks for the first moment the region looks like `after` instead of `before`.
+async function refine(v, read, t0, t1, before, after, step = 1 / 120) {
+  let lo = t0, hi = t1;
+  while (hi - lo > step) {
+    const mid = (lo + hi) / 2;
+    await seekTo(v, mid);
+    const s = read();
+    if (dist(s, after) < dist(s, before)) hi = mid; else lo = mid;
+  }
+  return hi;
+}
+// Turn a list of samples into change events: a change is when the picture differs from the
+// last settled picture by more than thr; we then wait for it to settle (animations).
+function findChanges(samples, thr, settle = 0.6) {
+  const ev = [];
+  if (!samples.length) return ev;
+  let base = samples[0].s, i = 1;
+  while (i < samples.length) {
+    if (dist(samples[i].s, base) > thr) {
+      let j = i;
+      while (j + 1 < samples.length && samples[j + 1].t - samples[i].t < settle && dist(samples[j + 1].s, samples[j].s) > thr * 0.3) j++;
+      ev.push({ iPrev: i - 1, i, iSettled: j });
+      base = samples[j].s; i = j + 1;
+    } else i++;
+  }
+  return ev;
+}
+
+/* ====================== stopwatch recording ====================== */
+async function analyzeTimer(file, prog) {
+  const v = await loadVideo(file);
+  const rows = makeReader(v, settings.rLap, 96, 40);
+  const btn = makeReader(v, settings.rBtn, 4, 4);
+  const S = [];
+  await playScan(v, 4, t => { const c = btn.rgb(); S.push({ t, s: rows.gray(), run: c[0] > c[1] + 8 }); }, f => prog(0.05 + 0.35 * f));
+  S.sort((a, b) => a.t - b.t);
+  // start = first sample where the button is red (Stop); stop = first green after that
+  const iStart = S.findIndex(x => x.run);
+  if (iStart < 0) throw new Error("Could not see the stopwatch start in the stopwatch recording. Check the detection areas in Settings.");
+  let iStop = S.findIndex((x, k) => k > iStart && !x.run);
+  const btnRead = () => { const c = btn.rgb(); return c[0] > c[1] + 8 ? [1] : [0]; };
+  const tStart = iStart > 0 ? await refine(v, btnRead, S[iStart - 1].t, S[iStart].t, [0], [1]) : S[0].t;
+  const tStop = iStop > 0 ? await refine(v, btnRead, S[iStop - 1].t, S[iStop].t, [1], [0]) : null;
+  const runS = S.filter(x => x.t >= tStart - 0.05 && (tStop == null || x.t <= tStop + 0.05));
+  const ch = findChanges(runS, 1.2);
+  const lapsVid = [];
+  for (let k = 0; k < ch.length; k++) {
+    const e = ch[k];
+    const t = await refine(v, () => rows.gray(), runS[e.iPrev].t, runS[e.i].t, runS[e.iPrev].s, runS[e.iSettled].s);
+    lapsVid.push(t);
+    prog(0.4 + 0.1 * (k + 1) / ch.length);
+  }
+  v.remove();
+  return {
+    startVid: tStart, stopVid: tStop,
+    lapEnds: lapsVid.map(t => t - tStart).filter(x => x > 0.05),
+    stopElapsed: tStop != null ? tStop - tStart : null,
+    duration: v.duration,
+  };
+}
+
+/* ====================== AAC recording ====================== */
+async function audioOnsets(file) {
+  try {
+    const buf = await file.arrayBuffer();
+    const ctx = new OfflineAudioContext(1, 1, 8000);
+    const ab = await ctx.decodeAudioData(buf);
+    const x = ab.getChannelData(0), sr = ab.sampleRate, w = Math.round(sr * 0.02);
+    const on = []; let quiet = 0;
+    for (let i = 0; i + w <= x.length; i += w) {
+      let s = 0; for (let k = i; k < i + w; k++) s += x[k] * x[k];
+      const db = 20 * Math.log10(Math.sqrt(s / w) * 32768 + 1);
+      if (db > 40) { if (quiet >= 5) on.push(i / sr); quiet = 0; } else quiet++;
+    }
+    return on;
+  } catch (e) { console.warn("audio decode failed", e); return null; }
+}
+async function analyzeAac(file, prog) {
+  const v = await loadVideo(file);
+  const bar = makeReader(v, settings.rBar, 120, 28);
+  const S = [];
+  await playScan(v, 4, t => S.push({ t, s: bar.gray() }), f => prog(0.5 + 0.35 * f));
+  S.sort((a, b) => a.t - b.t);
+  const ch = findChanges(S, 2.0);
+  // wider crop of the bar for the review snapshot
+  const snapC = document.createElement("canvas"); snapC.width = 420; snapC.height = 70;
+  const sctx = snapC.getContext("2d");
+  const [fx, fy, fw, fh] = settings.rBar;
+  const events = [];
+  for (let k = 0; k < ch.length; k++) {
+    const e = ch[k];
+    const t = await refine(v, () => bar.gray(), S[e.iPrev].t, S[e.i].t, S[e.iPrev].s, S[e.iSettled].s);
+    await seekTo(v, Math.min(S[e.iSettled].t + 0.05, v.duration - 0.01));
+    sctx.drawImage(v, fx * v.videoWidth, fy * v.videoHeight, fw * v.videoWidth, fh * v.videoHeight, 0, 0, 420, 70);
+    events.push({ t, tVideo: t, prevFrame: S[e.iPrev].t, snap: snapC.toDataURL("image/jpeg", 0.7) });
+    prog(0.85 + 0.08 * (k + 1) / ch.length);
+  }
+  v.remove();
+  // The iPad recorder sometimes stalls and delivers a frame late. AVAZ speaks each word as it
+  // is picked, and the sound track does not stall, so use the speech onset when one is close.
+  const on = await audioOnsets(file);
+  if (on && on.length) {
+    for (const e of events) {
+      const near = on.filter(o => Math.abs(o - e.tVideo) <= 0.35);
+      if (e.tVideo - e.prevFrame > 0.5) {
+        // the video froze before this frame: the pick happened somewhere in the frozen stretch
+        const cands = on.filter(o => o > e.prevFrame - 0.35 && o <= e.tVideo + 0.35 && o >= e.tVideo - 20);
+        if (cands.length) { e.cands = cands; e.t = Math.min(cands[cands.length - 1], e.tVideo); }
+      } else if (near.length) e.t = Math.min(near[0], e.tVideo);
+    }
+  }
+  return { events, hasAudio: !!(on && on.length), duration: v.duration };
+}
+
+/* ====================== alignment ====================== */
+// Order-preserving match between lap ends L and AAC times A (same clock). Returns the path.
+function align(L, A, P = 3) {
+  const n = L.length, m = A.length, C = [], B = [];
+  for (let i = 0; i <= n; i++) { C.push(new Float64Array(m + 1)); B.push(new Uint8Array(m + 1)); }
+  for (let i = 1; i <= n; i++) { C[i][0] = i * P; B[i][0] = 1; }
+  for (let j = 1; j <= m; j++) { C[0][j] = j * P; B[0][j] = 2; }
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) {
+    const a = C[i - 1][j - 1] + Math.min(Math.abs(L[i - 1] - A[j - 1]), 2 * P), b = C[i - 1][j] + P, c = C[i][j - 1] + P;
+    if (a <= b && a <= c) { C[i][j] = a; B[i][j] = 0; } else if (b <= c) { C[i][j] = b; B[i][j] = 1; } else { C[i][j] = c; B[i][j] = 2; }
+  }
+  const path = []; let i = n, j = m;
+  while (i > 0 || j > 0) {
+    const b = B[i][j];
+    if (b === 0) { path.push({ lap: i - 1, aac: j - 1 }); i--; j--; }
+    else if (b === 1) { path.push({ lap: i - 1, aac: null }); i--; }
+    else { path.push({ lap: null, aac: j - 1 }); j--; }
+  }
+  return { cost: C[n][m], path: path.reverse() };
+}
+function bestOffset(lapEnds, aacTimes, prior, span) {
+  let best = null;
+  const cands = new Set();
+  for (const a of aacTimes) for (const l of lapEnds) { const o = a - l; if (prior == null || Math.abs(o - prior) <= 12) cands.add(o); }
+  if (prior != null) cands.add(prior);
+  for (const o of cands) {
+    const A = aacTimes.filter(a => a - o > -3 && a - o < span + 3).map(a => a - o);
+    const r = align(lapEnds, A);
+    if (!best || r.cost < best.cost) best = { o, cost: r.cost };
+  }
+  return best;
+}
+
+function buildRows(timer, aac, words, prior) {
+  const L = timer.lapEnds;
+  const span = timer.stopElapsed != null ? timer.stopElapsed : (L.length ? L[L.length - 1] + 5 : 120);
+  const times = aac.events.map(e => e.t);
+  let best = bestOffset(L, times, prior, span);
+  if (!best) throw new Error("No lap taps or no AAC word picks were found. Check the detection areas in Settings.");
+  // refine offset with the median of well-matched pairs, then match again
+  let inWin = aac.events.filter(e => e.t - best.o > -3 && e.t - best.o < span + 3);
+  let r = align(L, inWin.map(e => e.t - best.o));
+  const good = r.path.filter(p => p.lap != null && p.aac != null && Math.abs(L[p.lap] - (inWin[p.aac].t - best.o)) < 1).map(p => inWin[p.aac].t - L[p.lap]);
+  let o = good.length >= 3 ? median(good) : best.o;
+  inWin = aac.events.filter(e => e.t - o > -3 && e.t - o < span + 3);
+  const A = inWin.map(e => e.t - o);
+  r = align(L, A);
+  // For picks where the AAC video froze, several bursts of app speech are possible; take the one
+  // closest to the lap it was matched with, and mark it so the row says it was estimated.
+  for (const p of r.path) {
+    if (p.aac == null) continue;
+    const e = inWin[p.aac];
+    if (!e.cands) continue;
+    const target = p.lap != null ? L[p.lap] + o : e.t;
+    const c = e.cands.reduce((b, x) => Math.abs(x - target) < Math.abs(b - target) ? x : b, e.cands[0]);
+    e.t = Math.min(c, e.tVideo); e.audioFixed = true; A[p.aac] = e.t - o;
+  }
+  const nW = words.length, nL = L.length, nA = A.length;
+  const mode = nA === nW ? "aac" : nL === nW ? "lap" : (nA > nL ? "aac" : "lap");
+  const rows = [], extraLaps = [], extraAac = [];
+  let pendingLaps = [];
+  for (const p of r.path) {
+    if (mode === "aac" && p.aac == null) { pendingLaps.push(p.lap); continue; }
+    if (mode === "lap" && p.lap == null) { extraAac.push(inWin[p.aac]); continue; }
+    rows.push({ lap: p.lap, aac: p.aac == null ? null : inWin[p.aac], aacEnd: p.aac == null ? null : A[p.aac], lapEnd: p.lap == null ? null : L[p.lap], mergedLaps: pendingLaps });
+    pendingLaps.forEach(k => extraLaps.push(k));
+    pendingLaps = [];
+  }
+  return { rows, offset: o, mode, nL, nA, nW, extraLaps, extraAac, trailingLaps: pendingLaps };
+}
+
+/* ====================== review state ====================== */
+let files = { timer: null, aac: null };
+let version = "A";
+let current = null; // { pid, version, rows:[...], ... }
+
+function defaultUse(r) {
+  const aacOk = r.aacEnd != null && !(r.aac && r.aac.audioFixed);
+  if (settings.source === "aac") return aacOk ? "aac" : (r.lapEnd != null ? "lap" : "aac");
+  return r.lapEnd != null ? "lap" : "aac";
+}
+function wordsFor(v) { return (v === "A" ? settings.wordsA : settings.wordsB).filter(Boolean); }
+
+function computeFinal() {
+  let prevEnd = 0, prevLap = 0, prevAac = 0, noLapRun = 0;
+  for (const r of current.rows) {
+    r.lapCovers = r.lapEnd != null ? noLapRun + 1 : 0;
+    noLapRun = r.lapEnd != null ? 0 : noLapRun + 1;
+    r.lapDur = r.lapEnd != null ? r.lapEnd - prevLap : null;
+    r.aacDur = r.aacEnd != null ? r.aacEnd - prevAac : null;
+    if (r.lapEnd != null) prevLap = r.lapEnd;
+    if (r.aacEnd != null) prevAac = r.aacEnd;
+    let end;
+    if (r.use === "custom") { r.final = r.custom; end = prevEnd + (r.custom || 0); }
+    else {
+      end = r.use === "aac" ? r.aacEnd : r.lapEnd;
+      if (end == null) end = r.use === "aac" ? r.lapEnd : r.aacEnd;
+      r.final = end != null ? end - prevEnd : null;
+    }
+    if (end != null) prevEnd = end;
+  }
+}
+
+function classify(r, tol) {
+  if (r.lapEnd == null) return { cls: "bad", text: "No lap for this word", note: "Using the AAC time." };
+  if (r.aacEnd == null) return { cls: "bad", text: "No AAC pick found", note: "Watch the clip to check." };
+  const gap = r.lapEnd - r.aacEnd;
+  const notes = [];
+  if (r.mergedLaps.length) notes.push(`Extra lap tap before this word (${r.mergedLaps.length}); merged into this word's time.`);
+  if (r.aac && r.aac.audioFixed) notes.push("The AAC video froze here, so its time comes from the app's spoken word (estimate).");
+  if (Math.abs(gap) > tol) return { cls: "warn", text: `Off by ${Math.abs(gap).toFixed(2)} s`, note: (gap > 0 ? "Lap tapped after the pick. " : "Lap tapped before the pick showed up. ") + notes.join(" ") };
+  if (r.lapCovers > 1) return { cls: "warn", text: "Lap covers 2+ words", note: "No lap was tapped for the word before, so this lap includes it. The final time uses the AAC pick to split them. " + notes.join(" ") };
+  if (r.mergedLaps.length) return { cls: "warn", text: "Extra lap merged", note: notes.join(" ") };
+  return { cls: "ok", text: "OK", note: notes.join(" ") };
+}
+
+function renderReview() {
+  computeFinal();
+  const tb = $("#rows"); tb.innerHTML = "";
+  let flags = 0, totLap = 0, totAac = 0, totFinal = 0;
+  current.rows.forEach((r, i) => {
+    const c = classify(r, settings.tol);
+    r.status = c.text; r.statusNote = c.note; r.flag = c.cls !== "ok";
+    if (r.flag) flags++;
+    totLap += r.lapDur || 0; totAac += r.aacDur || 0; totFinal += r.final || 0;
+    const tr = document.createElement("tr");
+    if (c.cls === "warn") tr.className = "flag"; if (c.cls === "bad") tr.className = "bad";
+    const gap = (r.lapEnd != null && r.aacEnd != null) ? r.lapEnd - r.aacEnd : null;
+    const lapCell = r.lapDur == null ? "" : (r.mergedLaps.length ? `${fmt(r.lapDur)}<div class="note">laps: ${[...r.mergedLaps.map(k => current.rawLaps[k]), current.rawLaps[r.lap]].map(x => fmt(x)).join(" + ")}</div>` : fmt(r.lapDur));
+    tr.innerHTML = `<td>${i + 1}</td>
+      <td>${escapeHtml(r.word || "(extra)")}</td>
+      <td>${r.aac ? `<img class="snap" src="${r.aac.snap}">` : ""}</td>
+      <td class="num">${lapCell}</td>
+      <td class="num">${fmt(r.aacDur)}</td>
+      <td class="num">${gap == null ? "" : (gap > 0 ? "+" : "") + fmt(gap)}</td>
+      <td><span class="pill ${c.cls}">${c.text}</span>${c.note ? `<div class="note">${c.note}</div>` : ""}</td>
+      <td><select data-i="${i}" class="use"><option value="lap">Stopwatch</option><option value="aac">AAC</option><option value="custom">Type a value</option></select>
+          <input type="number" step="0.01" class="custom ${r.use === "custom" ? "" : "hidden"}" data-i="${i}" value="${r.custom ?? ""}"></td>
+      <td class="num"><b>${fmt(r.final)}</b></td>
+      <td><button data-w="${i}" title="Watch both recordings around this word">▶</button></td>`;
+    tb.appendChild(tr);
+    tr.querySelector("select").value = r.use;
+  });
+  $("#totLap").textContent = fmt(totLap); $("#totAac").textContent = fmt(totAac); $("#totFinal").textContent = fmt(totFinal);
+  current.flags = flags; current.total = totFinal;
+  const T = current.timer;
+  $("#summary").innerHTML = `
+    <div><b>${current.rows.length} / ${current.words.length}</b><span>words lined up</span></div>
+    <div><b>${T.lapEnds.length}</b><span>lap taps found</span></div>
+    <div><b>${current.nA}</b><span>AAC picks found</span></div>
+    <div><b>${flags}</b><span>rows to check</span></div>
+    <div><b>${fmt(totFinal)} s</b><span>total (sum of final times)</span></div>
+    <div><b>${T.stopElapsed != null ? fmt(T.stopElapsed) + " s" : "?"}</b><span>stopwatch at Stop</span></div>`;
+  const w = [];
+  if (current.extraLaps.length) w.push(`${current.extraLaps.length} extra lap tap(s) had no matching AAC pick and were merged into the next word.`);
+  if (current.trailingLaps.length) w.push(`${current.trailingLaps.length} lap tap(s) came after the last word and were left out.`);
+  if (current.extraAac.length) w.push(`${current.extraAac.length} extra change(s) in the AAC message bar had no lap (for example a wrong word that was deleted). They are left out; watch the clips if unsure.`);
+  if (current.rows.length !== current.words.length) w.push(`Expected ${current.words.length} words but lined up ${current.rows.length}. Word names below follow the order in Settings, so check the pictures in the message bar column.`);
+  if (!current.hasAudio) w.push("The AAC recording has no app sound, so frozen video moments could not be corrected.");
+  $("#warnings").innerHTML = w.map(x => `<p class="pill warn" style="display:block;margin:4px 0;padding:6px 10px">${x}</p>`).join("");
+}
+function escapeHtml(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+$("#rows").addEventListener("change", e => {
+  const i = +e.target.dataset.i; if (isNaN(i)) return;
+  const r = current.rows[i];
+  if (e.target.classList.contains("use")) { r.use = e.target.value; if (r.use === "custom" && r.custom == null) r.custom = +(r.final || 0).toFixed(2); }
+  else if (e.target.classList.contains("custom")) r.custom = parseFloat(e.target.value);
+  r.userChanged = true;
+  renderReview();
+});
+$("#rows").addEventListener("click", async e => {
+  const i = e.target.dataset.w; if (i == null) return;
+  const r = current.rows[+i];
+  const end = r.aacEnd ?? r.lapEnd;
+  const vt = $("#vTimer"), va = $("#vAac");
+  vt.pause(); va.pause();
+  const startEl = Math.max(0, end - 2.5);
+  vt.currentTime = current.timer.startVid + startEl;
+  va.currentTime = Math.max(0, startEl + current.offset);
+  await Promise.all([once(vt, "seeked"), once(va, "seeked")]);
+  vt.play(); va.play();
+  setTimeout(() => { vt.pause(); va.pause(); }, 4500);
+});
+function once(el, ev) { return new Promise(r => { const t = setTimeout(r, 3000); el.addEventListener(ev, () => { clearTimeout(t); r(); }, { once: true }); }); }
+
+/* ====================== analyze ====================== */
+async function analyze() {
+  const pid = $("#pid").value.trim();
+  if (!pid) { alertInline("Type a participant ID first."); return; }
+  $("#analyzeBtn").disabled = true;
+  try {
+    setStatus("Reading the stopwatch recording…", 0.02);
+    const timer = await analyzeTimer(files.timer, f => setStatus("Reading the stopwatch recording…", f));
+    setStatus("Reading the AAC recording…", 0.5);
+    const aac = await analyzeAac(files.aac, f => setStatus("Reading the AAC recording…", f));
+    setStatus("Lining them up…", 0.95);
+    const [ct, ca] = await Promise.all([mp4CreationTime(files.timer), mp4CreationTime(files.aac)]);
+    const prior = (ct != null && ca != null) ? (ct - ca) / 1000 + timer.startVid : null;
+    const res = window.__lastAlign = buildRows(timer, aac, wordsFor(version), prior);
+    const words = wordsFor(version);
+    current = {
+      pid, version, words, timer, offset: res.offset, nA: res.nA, hasAudio: aac.hasAudio,
+      extraLaps: res.extraLaps, extraAac: res.extraAac, trailingLaps: res.trailingLaps,
+      rawLaps: timer.lapEnds.map((x, k) => x - (k ? timer.lapEnds[k - 1] : 0)),
+      files: { timer: files.timer.name, aac: files.aac.name },
+      rows: res.rows.map((r, k) => Object.assign(r, { word: words[k] || null, use: defaultUse(r), custom: null })),
+    };
+    $("#vTimer").src = URL.createObjectURL(files.timer);
+    $("#vAac").src = URL.createObjectURL(files.aac);
+    $("#reviewTitle").textContent = `${pid}, Version ${version}`;
+    $("#reviewCard").classList.remove("hidden");
+    $("#saveNote").textContent = "";
+    renderReview();
+    setStatus("Done. Check the highlighted rows, then save.", 1);
+    $("#reviewCard").scrollIntoView({ behavior: "smooth" });
+  } catch (err) {
+    console.error(err);
+    setStatus("Problem: " + err.message, 0);
+  } finally { $("#analyzeBtn").disabled = !(files.timer && files.aac); }
+}
+function alertInline(msg) { setStatus(msg); $("#status").style.color = "#c0392b"; setTimeout(() => $("#status").style.color = "", 2500); }
+
+/* ====================== files in ====================== */
+async function videoAspect(file) {
+  const v = await loadVideo(file).catch(() => null);
+  if (!v) return null;
+  const a = v.videoHeight / v.videoWidth; v.remove(); return a;
+}
+async function takeFiles(list) {
+  const vids = [...list].filter(f => /video|mp4|mov|quicktime/i.test(f.type + f.name));
+  if (!vids.length) return;
+  if (vids.length >= 2) {
+    // the iPhone stopwatch recording is the tall, narrow one
+    const [a0, a1] = await Promise.all([videoAspect(vids[0]), videoAspect(vids[1])]);
+    if ((a1 || 0) > (a0 || 0)) { files.timer = vids[1]; files.aac = vids[0]; } else { files.timer = vids[0]; files.aac = vids[1]; }
+  } else {
+    const a = await videoAspect(vids[0]);
+    if (a && a > 1.9) files.timer = vids[0]; else files.aac = vids[0];
+  }
+  showFiles();
+}
+function showFiles() {
+  $("#timerName").textContent = files.timer ? files.timer.name : "none yet";
+  $("#aacName").textContent = files.aac ? files.aac.name : "none yet";
+  $("#analyzeBtn").disabled = !(files.timer && files.aac);
+}
+const drop = $("#drop");
+drop.addEventListener("click", () => $("#fileIn").click());
+$("#fileIn").addEventListener("change", e => takeFiles(e.target.files));
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("hover"); }));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("hover"); }));
+drop.addEventListener("drop", e => takeFiles(e.dataTransfer.files));
+$("#swapBtn").addEventListener("click", () => { [files.timer, files.aac] = [files.aac, files.timer]; showFiles(); });
+$("#analyzeBtn").addEventListener("click", analyze);
+$("#versionSeg").addEventListener("click", e => {
+  const v = e.target.dataset.v; if (!v) return;
+  version = v; [...$("#versionSeg").children].forEach(b => b.classList.toggle("on", b.dataset.v === v));
+});
+
+/* ====================== dataset ====================== */
+$("#saveBtn").addEventListener("click", () => {
+  if (!current) return;
+  const key = `${current.pid}|${current.version}`;
+  const existing = store.sessions.findIndex(s => `${s.pid}|${s.version}` === key);
+  const sess = {
+    pid: current.pid, version: current.version, savedAt: new Date().toISOString(),
+    timerFile: current.files.timer, aacFile: current.files.aac, flags: current.flags,
+    rows: current.rows.map((r, k) => ({
+      trial: k + 1, word: r.word || "", time_s: round2(r.final), source: r.use === "lap" ? "stopwatch" : r.use,
+      stopwatch_s: round2(r.lapDur), aac_s: round2(r.aacDur), gap_s: (r.lapEnd != null && r.aacEnd != null) ? round2(r.lapEnd - r.aacEnd) : null,
+      status: r.status, note: r.statusNote || "", edited: !!r.userChanged,
+    })),
+  };
+  if (existing >= 0) { if (!confirm(`${current.pid} Version ${current.version} is already saved. Replace it?`)) return; store.sessions[existing] = sess; }
+  else store.sessions.push(sess);
+  saveStore(store); renderSessions();
+  $("#saveNote").textContent = `Saved ${current.pid}, Version ${current.version}.`;
+});
+function round2(x) { return x == null || isNaN(x) ? null : Math.round(x * 100) / 100; }
+function renderSessions() {
+  const tb = $("#sessions"); tb.innerHTML = "";
+  const list = [...store.sessions].sort((a, b) => a.pid.localeCompare(b.pid, undefined, { numeric: true }) || a.version.localeCompare(b.version));
+  if (!list.length) { tb.innerHTML = `<tr><td colspan="7" class="note">Nothing saved yet.</td></tr>`; return; }
+  for (const s of list) {
+    const tot = s.rows.reduce((a, r) => a + (r.time_s || 0), 0);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${escapeHtml(s.pid)}</td><td>${s.version}</td><td class="num">${s.rows.length}</td><td class="num">${fmt(tot)}</td><td>${s.flags ? `<span class="pill warn">${s.flags} checked</span>` : `<span class="pill ok">none</span>`}</td><td class="note">${new Date(s.savedAt).toLocaleString()}</td><td><button data-del="${escapeHtml(s.pid)}|${s.version}">Delete</button></td>`;
+    tb.appendChild(tr);
+  }
+}
+$("#sessions").addEventListener("click", e => {
+  const k = e.target.dataset.del; if (!k) return;
+  if (!confirm(`Delete ${k.replace("|", ", Version ")} from the dataset?`)) return;
+  store.sessions = store.sessions.filter(s => `${s.pid}|${s.version}` !== k); saveStore(store); renderSessions();
+});
+function csvCell(x) { if (x == null) return ""; const s = String(x); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
+function download(name, text) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" })); a.download = name; a.click();
+}
+const LONG_COLS = ["participant_id", "version", "trial", "word", "time_s", "source", "stopwatch_s", "aac_s", "gap_s", "status", "note", "edited", "timer_file", "aac_file", "saved_at"];
+$("#csvLong").addEventListener("click", () => {
+  const lines = [LONG_COLS.join(",")];
+  for (const s of store.sessions) for (const r of s.rows)
+    lines.push([s.pid, s.version, r.trial, r.word, r.time_s, r.source, r.stopwatch_s, r.aac_s, r.gap_s, r.status, r.note, r.edited, s.timerFile, s.aacFile, s.savedAt].map(csvCell).join(","));
+  download("aac_times_long.csv", lines.join("\n"));
+});
+$("#csvWide").addEventListener("click", () => {
+  const words = [...new Set([...settings.wordsA, ...settings.wordsB])].sort();
+  const pids = [...new Set(store.sessions.map(s => s.pid))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+  const head = ["participant_id", "A_total_s", "B_total_s", "A_flags", "B_flags", ...words.map(w => "A_" + w), ...words.map(w => "B_" + w)];
+  const lines = [head.map(csvCell).join(",")];
+  for (const p of pids) {
+    const A = store.sessions.find(s => s.pid === p && s.version === "A"), B = store.sessions.find(s => s.pid === p && s.version === "B");
+    const tot = s => s ? round2(s.rows.reduce((a, r) => a + (r.time_s || 0), 0)) : "";
+    const byWord = (s, w) => { if (!s) return ""; const r = s.rows.find(r => r.word === w); return r ? r.time_s : ""; };
+    lines.push([p, tot(A), tot(B), A ? A.flags : "", B ? B.flags : "", ...words.map(w => byWord(A, w)), ...words.map(w => byWord(B, w))].map(csvCell).join(","));
+  }
+  download("aac_times_by_participant.csv", lines.join("\n"));
+});
+$("#importBtn").addEventListener("click", () => $("#importIn").click());
+$("#importIn").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const rows = parseCsv(await f.text());
+  const head = rows.shift(); const ix = c => head.indexOf(c);
+  if (ix("participant_id") < 0 || ix("trial") < 0) { alert("That file is not a 'one row per word' CSV from this tool."); return; }
+  const map = new Map();
+  for (const r of rows) {
+    if (r.length < head.length) continue;
+    const key = r[ix("participant_id")] + "|" + r[ix("version")];
+    if (!map.has(key)) map.set(key, { pid: r[ix("participant_id")], version: r[ix("version")], savedAt: r[ix("saved_at")] || new Date().toISOString(), timerFile: r[ix("timer_file")], aacFile: r[ix("aac_file")], rows: [], flags: 0 });
+    const num = c => r[ix(c)] === "" ? null : parseFloat(r[ix(c)]);
+    const row = { trial: +r[ix("trial")], word: r[ix("word")], time_s: num("time_s"), source: r[ix("source")], stopwatch_s: num("stopwatch_s"), aac_s: num("aac_s"), gap_s: num("gap_s"), status: r[ix("status")], note: r[ix("note")], edited: r[ix("edited")] === "true" };
+    map.get(key).rows.push(row); if (row.status && row.status !== "OK") map.get(key).flags++;
+  }
+  let added = 0;
+  for (const [key, s] of map) { const i = store.sessions.findIndex(x => `${x.pid}|${x.version}` === key); if (i >= 0) store.sessions[i] = s; else store.sessions.push(s); added++; }
+  saveStore(store); renderSessions(); alert(`Imported ${added} session(s).`);
+  e.target.value = "";
+});
+function parseCsv(t) {
+  const out = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true; else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(cell); out.push(row); row = []; cell = ""; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); out.push(row); }
+  return out;
+}
+
+/* ====================== settings ====================== */
+function showSettings() {
+  $("#wordsA").value = settings.wordsA.join("\n"); $("#wordsB").value = settings.wordsB.join("\n");
+  $("#tol").value = settings.tol; $("#source").value = settings.source;
+  $("#rLap").value = settings.rLap.join(", "); $("#rBtn").value = settings.rBtn.join(", "); $("#rBar").value = settings.rBar.join(", ");
+}
+function readSettings() {
+  const lines = id => $(id).value.split("\n").map(s => s.trim()).filter(Boolean);
+  const box = (id, d) => { const v = $(id).value.split(",").map(Number); return v.length === 4 && v.every(x => !isNaN(x)) ? v : d; };
+  settings.wordsA = lines("#wordsA"); settings.wordsB = lines("#wordsB");
+  settings.tol = parseFloat($("#tol").value) || DEFAULTS.tol; settings.source = $("#source").value;
+  settings.rLap = box("#rLap", settings.rLap); settings.rBtn = box("#rBtn", settings.rBtn); settings.rBar = box("#rBar", settings.rBar);
+}
+$("#saveSettings").addEventListener("click", () => { readSettings(); store.settings = settings; saveStore(store); showSettings(); if (current) renderReview(); });
+$("#resetSettings").addEventListener("click", () => { settings = Object.assign({}, DEFAULTS); store.settings = settings; saveStore(store); showSettings(); });
+$("#showAreas").addEventListener("click", async () => {
+  readSettings();
+  const draw = async (file, canvas, boxes, t) => {
+    if (!file) return;
+    const v = await loadVideo(file); await seekTo(v, Math.min(t, v.duration / 2));
+    const s = 360 / v.videoHeight; canvas.width = v.videoWidth * s; canvas.height = 360;
+    const c = canvas.getContext("2d"); c.drawImage(v, 0, 0, canvas.width, canvas.height);
+    c.lineWidth = 2;
+    for (const [b, col] of boxes) { c.strokeStyle = col; c.strokeRect(b[0] * canvas.width, b[1] * canvas.height, b[2] * canvas.width, b[3] * canvas.height); }
+    v.remove();
+  };
+  await draw(files.timer, $("#pvTimer"), [[settings.rLap, "#ff3b30"], [settings.rBtn, "#34c759"]], 20);
+  await draw(files.aac, $("#pvAac"), [[settings.rBar, "#ff3b30"]], 100);
+});
+
+showSettings(); renderSessions();
+window.AACSync = { takeFiles, analyze, get current() { return current; }, setVersion: v => { version = v; } };
+</script>
+</body>
+</html>
