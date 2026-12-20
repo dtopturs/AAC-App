@@ -50,9 +50,15 @@ class _HighlightState extends State<Highlight>
       hint: 'Press this next',
       child: Stack(
         fit: StackFit.passthrough,
+        clipBehavior: Clip.none,
         children: [
           widget.child,
-          Positioned.fill(
+          // Mostly outside the button, so it doesn't cover the word.
+          Positioned(
+            left: -4,
+            top: -4,
+            right: -4,
+            bottom: -4,
             child: IgnorePointer(
               child: AnimatedBuilder(
                 animation: _pulse,
@@ -66,7 +72,7 @@ class _HighlightState extends State<Highlight>
                       borderRadius: BorderRadius.circular(6),
                       border: Border.all(
                         color: AppColors.highlight,
-                        width: 4 + 4 * wave,
+                        width: 4 + 2 * wave,
                       ),
                     ),
                   );

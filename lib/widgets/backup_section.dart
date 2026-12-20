@@ -115,8 +115,9 @@ class _BackupSectionState extends State<BackupSection> {
         title: const Text('Replace everything?'),
         content: Text(
           'The boards and phrases on this device are replaced by this version, '
-          'with ${contents.vocabulary.pages.length} pages and '
-          '${contents.phrases.length} phrases. What you have now is kept under '
+          'with ${contents.vocabulary.pages.length} pages of words and '
+          '${contents.phrases.length} saved '
+          '${contents.phrases.length == 1 ? "phrase" : "phrases"}. What you have now is kept under '
           '"Earlier versions".',
         ),
         actions: [
