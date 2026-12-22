@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../models/settings.dart';
+import '../practice/turtle_preview_screen.dart';
+import '../practice/turtle_view.dart';
 import '../services/speech_service.dart';
 import '../services/word_predictor.dart';
 import '../state/settings_controller.dart';
@@ -107,6 +109,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                       trailing: const Icon(Icons.school_rounded),
                       onTap: widget.onPractice,
+                    ),
+                    ListTile(
+                      title: const Text('Meet the turtle'),
+                      subtitle: const Text(
+                        'A first look at the new practice helper.',
+                      ),
+                      trailing: const TurtleView(size: 44, moves: false),
+                      onTap: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => TurtlePreviewScreen(
+                            speech: widget.speech,
+                            settings: widget.settings,
+                          ),
+                        ),
+                      ),
                     ),
                   ]),
                   const _Heading('Voice'),

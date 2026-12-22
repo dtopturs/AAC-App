@@ -71,18 +71,19 @@ class SpeechService {
   }
 
   /// Replaces whatever is being said. A short word is first said to its end.
-  Future<SpeechResult> speak(String text) async {
+  /// [as] is a voice to use instead of the chosen one, at its natural pitch.
+  Future<SpeechResult> speak(String text, {VoiceChoice? as}) async {
     final turn = ++_turn;
     _abandon();
     await _letWordEnd();
     if (turn != _turn) return SpeechResult.replaced;
-    final attempt = _Attempt(turn);
+    final attempt = _Attempt(turn, as);
     final first = await _try(text, attempt);
     if (turn != _turn) return SpeechResult.replaced;
     if (first) return attempt.result;
 
     // An online voice may only be missing its connection.
-    if (_settings().voice?.isOnline ?? false) {
+    if ((as ?? _settings().voice)?.isOnline ?? false) {
       attempt.offline = true;
       final offline = await _try(text, attempt);
       if (turn != _turn) return SpeechResult.replaced;
@@ -157,14 +158,14 @@ class SpeechService {
     attempt.hasEnglish = await _tts.setLanguage('en-US') != 0;
     attempt.engineAnswered = true;
     final settings = _settings();
-    final voice = settings.voice;
+    final voice = attempt.voice ?? settings.voice;
     if (voice != null && !(attempt.offline && voice.isOnline)) {
       // If the voice was removed, the usual English one stays in use.
       await _tts.setVoice({'name': voice.name, 'locale': voice.locale});
     }
     // The plugin's normal speed is 1 in browsers and 0.5 everywhere else.
     await _tts.setSpeechRate(kIsWeb ? settings.speed : settings.speed / 2);
-    await _tts.setPitch(settings.pitch);
+    await _tts.setPitch(attempt.voice == null ? settings.pitch : 1);
     if (attempt.turn != _turn) return false;
     await _tts.stop();
     _endSound();
@@ -227,13 +228,16 @@ class SpeechService {
 
 class _Attempt {
   final int turn;
+
+  /// Null for the voice chosen in settings.
+  final VoiceChoice? voice;
   bool engineAnswered = false;
   bool hasEnglish = true;
 
   /// Whether to leave out a voice that needs internet.
   bool offline = false;
 
-  _Attempt(this.turn);
+  _Attempt(this.turn, this.voice);
 
   SpeechResult get result =>
       hasEnglish ? SpeechResult.spoken : SpeechResult.noEnglishVoice;
