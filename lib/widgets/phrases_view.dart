@@ -5,6 +5,7 @@ import '../state/message_controller.dart';
 import '../state/phrases_controller.dart';
 import 'app_colors.dart';
 import 'frame_look.dart';
+import 'localized.dart';
 import 'picture_view.dart';
 
 /// Saved messages that are spoken with one tap, sorted into groups.
@@ -85,19 +86,19 @@ class _PhrasesViewState extends State<PhrasesView> {
             style: style,
             onPressed: () => widget.onEdit(null, saveTo),
             icon: const Icon(Icons.add_rounded),
-            label: const Text('New phrase'),
+            label: Text(context.l10n.newPhrase),
           )
         else
           FilledButton.icon(
             style: style,
             onPressed: canSave ? () => widget.onSave(saveTo) : null,
             icon: const Icon(Icons.favorite_rounded),
-            label: const Text('Save this message'),
+            label: Text(context.l10n.saveThisMessage),
           ),
         TextButton(
           style: TextButton.styleFrom(foregroundColor: look.onFrame),
           onPressed: () => setState(() => _editing = !_editing),
-          child: Text(_editing ? 'Done' : 'Edit phrases'),
+          child: Text(_editing ? context.l10n.done : context.l10n.editPhrases),
         ),
       ],
     );
@@ -111,7 +112,9 @@ class _PhrasesViewState extends State<PhrasesView> {
         children: [
           for (final name in [null, ...groups])
             _Tab(
-              label: name ?? 'All',
+              label: name == null
+                  ? context.l10n.allPhrases
+                  : context.l10n.groupName(name),
               selected: name == group,
               onTap: () => setState(() => _group = name),
             ),
@@ -123,8 +126,7 @@ class _PhrasesViewState extends State<PhrasesView> {
   Widget _empty() {
     return Center(
       child: Text(
-        'No saved phrases yet. Make a message, then choose '
-        '"Save this message".',
+        context.l10n.noPhrases,
         textAlign: TextAlign.center,
         style: TextStyle(fontSize: 18, color: FrameLook.of(context).onFrame),
       ),
@@ -239,13 +241,13 @@ class _PhraseTile extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 IconButton(
-                  tooltip: 'Move earlier',
+                  tooltip: context.l10n.moveEarlier,
                   onPressed: onEarlier,
                   icon: const Icon(Icons.arrow_back_rounded),
                 ),
                 const Icon(Icons.edit_rounded, color: AppColors.control),
                 IconButton(
-                  tooltip: 'Move later',
+                  tooltip: context.l10n.moveLater,
                   onPressed: onLater,
                   icon: const Icon(Icons.arrow_forward_rounded),
                 ),
@@ -264,7 +266,7 @@ class _PhraseTile extends StatelessWidget {
         .take(_maxPictures);
     return Semantics(
       button: true,
-      label: editing ? 'Change $text' : text,
+      label: editing ? context.l10n.changeText(text) : text,
       excludeSemantics: true,
       onTap: onTap,
       child: InkWell(

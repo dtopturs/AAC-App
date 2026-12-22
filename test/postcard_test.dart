@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/l10n/app_localizations.dart';
 import 'package:flutter_application_1/models/aac_models.dart';
 import 'package:flutter_application_1/practice/activities.dart';
 import 'package:flutter_application_1/practice/postcard.dart';
@@ -42,6 +43,8 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             key: ValueKey((size, textScale)),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(context).copyWith(
                 disableAnimations: true,

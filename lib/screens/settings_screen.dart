@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
 import '../models/aac_models.dart';
 import '../models/settings.dart';
 import '../services/speech_service.dart';
@@ -8,6 +9,7 @@ import '../state/settings_controller.dart';
 import '../widgets/about_dialog.dart';
 import '../widgets/app_colors.dart';
 import '../widgets/backup_section.dart';
+import '../widgets/localized.dart';
 import '../widgets/passcode_dialog.dart';
 
 /// Where a helper changes how the app talks and looks.
@@ -73,19 +75,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _update(Settings settings) async {
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     try {
       await widget.settings.update(settings);
     } catch (e) {
       debugPrint('Saving settings failed: $e');
-      messenger.showSnackBar(
-        const SnackBar(
-          content: Text('That change could not be saved on this device.'),
-        ),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(l10n.changeNotSaved)));
     }
   }
 
   Future<void> _test() async {
+    if (!mounted) return;
+    final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     final result = await widget.speech.speak(
       _language == AppLanguage.korean
@@ -93,8 +94,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           : 'Hello, this is my voice. Would you like to talk?',
     );
     final problem = switch (result) {
-      SpeechResult.failed => 'This voice could not be played.',
-      SpeechResult.noKoreanVoice => 'This device has no Korean voice yet.',
+      SpeechResult.failed => l10n.voiceNotPlayed,
+      SpeechResult.noKoreanVoice => l10n.voiceKoreanNone,
       _ => null,
     };
     if (problem != null) {
@@ -105,7 +106,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: Text(context.l10n.settings)),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -115,56 +116,50 @@ class _SettingsScreenState extends State<SettingsScreen> {
               builder: (context, _) => ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
-                  const _Heading('Language'),
+                  _Heading(context.l10n.languageHeading),
                   _Section([_languagePicker()]),
-                  const _Heading('Boards'),
+                  _Heading(context.l10n.boards),
                   _Section([
                     ListTile(
-                      title: const Text('Edit boards'),
-                      subtitle: const Text(
-                        'Change, add, move or hide buttons and folders.',
-                      ),
+                      title: Text(context.l10n.editBoards),
+                      subtitle: Text(context.l10n.editBoardsDetail),
                       trailing: const Icon(Icons.edit_rounded),
                       onTap: widget.onEditBoards,
                     ),
                     _passcodeTile(),
                   ]),
-                  const _Heading('Practice'),
+                  _Heading(context.l10n.practice),
                   _Section([
                     ListTile(
-                      title: const Text('Progress and your own questions'),
-                      subtitle: const Text(
-                        'See what they said, and add questions from real life.',
-                      ),
+                      title: Text(context.l10n.progressTitle),
+                      subtitle: Text(context.l10n.progressDetail),
                       trailing: const Icon(Icons.school_rounded),
                       onTap: widget.onPractice,
                     ),
                     _switch(
-                      'Show the turtle',
+                      context.l10n.showTurtle,
                       _settings.showTurtle,
                       (on) => _settings.copyWith(showTurtle: on),
                     ),
                     _switch(
-                      'Calm practice',
+                      context.l10n.calmPractice,
                       _settings.calmPractice,
                       (on) => _settings.copyWith(calmPractice: on),
-                      detail:
-                          'Less movement, no extra sounds, and it waits for '
-                          'Next.',
+                      detail: context.l10n.calmPracticeDetail,
                     ),
                   ]),
-                  const _Heading('Voice'),
+                  _Heading(context.l10n.voice),
                   _Section([
                     _voicePicker(),
                     _slider(
-                      'Speed',
+                      context.l10n.speed,
                       _settings.speed,
                       Settings.minSpeed,
                       Settings.maxSpeed,
                       (value) => _settings.copyWith(speed: value),
                     ),
                     _slider(
-                      'Pitch',
+                      context.l10n.pitch,
                       _settings.pitch,
                       Settings.minPitch,
                       Settings.maxPitch,
@@ -172,90 +167,84 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     if (_settings.speed != 1 || _settings.pitch != 1)
                       ListTile(
-                        subtitle: const Text(
-                          'Voices sound most natural at 100%.',
-                        ),
+                        subtitle: Text(context.l10n.voicesNatural),
                         trailing: TextButton(
                           onPressed: () =>
                               _update(_settings.copyWith(speed: 1, pitch: 1)),
-                          child: const Text('Back to 100%'),
+                          child: Text(context.l10n.backTo100),
                         ),
                       ),
                     ListTile(
                       title: FilledButton.icon(
                         onPressed: _test,
                         icon: const Icon(Icons.volume_up_rounded),
-                        label: const Text('Try this voice'),
+                        label: Text(context.l10n.tryVoice),
                       ),
                     ),
                   ]),
-                  const _Heading('Talking'),
+                  _Heading(context.l10n.talking),
                   _Section([
                     _switch(
-                      'Say each word when it is picked',
+                      context.l10n.sayEachWord,
                       _settings.speakEachWord,
                       (on) => _settings.copyWith(speakEachWord: on),
                     ),
                     _switch(
-                      'Start a new message after speaking',
+                      context.l10n.newAfterSpeaking,
                       _settings.newMessageAfterSpeaking,
                       (on) => _settings.copyWith(newMessageAfterSpeaking: on),
-                      detail:
-                          'The spoken message stays until the next word is '
-                          'picked.',
+                      detail: context.l10n.newAfterSpeakingDetail,
                     ),
                     _switch(
-                      'Learn my words',
+                      context.l10n.learnWords,
                       _settings.learnWords,
                       (on) => _settings.copyWith(learnWords: on),
-                      detail:
-                          'Improves the suggestions above the keyboard. What '
-                          'it learns never leaves this device.',
+                      detail: context.l10n.learnWordsDetail,
                     ),
                     if (widget.predictor.hasLearned)
                       ListTile(
-                        title: const Text('Forget what was learned'),
+                        title: Text(context.l10n.forgetWords),
                         onTap: _forgetWords,
                       ),
                   ]),
-                  const _Heading('Screen'),
+                  _Heading(context.l10n.screen),
                   _Section([
                     _lookPicker(),
                     _switch(
-                      'Bigger words on buttons',
+                      context.l10n.biggerWords,
                       _settings.bigWords,
                       (on) => _settings.copyWith(bigWords: on),
                     ),
                     _switch(
-                      'Show core words in every folder',
+                      context.l10n.showCoreWords,
                       _settings.showCoreWords,
                       (on) => _settings.copyWith(showCoreWords: on),
                     ),
                     _switch(
-                      'Put the side bar on the right',
+                      context.l10n.barOnRight,
                       _settings.barOnRight,
                       (on) => _settings.copyWith(barOnRight: on),
                     ),
                     _switch(
-                      'Animate picked words',
+                      context.l10n.animateWords,
                       _settings.animateWords,
                       (on) => _settings.copyWith(animateWords: on),
                     ),
                   ]),
                   if (widget.backup case final backup?) ...[
-                    const _Heading('Backup'),
+                    _Heading(context.l10n.backup),
                     _Section([BackupSection(source: backup)]),
                   ],
-                  const _Heading('More'),
+                  _Heading(context.l10n.more),
                   _Section([
                     ListTile(
-                      title: const Text('Reset all boards'),
-                      subtitle: const Text('Puts back the original boards.'),
+                      title: Text(context.l10n.resetBoards),
+                      subtitle: Text(context.l10n.resetBoardsDetail),
                       trailing: const Icon(Icons.restart_alt_rounded),
                       onTap: _confirmReset,
                     ),
                     ListTile(
-                      title: const Text('About this app'),
+                      title: Text(context.l10n.aboutApp),
                       trailing: const Icon(Icons.info_outline_rounded),
                       onTap: () => showAboutApp(context),
                     ),
@@ -272,13 +261,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget _passcodeTile() {
     final isSet = _settings.passcode != null;
     return ListTile(
-      title: Text(isSet ? 'Passcode is on' : 'Add a passcode'),
-      subtitle: const Text('Keeps settings from being opened by accident.'),
+      title: Text(isSet ? context.l10n.passcodeOn : context.l10n.passcodeAdd),
+      subtitle: Text(context.l10n.passcodeDetail),
       trailing: isSet
           ? TextButton(
               onPressed: () =>
                   _update(_settings.copyWith(passcode: () => null)),
-              child: const Text('Turn off'),
+              child: Text(context.l10n.turnOff),
             )
           : const Icon(Icons.lock_outline_rounded),
       onTap: () async {
@@ -292,37 +281,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _forgetWords() async {
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     try {
       await widget.predictor.forget();
-      messenger.showSnackBar(const SnackBar(content: Text('Forgotten.')));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.forgotten)));
     } catch (e) {
       debugPrint('Forgetting words failed: $e');
-      messenger.showSnackBar(
-        const SnackBar(content: Text('That could not be deleted.')),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(l10n.notDeleted)));
     }
     if (mounted) setState(() {});
   }
 
   Future<void> _confirmReset() async {
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text('Reset all boards?'),
-        content: const Text(
-          'Every board goes back to the original version. A copy of your boards '
-          'is kept under "Earlier versions" for a while.',
-        ),
+        title: Text(l10n.resetTitle),
+        content: Text(l10n.resetText),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Reset'),
+            child: Text(l10n.reset),
           ),
         ],
       ),
@@ -330,25 +316,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (confirmed != true) return;
     final worked = await widget.onReset();
     messenger.showSnackBar(
-      SnackBar(
-        content: Text(
-          worked
-              ? 'The original boards are back.'
-              : 'Nothing was changed, because a copy of your boards could not '
-                    'be kept. The device may be full.',
-        ),
-      ),
+      SnackBar(content: Text(worked ? l10n.resetDone : l10n.resetFailed)),
     );
   }
 
   Widget _lookPicker() {
-    const names = {
-      AppLook.classic: 'Brown',
-      AppLook.light: 'Light',
-      AppLook.black: 'Black',
+    final names = {
+      AppLook.classic: context.l10n.lookBrown,
+      AppLook.light: context.l10n.lookLight,
+      AppLook.black: context.l10n.lookBlack,
     };
     return ListTile(
-      title: const Text('Background'),
+      title: Text(context.l10n.background),
       subtitle: Padding(
         padding: const EdgeInsets.only(top: 8),
         child: SegmentedButton<AppLook>(
@@ -366,7 +345,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _languagePicker() {
     return ListTile(
-      title: const Text('Words on the buttons'),
+      title: Text(context.l10n.languageTitle),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 8,
@@ -384,10 +363,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
           if (_language == AppLanguage.korean)
-            const Text(
-              'Buttons without a Korean word stay in English. To add one, '
-              'change the button under Edit boards.',
-            ),
+            Text(context.l10n.languageDetail),
         ],
       ),
     );
@@ -399,10 +375,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (context, snapshot) {
         final isReady = snapshot.connectionState == ConnectionState.done;
         final voices = isReady ? snapshot.data! : const <VoiceChoice>[];
-        final names = voiceNames(voices);
+        final names = voiceNames(voices, context.l10n);
         final chosen = _settings.voiceFor(_language);
         return ListTile(
-          title: const Text('Voice'),
+          title: Text(context.l10n.voice),
           subtitle: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 8,
@@ -411,7 +387,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 isExpanded: true,
                 value: voices.contains(chosen) ? chosen : null,
                 items: [
-                  const DropdownMenuItem(child: Text('Usual voice')),
+                  DropdownMenuItem(child: Text(context.l10n.usualVoice)),
                   for (final voice in voices)
                     DropdownMenuItem(value: voice, child: Text(names[voice]!)),
                 ],
@@ -421,22 +397,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 },
               ),
               if (chosen?.isOnline ?? voices.any((voice) => voice.isOnline))
-                const Text(
-                  'Online voices sound clearer, but can take a second or two '
-                  'to start. Everything they say is sent to the company that '
-                  "makes the voice. Without internet, the device's own voice "
-                  'is used.',
-                ),
+                Text(context.l10n.voiceOnlineNote),
               if (_language == AppLanguage.korean &&
                   isReady &&
                   voices.every((voice) => voice.isOnline))
-                const Text(
-                  'No Korean voice is stored on this device yet, so Korean may '
-                  "not work without internet. To add one, open the device's own "
-                  'Settings, search for "Text-to-speech", press the gear next '
-                  'to the speech engine, then "Install voice data", and choose '
-                  'Korean.',
-                  style: TextStyle(fontWeight: FontWeight.w600),
+                Text(
+                  context.l10n.voiceKoreanMissing,
+                  style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
             ],
           ),
@@ -452,17 +419,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
     double max,
     Settings Function(double value) change,
   ) {
-    final percent = '${(value * 100).round()}%';
+    final l10n = context.l10n;
+    final percent = (value * 100).round();
     return ListTile(
-      title: Text('$label: $percent'),
+      title: Text(l10n.sliderValue(label, percent)),
       subtitle: Slider(
         value: value,
         min: min,
         max: max,
         divisions: ((max - min) * 10).round(),
-        label: percent,
+        label: '$percent%',
         semanticFormatterCallback: (value) =>
-            '$label ${(value * 100).round()} percent',
+            l10n.sliderValue(label, (value * 100).round()),
         onChanged: (value) => _update(change(value)),
       ),
     );
@@ -485,17 +453,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
 /// Names people can tell apart. Android's own look like "en-us-x-iog-local",
 /// so those are numbered within their country instead.
-Map<VoiceChoice, String> voiceNames(List<VoiceChoice> voices) {
-  const countries = {
-    'US': 'American',
-    'GB': 'British',
-    'AU': 'Australian',
-    'IN': 'Indian',
-    'NG': 'Nigerian',
-    'IE': 'Irish',
-    'ZA': 'South African',
-    'CA': 'Canadian',
-    'KR': 'Korean',
+Map<VoiceChoice, String> voiceNames(
+  List<VoiceChoice> voices,
+  AppLocalizations l10n,
+) {
+  final countries = {
+    'US': l10n.voiceAmerican,
+    'GB': l10n.voiceBritish,
+    'AU': l10n.voiceAustralian,
+    'IN': l10n.voiceIndian,
+    'NG': l10n.voiceNigerian,
+    'IE': l10n.voiceIrish,
+    'ZA': l10n.voiceSouthAfrican,
+    'CA': l10n.voiceCanadian,
+    'KR': l10n.voiceKorean,
   };
   // The online and offline versions of a voice get the same number.
   final speakers = <String, List<String>>{};
@@ -504,7 +475,8 @@ Map<VoiceChoice, String> voiceNames(List<VoiceChoice> voices) {
       voice: () {
         final parts = voice.locale.split(RegExp('[-_]'));
         final code = parts.length > 1 ? parts[1].toUpperCase() : '';
-        final country = countries[code] ?? (code.isEmpty ? 'English' : code);
+        final country =
+            countries[code] ?? (code.isEmpty ? l10n.voiceEnglish : code);
         if (!RegExp('^(en|ko)-|language').hasMatch(voice.name.toLowerCase())) {
           return '${voice.name} ($country)';
         }
@@ -512,7 +484,9 @@ Map<VoiceChoice, String> voiceNames(List<VoiceChoice> voices) {
         final speaker = voice.name.replaceAll(RegExp(r'-(local|network)$'), '');
         if (!known.contains(speaker)) known.add(speaker);
         final number = known.indexOf(speaker) + 1;
-        return '$country $number${voice.isOnline ? ' (online, clearer)' : ''}';
+        return voice.isOnline
+            ? l10n.voiceNumberOnline(country, number)
+            : l10n.voiceNumber(country, number);
       }(),
   };
 }

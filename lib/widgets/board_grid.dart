@@ -6,6 +6,7 @@ import 'aac_grid_button.dart';
 import 'app_colors.dart';
 import 'frame_look.dart';
 import 'highlight.dart';
+import 'localized.dart';
 
 /// What happens on the board while it is being edited.
 class BoardEditor {
@@ -153,7 +154,7 @@ class _EditableSlot extends StatelessWidget {
     if (button == null) {
       return Semantics(
         button: true,
-        label: 'Empty, row ${slot.row + 1}, column ${slot.column + 1}',
+        label: context.l10n.emptySlot(slot.row + 1, slot.column + 1),
         child: Material(
           color: FrameLook.of(context).onFrame.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(5),
@@ -197,7 +198,7 @@ class _EditableSlot extends StatelessWidget {
         childWhenDragging: Opacity(opacity: 0.25, child: tile),
         child: Semantics(
           button: true,
-          hint: 'Change this button',
+          hint: context.l10n.changeThisButton,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: () => editor.onEdit(slot),

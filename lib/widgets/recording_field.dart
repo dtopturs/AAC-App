@@ -6,6 +6,7 @@ import 'package:record/record.dart';
 import '../services/clip_player.dart';
 import '../services/media_library.dart';
 import 'app_colors.dart';
+import 'localized.dart';
 
 /// Records someone's voice to use instead of the device's voice.
 class RecordingField extends StatefulWidget {
@@ -55,7 +56,7 @@ class RecordingFieldState extends State<RecordingField>
     try {
       await _player.stop();
       if (!await _recorder.hasPermission()) {
-        if (mounted) _tell('Allow the microphone to record a voice.');
+        if (mounted) _tell(context.l10n.microphoneNeeded);
         return;
       }
       final file = await MediaLibrary.instance.newRecording();
@@ -66,7 +67,7 @@ class RecordingFieldState extends State<RecordingField>
       updateKeepAlive();
     } catch (e) {
       debugPrint('Recording failed: $e');
-      if (mounted) _tell('Recording did not start.');
+      if (mounted) _tell(context.l10n.recordingNotStarted);
     }
   }
 
@@ -84,13 +85,13 @@ class RecordingFieldState extends State<RecordingField>
       if (mounted) widget.onChanged(name);
     } catch (e) {
       debugPrint('Saving a recording failed: $e');
-      if (mounted) _tell('The recording could not be saved.');
+      if (mounted) _tell(context.l10n.recordingNotSaved);
     }
   }
 
   Future<void> _play() async {
     if (!await _player.play(widget.file!) && mounted) {
-      _tell('The recording could not be played.');
+      _tell(context.l10n.recordingNotPlayed);
     }
   }
 
@@ -107,23 +108,27 @@ class RecordingFieldState extends State<RecordingField>
             style: FilledButton.styleFrom(backgroundColor: AppColors.alert),
             onPressed: _stop,
             icon: const Icon(Icons.stop_rounded),
-            label: const Text('Stop recording'),
+            label: Text(context.l10n.stopRecording),
           )
         else ...[
           OutlinedButton.icon(
             onPressed: _start,
             icon: const Icon(Icons.mic_rounded),
-            label: Text(hasRecording ? 'Record again' : 'Record a voice'),
+            label: Text(
+              hasRecording
+                  ? context.l10n.recordAgain
+                  : context.l10n.recordVoice,
+            ),
           ),
           if (hasRecording) ...[
             OutlinedButton.icon(
               onPressed: _play,
               icon: const Icon(Icons.play_arrow_rounded),
-              label: const Text('Play'),
+              label: Text(context.l10n.play),
             ),
             TextButton(
               onPressed: () => widget.onChanged(null),
-              child: const Text('Remove recording'),
+              child: Text(context.l10n.removeRecording),
             ),
           ],
         ],

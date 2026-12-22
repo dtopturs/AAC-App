@@ -6,6 +6,7 @@ import '../models/aac_models.dart';
 import '../services/media_library.dart';
 import '../services/symbol_search.dart';
 import '../widgets/app_colors.dart';
+import '../widgets/localized.dart';
 import '../widgets/picture_view.dart';
 
 /// Finds an ARASAAC picture. Returns the chosen [PictureRef].
@@ -52,6 +53,7 @@ class _PicturePickerState extends State<PicturePicker> {
     if (_downloading != null) return;
     setState(() => _downloading = id);
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     try {
       await MediaLibrary.instance.keepSymbol(id);
       if (!mounted) return;
@@ -59,12 +61,7 @@ class _PicturePickerState extends State<PicturePicker> {
     } catch (e) {
       debugPrint('Downloading a picture failed: $e');
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text(
-            'That picture could not be downloaded. Check the internet '
-            'connection, or choose one without a cloud.',
-          ),
-        ),
+        SnackBar(content: Text(l10n.pictureDownloadFailed)),
       );
       if (mounted) setState(() => _downloading = null);
     }
@@ -74,7 +71,7 @@ class _PicturePickerState extends State<PicturePicker> {
   Widget build(BuildContext context) {
     final results = _search?.find(_text.text) ?? const [];
     return Scaffold(
-      appBar: AppBar(title: const Text('Find a picture')),
+      appBar: AppBar(title: Text(context.l10n.findPicture)),
       body: SafeArea(
         child: Column(
           children: [
@@ -84,10 +81,10 @@ class _PicturePickerState extends State<PicturePicker> {
                 controller: _text,
                 autofocus: widget.search.isEmpty,
                 textInputAction: TextInputAction.search,
-                decoration: const InputDecoration(
-                  prefixIcon: Icon(Icons.search_rounded),
-                  labelText: 'Search in English or Korean',
-                  border: OutlineInputBorder(),
+                decoration: InputDecoration(
+                  prefixIcon: const Icon(Icons.search_rounded),
+                  labelText: context.l10n.pictureSearchHint,
+                  border: const OutlineInputBorder(),
                 ),
                 onChanged: (_) => setState(() {}),
               ),
@@ -103,7 +100,7 @@ class _PicturePickerState extends State<PicturePicker> {
     if (_search == null) {
       return Center(
         child: _failed
-            ? const Text('The picture list could not be opened.')
+            ? Text(context.l10n.pictureListFailed)
             : const CircularProgressIndicator(),
       );
     }
@@ -111,8 +108,8 @@ class _PicturePickerState extends State<PicturePicker> {
       return Center(
         child: Text(
           _text.text.trim().isEmpty
-              ? 'Type a word to see pictures.'
-              : 'No pictures found. Try a simpler or similar word.',
+              ? context.l10n.pictureTypeWord
+              : context.l10n.pictureNoneFound,
           style: const TextStyle(fontSize: 16),
         ),
       );
@@ -157,12 +154,12 @@ class _PicturePickerState extends State<PicturePicker> {
                       if (_downloading == id)
                         const Center(child: CircularProgressIndicator())
                       else if (!MediaLibrary.instance.hasSymbol(id))
-                        const Align(
+                        Align(
                           alignment: Alignment.topRight,
                           child: Icon(
                             Icons.cloud_download_outlined,
                             size: 16,
-                            semanticLabel: 'Needs internet once',
+                            semanticLabel: context.l10n.pictureNeedsInternet,
                           ),
                         ),
                     ],

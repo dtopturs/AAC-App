@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_application_1/l10n/app_localizations.dart';
 import 'package:flutter_application_1/main.dart';
 import 'package:flutter_application_1/models/aac_models.dart';
 import 'package:flutter_application_1/models/phrase.dart';
@@ -483,21 +484,22 @@ void main() {
   testWidgets('a button can be given a Korean word, which is shown and said', (
     tester,
   ) async {
+    final l10n = lookupAppLocalizations(const Locale('ko'));
     await openApp(tester);
     await openSettings(tester);
     await tapSetting(tester, find.text('한국어'));
     expect(settings.value.language, AppLanguage.korean);
 
-    await tapSetting(tester, find.text('Edit boards'));
+    await tapSetting(tester, find.text(l10n.editBoards));
     await tester.tap(find.text('want'));
     await tester.pumpAndSettle();
     await tester.enterText(
-      find.widgetWithText(TextField, 'In Korean (한국어)'),
+      find.widgetWithText(TextField, l10n.wordInKorean),
       '주세요',
     );
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.text(l10n.save));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Done'));
+    await tester.tap(find.text(l10n.done));
     await tester.pumpAndSettle();
 
     expect(find.text('주세요'), findsOneWidget);
@@ -516,6 +518,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('want'), findsWidgets);
     expect(find.text('주세요'), findsNothing);
+  });
+
+  testWidgets('a phrase can be changed in Korean', (tester) async {
+    final l10n = lookupAppLocalizations(const Locale('ko'));
+    await openApp(
+      tester,
+      withSettings: const Settings(language: AppLanguage.korean),
+    );
+    await phrases.add([
+      for (final word in ['I', 'need', 'help'])
+        AACButton(id: word, label: LocalizedText(word)),
+    ], group: 'Help');
+    await tester.tap(barButton(l10n.phrases));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l10n.editPhrases));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('도와주세요'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextField, l10n.whatItSays),
+      '빨리 도와주세요',
+    );
+    await tester.tap(find.text(l10n.save));
+    await tester.pumpAndSettle();
+    expect(phrases.phrases.single.textIn('ko'), '빨리 도와주세요');
+    expect(phrases.phrases.single.group, 'Help');
   });
 
   testWidgets('settings apply at once and are remembered', (tester) async {
@@ -635,7 +663,7 @@ void main() {
 
     await tester.enterText(field('Word or phrase'), 'Break');
     await tester.enterText(
-      field('Say something different (optional)'),
+      field('Say something different in English (optional)'),
       'I need a break.',
     );
     await tester.tap(find.text('Save'));

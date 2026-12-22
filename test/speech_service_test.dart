@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show Locale;
+import 'package:flutter_application_1/l10n/app_localizations.dart';
 import 'package:flutter_application_1/models/aac_models.dart';
 import 'package:flutter_application_1/models/settings.dart';
 import 'package:flutter_application_1/screens/settings_screen.dart';
@@ -224,7 +226,8 @@ void main() {
           : 1,
     );
     final voices = await SpeechService().voicesFor(AppLanguage.english);
-    expect(voiceNames(voices).values, [
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    expect(voiceNames(voices, l10n).values, [
       'Daniel (British)',
       'American 1',
       'American 2',

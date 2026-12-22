@@ -2,15 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../models/settings.dart';
+import 'localized.dart';
 
 /// Asks for the passcode. Returns true once it is right.
 Future<bool> askForPasscode(BuildContext context, Passcode passcode) async {
+  final l10n = context.l10n;
   final result = await showDialog<bool>(
     context: context,
     builder: (_) => _PasscodeDialog(
-      title: 'Enter the passcode',
-      action: 'Open',
-      check: (digits) => passcode.matches(digits) ? null : 'Not right',
+      title: l10n.passcodeEnter,
+      action: l10n.open,
+      check: (digits) => passcode.matches(digits) ? null : l10n.passcodeWrong,
       onDone: (context, _) => Navigator.pop(context, true),
       canForget: true,
     ),
@@ -23,8 +25,8 @@ Future<Passcode?> choosePasscode(BuildContext context) {
   return showDialog<Passcode>(
     context: context,
     builder: (_) => _PasscodeDialog(
-      title: 'Choose a passcode',
-      action: 'Save',
+      title: context.l10n.passcodeChoose,
+      action: context.l10n.save,
       check: (_) => null,
       onDone: (context, digits) => Navigator.pop(context, Passcode(digits)),
     ),
@@ -53,8 +55,6 @@ class _PasscodeDialog extends StatefulWidget {
 }
 
 class _PasscodeDialogState extends State<_PasscodeDialog> {
-  static const _unlockWords = 'open settings';
-
   final TextEditingController _text = TextEditingController();
   bool _forgotten = false;
   String? _error;
@@ -67,17 +67,20 @@ class _PasscodeDialogState extends State<_PasscodeDialog> {
 
   void _submit() {
     final text = _text.text.trim();
+    final l10n = context.l10n;
     if (_forgotten) {
-      if (text.toLowerCase() == _unlockWords) {
+      final words = l10n.passcodeUnlockWords;
+      // The English words always work, so nobody is locked out.
+      if ([words.toLowerCase(), 'open settings'].contains(text.toLowerCase())) {
         widget.onDone(context, text);
       } else {
-        setState(() => _error = 'Type: $_unlockWords');
+        setState(() => _error = l10n.passcodeType(words));
       }
       return;
     }
     final error = text.length == Passcode.length
         ? widget.check(text)
-        : 'Enter ${Passcode.length} digits';
+        : l10n.passcodeEnterDigits(Passcode.length);
     if (error == null) {
       widget.onDone(context, text);
     } else {
@@ -90,16 +93,17 @@ class _PasscodeDialogState extends State<_PasscodeDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       scrollable: true,
-      title: Text(_forgotten ? 'Forgot the passcode?' : widget.title),
+      title: Text(_forgotten ? context.l10n.passcodeForgotTitle : widget.title),
       content: SizedBox(
         width: 320,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (_forgotten)
-              const Text(
-                'The passcode only prevents accidents. To get in without it, '
-                'type "$_unlockWords". You can then choose a new one.',
+              Text(
+                context.l10n.passcodeForgotText(
+                  context.l10n.passcodeUnlockWords,
+                ),
               ),
             TextField(
               // A new field, so the right keyboard opens.
@@ -117,7 +121,9 @@ class _PasscodeDialogState extends State<_PasscodeDialog> {
                 ],
               ],
               decoration: InputDecoration(
-                labelText: _forgotten ? null : '${Passcode.length} digits',
+                labelText: _forgotten
+                    ? null
+                    : context.l10n.passcodeDigits(Passcode.length),
                 errorText: _error,
               ),
               onSubmitted: (_) => _submit(),
@@ -133,11 +139,11 @@ class _PasscodeDialogState extends State<_PasscodeDialog> {
               _error = null;
               _text.clear();
             }),
-            child: const Text('Forgot it?'),
+            child: Text(context.l10n.passcodeForgot),
           ),
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(onPressed: _submit, child: Text(widget.action)),
       ],

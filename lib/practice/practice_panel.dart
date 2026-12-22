@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/app_colors.dart';
+import '../widgets/localized.dart';
 import '../widgets/picture_view.dart';
 import 'activities.dart';
 import 'confetti.dart';
@@ -78,7 +79,7 @@ class _PracticePanelState extends State<PracticePanel> {
                     width: 150,
                     child: _PanelButton(
                       Icons.photo_library_rounded,
-                      'Postcards',
+                      context.l10n.postcards,
                       onTap: () => _show(album: true),
                     ),
                   ),
@@ -87,8 +88,8 @@ class _PracticePanelState extends State<PracticePanel> {
           ),
         );
         final play = _MenuCard(
-          title: 'Play',
-          detail: 'A bit of everything',
+          title: context.l10n.practicePlay,
+          detail: context.l10n.practicePlayDetail,
           color: AppColors.speak,
           onTap: () => widget.onStart(null),
           picture: const FittedBox(
@@ -192,18 +193,18 @@ class _PracticePanelState extends State<PracticePanel> {
             final buttons = [
               _PanelButton(
                 Icons.replay_rounded,
-                'Again',
+                context.l10n.practiceAgain,
                 color: AppColors.speak,
                 onTap: () => widget.onStart(practice.session?.kind),
               ),
               _PanelButton(
                 Icons.photo_library_rounded,
-                'Postcards',
+                context.l10n.postcards,
                 onTap: () => _show(album: true),
               ),
               _PanelButton(
                 Icons.chat_bubble_rounded,
-                'Back to talking',
+                context.l10n.practiceBack,
                 onTap: widget.onDone,
               ),
             ];

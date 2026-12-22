@@ -11,7 +11,7 @@ const koreanPhrases = {
   'please call my family': '우리 가족에게 전화해 주세요',
   "i don't understand": '이해가 안 돼요',
   'please say that again': '다시 말해 주세요',
-  'yes please': '네, 주세요',
+  'yes please': '네, 부탁해요',
   'no thank you': '아니요, 괜찮아요',
   'i am hungry': '배고파요',
   'i am thirsty': '목말라요',

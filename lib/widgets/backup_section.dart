@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../services/backup.dart';
+import 'localized.dart';
 
 /// What the backup settings need from the rest of the app.
 abstract interface class BackupSource {
@@ -48,7 +49,7 @@ class _BackupSectionState extends State<BackupSection> {
     if (mounted) setState(() => _busy = false);
   }
 
-  Future<void> _save() => _run('The backup could not be made.', () async {
+  Future<void> _save() => _run(context.l10n.backupNotMade, () async {
     final contents = await widget.source.collect();
     final bytes = await compute(_encode, contents);
     final now = DateTime.now();
@@ -62,74 +63,80 @@ class _BackupSectionState extends State<BackupSection> {
     return null;
   });
 
-  Future<void> _open() =>
-      _run('That file is not a backup of this app, or is damaged.', () async {
-        final file = await openFile(
-          acceptedTypeGroups: const [
-            XTypeGroup(
-              label: 'Backups',
-              extensions: ['zip'],
-              mimeTypes: ['application/zip', 'application/octet-stream'],
-            ),
-          ],
-        );
-        if (file == null) return null;
-        final contents = await compute(_decode, await file.readAsBytes());
-        return _restore(contents);
-      });
+  Future<void> _open() {
+    final l10n = context.l10n;
+    return _run(l10n.backupNotOurs, () async {
+      final file = await openFile(
+        acceptedTypeGroups: [
+          XTypeGroup(
+            label: l10n.backupFiles,
+            extensions: const ['zip'],
+            mimeTypes: const ['application/zip', 'application/octet-stream'],
+          ),
+        ],
+      );
+      if (file == null) return null;
+      final contents = await compute(_decode, await file.readAsBytes());
+      return _restore(contents);
+    });
+  }
 
-  Future<void>
-  _earlier() => _run('That version could not be opened.', () async {
-    final versions = await widget.source.earlierVersions();
-    if (!mounted) return null;
-    if (versions.isEmpty) return 'There are no earlier versions yet.';
-    final words = MaterialLocalizations.of(context);
-    final chosen = await showDialog<EarlierVersion>(
-      context: context,
-      builder: (context) => SimpleDialog(
-        title: const Text('Go back to'),
-        children: [
-          for (final version in versions)
-            SimpleDialogOption(
-              onPressed: () => Navigator.pop(context, version),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: Text(
-                  '${words.formatFullDate(version.time)}, '
-                  '${words.formatTimeOfDay(TimeOfDay.fromDateTime(version.time))}',
-                  style: const TextStyle(fontSize: 16),
+  Future<void> _earlier() {
+    final l10n = context.l10n;
+    return _run(l10n.backupVersionFailed, () async {
+      final versions = await widget.source.earlierVersions();
+      if (!mounted) return null;
+      if (versions.isEmpty) return l10n.backupNoneEarlier;
+      final words = MaterialLocalizations.of(context);
+      final chosen = await showDialog<EarlierVersion>(
+        context: context,
+        builder: (context) => SimpleDialog(
+          title: Text(l10n.backupGoBackTo),
+          children: [
+            for (final version in versions)
+              SimpleDialogOption(
+                onPressed: () => Navigator.pop(context, version),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Text(
+                    '${words.formatFullDate(version.time)}, '
+                    '${words.formatTimeOfDay(TimeOfDay.fromDateTime(version.time))}',
+                    style: const TextStyle(fontSize: 16),
+                  ),
                 ),
               ),
-            ),
-        ],
-      ),
-    );
-    return chosen == null ? null : _restore(await chosen.read());
-  });
+          ],
+        ),
+      );
+      return chosen == null ? null : _restore(await chosen.read());
+    });
+  }
 
   Future<String?> _restore(BackupContents contents) async {
     if (!mounted) return null;
+    final l10n = context.l10n;
+    final replaced = l10n.backupReplaceText(
+      contents.vocabulary.pages.length,
+      contents.phrases.length,
+    );
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text('Replace everything?'),
+        title: Text(l10n.backupReplaceTitle),
         content: Text(
-          'The boards and phrases on this device are replaced by this version, '
-          'with ${contents.vocabulary.pages.length} pages of words and '
-          '${contents.phrases.length} saved '
-          '${contents.phrases.length == 1 ? "phrase" : "phrases"}. The boards and '
-          'phrases you have now are kept under "Earlier versions".'
-          '${contents.settings == null ? "" : " Settings and practice are replaced too."}',
+          contents.settings == null
+              ? replaced
+              : '$replaced ${l10n.backupReplaceSettings}',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Replace'),
+            child: Text(l10n.replace),
           ),
         ],
       ),
@@ -139,10 +146,9 @@ class _BackupSectionState extends State<BackupSection> {
       await widget.source.restore(contents);
     } catch (e) {
       debugPrint('Restoring failed: $e');
-      return 'It could not be saved, so nothing was replaced. The device may be '
-          'full.';
+      return l10n.backupReplaceFailed;
     }
-    return 'Done. The boards and phrases were replaced.';
+    return l10n.backupReplaced;
   }
 
   static Uint8List _encode(BackupContents contents) => contents.toBytes();
@@ -155,24 +161,21 @@ class _BackupSectionState extends State<BackupSection> {
       children: [
         ListTile(
           enabled: !_busy,
-          title: const Text('Save a backup'),
-          subtitle: const Text(
-            'Makes one file with your boards, phrases, photos, recordings, '
-            'settings and practice. Keep it somewhere safe and private.',
-          ),
+          title: Text(context.l10n.backupSave),
+          subtitle: Text(context.l10n.backupSaveDetail),
           trailing: const Icon(Icons.save_alt_rounded),
           onTap: _save,
         ),
         ListTile(
           enabled: !_busy,
-          title: const Text('Open a backup'),
+          title: Text(context.l10n.backupOpen),
           trailing: const Icon(Icons.upload_file_rounded),
           onTap: _open,
         ),
         ListTile(
           enabled: !_busy,
-          title: const Text('Earlier versions'),
-          subtitle: const Text('Copies are kept automatically on this device.'),
+          title: Text(context.l10n.backupEarlier),
+          subtitle: Text(context.l10n.backupEarlierDetail),
           trailing: const Icon(Icons.history_rounded),
           onTap: _earlier,
         ),

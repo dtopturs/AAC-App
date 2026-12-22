@@ -21,17 +21,14 @@ class _GridSizeDialogState extends State<GridSizeDialog> {
   late int rows = widget.page.rows;
   late int columns = widget.page.columns;
 
-  String _hiddenMessage(int count) =>
-      '$count ${count == 1 ? "button" : "buttons"} will be hidden. '
-      'Make the grid bigger to bring them back.';
-
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final hidden = widget.page.buttonsOutside(rows, columns);
 
     return AlertDialog(
       scrollable: true,
-      title: Text('${widget.page.name.on(context)} grid size'),
+      title: Text(l10n.gridSizeOf(widget.page.name.on(context))),
       // Fixed width, with space held for the longest message below, so the
       // buttons don't move under the user's finger when the message changes.
       content: SizedBox(
@@ -41,12 +38,16 @@ class _GridSizeDialogState extends State<GridSizeDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _SizeStepper(
-              label: 'Rows',
+              label: l10n.rows,
+              fewer: l10n.fewerRows,
+              more: l10n.moreRows,
               value: rows,
               onChanged: (value) => setState(() => rows = value),
             ),
             _SizeStepper(
-              label: 'Columns',
+              label: l10n.columns,
+              fewer: l10n.fewerColumns,
+              more: l10n.moreColumns,
               value: columns,
               onChanged: (value) => setState(() => columns = value),
             ),
@@ -56,9 +57,11 @@ class _GridSizeDialogState extends State<GridSizeDialog> {
                 // Invisible: holds space for the longest message.
                 Visibility.maintain(
                   visible: false,
-                  child: Text(_hiddenMessage(888)),
+                  child: Text(l10n.buttonsHidden(888)),
                 ),
-                Text(hidden == 0 ? 'All buttons fit.' : _hiddenMessage(hidden)),
+                Text(
+                  hidden == 0 ? l10n.allButtonsFit : l10n.buttonsHidden(hidden),
+                ),
               ],
             ),
           ],
@@ -67,12 +70,12 @@ class _GridSizeDialogState extends State<GridSizeDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(l10n.cancel),
         ),
         FilledButton(
           onPressed: () =>
               Navigator.pop<GridSize>(context, (rows: rows, columns: columns)),
-          child: const Text('Save'),
+          child: Text(l10n.save),
         ),
       ],
     );
@@ -81,11 +84,17 @@ class _GridSizeDialogState extends State<GridSizeDialog> {
 
 class _SizeStepper extends StatelessWidget {
   final String label;
+
+  /// Tooltips of the two buttons.
+  final String fewer;
+  final String more;
   final int value;
   final ValueChanged<int> onChanged;
 
   const _SizeStepper({
     required this.label,
+    required this.fewer,
+    required this.more,
     required this.value,
     required this.onChanged,
   });
@@ -96,13 +105,13 @@ class _SizeStepper extends StatelessWidget {
       children: [
         SizedBox(width: 80, child: Text(label)),
         IconButton(
-          tooltip: 'Fewer ${label.toLowerCase()}',
+          tooltip: fewer,
           icon: const Icon(Icons.remove_rounded),
           onPressed: value > 1 ? () => onChanged(value - 1) : null,
         ),
         SizedBox(width: 32, child: Text('$value', textAlign: TextAlign.center)),
         IconButton(
-          tooltip: 'More ${label.toLowerCase()}',
+          tooltip: more,
           icon: const Icon(Icons.add_rounded),
           onPressed: value < GridSizeDialog.maxSize
               ? () => onChanged(value + 1)

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../models/aac_models.dart';
+import '../models/board_editing.dart';
 import '../models/phrase.dart';
+import '../services/sentence.dart';
 import 'app_colors.dart';
+import 'localized.dart';
 import 'picture_view.dart';
 
 /// What the helper decided to do with a phrase.
@@ -45,9 +48,12 @@ class PhraseDialog extends StatefulWidget {
 }
 
 class _PhraseDialogState extends State<PhraseDialog> {
-  late final String _before = widget.phrase?.textIn('en') ?? '';
+  late final String _before =
+      widget.phrase?.textIn(Localizations.localeOf(context).languageCode) ?? '';
   late final _text = TextEditingController(text: _before);
-  late final _group = TextEditingController(text: widget.group);
+  late final _group = TextEditingController(
+    text: context.l10n.groupName(widget.group),
+  );
   bool _triedToSave = false;
 
   @override
@@ -61,9 +67,20 @@ class _PhraseDialogState extends State<PhraseDialog> {
   List<AACButton> get _buttons {
     final text = _text.text.trim();
     final phrase = widget.phrase;
-    return phrase != null && text == _before
-        ? phrase.buttons
-        : widget.wordsIn(text);
+    if (phrase != null && text == _before) return phrase.buttons;
+    if (languageOf(text, AppLanguage.english) == AppLanguage.english) {
+      return widget.wordsIn(text);
+    }
+    // A Korean sentence stays whole, because its words have endings that the
+    // ones on the boards don't.
+    return [
+      AACButton(
+        id: newId('phrase'),
+        label: LocalizedText(text),
+        picture: phrase?.buttonsIn(AppLanguage.korean.code).first.picture,
+        wordType: WordType.social,
+      ),
+    ];
   }
 
   void _save() {
@@ -75,7 +92,9 @@ class _PhraseDialogState extends State<PhraseDialog> {
       SavePhraseEdit(
         Phrase(
           List.unmodifiable(buttons),
-          group: group.isEmpty ? Phrase.mainGroup : group,
+          group: group.isEmpty
+              ? Phrase.mainGroup
+              : context.l10n.savedGroup(group),
         ),
       ),
     );
@@ -83,12 +102,13 @@ class _PhraseDialogState extends State<PhraseDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final buttons = _buttons;
     final pictures = buttons.map((button) => button.picture).nonNulls.take(8);
     final groups = {...widget.groups, Phrase.mainGroup};
     return AlertDialog(
       scrollable: true,
-      title: Text(widget.phrase == null ? 'New phrase' : 'Change phrase'),
+      title: Text(widget.phrase == null ? l10n.newPhrase : l10n.changePhrase),
       content: SizedBox(
         width: 460,
         child: Column(
@@ -102,11 +122,9 @@ class _PhraseDialogState extends State<PhraseDialog> {
               minLines: 1,
               maxLines: 3,
               decoration: InputDecoration(
-                labelText: 'What it says',
+                labelText: l10n.whatItSays,
                 border: const OutlineInputBorder(),
-                errorText: _triedToSave && buttons.isEmpty
-                    ? 'This is needed'
-                    : null,
+                errorText: _triedToSave && buttons.isEmpty ? l10n.needed : null,
               ),
               onChanged: (_) => setState(() {}),
             ),
@@ -130,15 +148,15 @@ class _PhraseDialogState extends State<PhraseDialog> {
                   ? null
                   : () => widget.onListen(buttons),
               icon: const Icon(Icons.volume_up_rounded),
-              label: const Text('Listen'),
+              label: Text(l10n.listen),
             ),
             TextField(
               controller: _group,
               textCapitalization: TextCapitalization.sentences,
-              decoration: const InputDecoration(
-                labelText: 'Group',
-                helperText: 'Choose one below, or type a new name.',
-                border: OutlineInputBorder(),
+              decoration: InputDecoration(
+                labelText: l10n.group,
+                helperText: l10n.groupHelp,
+                border: const OutlineInputBorder(),
               ),
               onChanged: (_) => setState(() {}),
             ),
@@ -146,7 +164,7 @@ class _PhraseDialogState extends State<PhraseDialog> {
               spacing: 8,
               runSpacing: 4,
               children: [
-                for (final name in groups)
+                for (final name in groups.map(l10n.groupName))
                   ChoiceChip(
                     label: Text(name),
                     selected: _group.text.trim() == name,
@@ -163,13 +181,13 @@ class _PhraseDialogState extends State<PhraseDialog> {
             style: TextButton.styleFrom(foregroundColor: AppColors.alert),
             onPressed: () =>
                 Navigator.pop<PhraseEdit>(context, const DeletePhraseEdit()),
-            child: const Text('Delete'),
+            child: Text(l10n.delete),
           ),
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(l10n.cancel),
         ),
-        FilledButton(onPressed: _save, child: const Text('Save')),
+        FilledButton(onPressed: _save, child: Text(l10n.save)),
       ],
     );
   }

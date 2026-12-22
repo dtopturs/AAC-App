@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../widgets/app_colors.dart';
+import '../widgets/localized.dart';
 import '../widgets/picture_view.dart';
 import 'activities.dart';
 import 'postcard.dart';
@@ -298,7 +299,7 @@ class PostcardAlbum extends StatelessWidget {
                 FilledButton.icon(
                   onPressed: onClose,
                   icon: const Icon(Icons.arrow_back_rounded, size: 28),
-                  label: const Text('Back'),
+                  label: Text(context.l10n.back),
                   style: FilledButton.styleFrom(
                     minimumSize: const Size(110, 64),
                     backgroundColor: AppColors.control,
@@ -312,13 +313,13 @@ class PostcardAlbum extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Expanded(
+                Expanded(
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      'Postcards',
-                      style: TextStyle(
+                      context.l10n.postcards,
+                      style: const TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.w600,
                         color: AppColors.text,
@@ -373,16 +374,16 @@ class _NoCards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            TurtleView(size: 130),
+            const TurtleView(size: 130),
             Text(
-              'Your postcards will be here.',
+              context.l10n.postcardsEmpty,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 22, color: AppColors.text),
+              style: const TextStyle(fontSize: 22, color: AppColors.text),
             ),
           ],
         ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 import 'control_button.dart';
+import 'localized.dart';
 import 'message_bar.dart';
 
 /// Takes the place of the message while boards are being edited.
@@ -35,28 +36,29 @@ class EditBar extends StatelessWidget {
                 color: const Color(0xFFFFF4D6),
                 borderRadius: BorderRadius.circular(6),
               ),
-              child: const FittedBox(
+              child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
-                  'Editing. Tap a button to change it, or + to add one.\n'
-                  'Press, hold and drag to move it.',
-                  style: TextStyle(fontSize: 17, color: AppColors.text),
+                  context.l10n.editingHelp,
+                  style: const TextStyle(fontSize: 17, color: AppColors.text),
                 ),
               ),
             ),
           ),
-          sized(ControlButton(Icons.undo_rounded, 'Undo', onTap: onUndo)),
+          sized(
+            ControlButton(Icons.undo_rounded, context.l10n.undo, onTap: onUndo),
+          ),
           sized(
             ControlButton(
               Icons.grid_view_rounded,
-              'Grid size',
+              context.l10n.gridSize,
               onTap: onGridSize,
             ),
           ),
           sized(
             ControlButton(
               Icons.check_rounded,
-              'Done',
+              context.l10n.done,
               color: AppColors.speak,
               onTap: onDone,
             ),

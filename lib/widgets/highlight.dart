@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
+import 'localized.dart';
 
 /// Draws attention to the button to press next: a thick ring that pulses a few
 /// times and then stays.
@@ -67,7 +68,7 @@ class _HighlightState extends State<Highlight>
     if (!widget.on) return widget.child;
     final still = MediaQuery.disableAnimationsOf(context);
     return Semantics(
-      hint: 'Press this next',
+      hint: context.l10n.pressNext,
       child: Stack(
         fit: StackFit.passthrough,
         clipBehavior: Clip.none,

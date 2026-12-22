@@ -97,10 +97,21 @@ Backups hold personal information, so keep them somewhere private.
 
 ## Languages
 
-Settings, under Language, switches the words on the buttons between English and
-Korean. Each button keeps both words, and one without a Korean word stays in
-English. Text with Korean letters is always said by a Korean voice. If the
-device has none, the English word is said instead.
+Settings, under Language, switches the whole app between English and Korean.
+What the practice turtle says is still only in English.
+
+| Text | Where it is |
+|---|---|
+| Menus, settings and messages | `lib/l10n/app_en.arb` and `app_ko.arb`, with the same names in both |
+| Words on the boards | The `korean` columns in `tool/*.csv` |
+| Ready-made phrases | `lib/models/korean_phrases.dart` |
+
+After changing an `.arb` file, run `flutter gen-l10n`. In code, a text is
+`context.l10n.name`.
+
+Each button keeps both words, and one without a Korean word stays in English.
+Text with Korean letters is always said by a Korean voice. If the device has
+none, the English word is said instead.
 
 ## Pictures
 

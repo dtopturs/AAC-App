@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
 import '../services/word_index.dart';
 import '../widgets/app_colors.dart';
+import '../widgets/localized.dart';
 import 'practice_log.dart';
 import 'practice_prompts.dart';
 
@@ -18,15 +20,12 @@ class PracticeProgressScreen extends StatelessWidget {
 
   Future<void> _save(BuildContext context, Future<void> change) async {
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     try {
       await change;
     } catch (e) {
       debugPrint('Saving practice failed: $e');
-      messenger.showSnackBar(
-        const SnackBar(
-          content: Text('That change could not be saved on this device.'),
-        ),
-      );
+      messenger.showSnackBar(SnackBar(content: Text(l10n.changeNotSaved)));
     }
   }
 
@@ -47,11 +46,11 @@ class PracticeProgressScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final words = MaterialLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Practice')),
+      appBar: AppBar(title: Text(context.l10n.practice)),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _edit(context),
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Add a question'),
+        label: Text(context.l10n.questionAdd),
       ),
       body: SafeArea(
         child: Center(
@@ -62,32 +61,30 @@ class PracticeProgressScreen extends StatelessWidget {
               builder: (context, _) => ListView(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
                 children: [
-                  const _Title('Your own questions'),
+                  _Title(context.l10n.questionsOwn),
                   if (log.ownPrompts.isEmpty)
-                    const _Quiet(
-                      'Add questions about real life, such as "What do you want '
-                      'to do on Saturday?" They are mixed in with the others.',
-                    ),
+                    _Quiet(context.l10n.questionsOwnDetail),
                   for (final prompt in log.ownPrompts)
                     ListTile(
                       onTap: () => _edit(context, prompt),
                       title: Text(prompt.text),
                       subtitle: Text(
                         prompt.answers.isEmpty
-                            ? 'Any answer'
+                            ? context.l10n.questionAnyAnswer
                             : prompt.answers
                                   .map((answer) => answer.join(' '))
-                                  .join(', or '),
+                                  .join(context.l10n.listOr),
                       ),
                       trailing: IconButton(
-                        tooltip: 'Delete',
+                        tooltip: context.l10n.delete,
                         onPressed: () =>
                             _save(context, log.removePrompt(prompt)),
                         icon: const Icon(Icons.delete_outline_rounded),
                       ),
                     ),
-                  const _Title('Words they chose most'),
-                  if (log.favoriteWords.isEmpty) const _Quiet('Nothing yet.'),
+                  _Title(context.l10n.wordsChosenMost),
+                  if (log.favoriteWords.isEmpty)
+                    _Quiet(context.l10n.nothingYet),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Wrap(
@@ -96,14 +93,20 @@ class PracticeProgressScreen extends StatelessWidget {
                       children: [
                         for (final MapEntry(key: word, value: count)
                             in log.favoriteWords)
-                          Chip(label: Text('$word ($count)')),
+                          Chip(
+                            label: Text(context.l10n.wordCount(word, count)),
+                          ),
                       ],
                     ),
                   ),
-                  const _Title('Recent practice'),
-                  if (log.rounds.isEmpty) const _Quiet('Nothing yet.'),
+                  _Title(context.l10n.recentPractice),
+                  if (log.rounds.isEmpty) _Quiet(context.l10n.nothingYet),
                   for (final round in log.rounds.take(20))
-                    _roundTile(round, words.formatFullDate(round.time)),
+                    _roundTile(
+                      context.l10n,
+                      round,
+                      words.formatFullDate(round.time),
+                    ),
                 ],
               ),
             ),
@@ -114,11 +117,11 @@ class PracticeProgressScreen extends StatelessWidget {
   }
 
   /// Plain facts about one round, with no scores or judging.
-  Widget _roundTile(PracticeRound round, String date) {
+  Widget _roundTile(AppLocalizations l10n, PracticeRound round, String date) {
     final facts = [
-      if (round.onTheirOwn > 0) '${round.onTheirOwn} on their own',
-      if (round.withHints > 0) '${round.withHints} with help',
-      if (round.skipped > 0) '${round.skipped} skipped',
+      if (round.onTheirOwn > 0) l10n.onTheirOwn(round.onTheirOwn),
+      if (round.withHints > 0) l10n.withHelp(round.withHints),
+      if (round.skipped > 0) l10n.skippedCount(round.skipped),
     ].join(', ');
     // Rounds from earlier versions have no title.
     final untitled = round.title.isEmpty;
@@ -212,10 +215,10 @@ class _PromptDialogState extends State<_PromptDialog> {
       }
     }
     setState(() {
-      _questionError = question.isEmpty ? 'This is needed' : null;
+      _questionError = question.isEmpty ? context.l10n.needed : null;
       _answerError = missing == null
           ? null
-          : '"$missing" uses a word that is not on the boards';
+          : context.l10n.questionMissingWord(missing);
     });
     if (_questionError != null || _answerError != null) return;
     final reply = _reply.text.trim();
@@ -258,7 +261,11 @@ class _PromptDialogState extends State<_PromptDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       scrollable: true,
-      title: Text(widget.prompt == null ? 'Add a question' : 'Change question'),
+      title: Text(
+        widget.prompt == null
+            ? context.l10n.questionAdd
+            : context.l10n.questionChange,
+      ),
       content: SizedBox(
         width: 460,
         child: Column(
@@ -268,22 +275,22 @@ class _PromptDialogState extends State<_PromptDialog> {
               controller: _question,
               autofocus: true,
               decoration: InputDecoration(
-                labelText: 'Question or situation',
+                labelText: context.l10n.questionLabel,
                 errorText: _questionError,
               ),
             ),
             TextField(
               controller: _answers,
               decoration: InputDecoration(
-                labelText: 'Ideas to show, separated by commas (optional)',
-                helperText: 'Any other answer is fine too.',
+                labelText: context.l10n.questionIdeas,
+                helperText: context.l10n.questionIdeasHelp,
                 errorText: _answerError,
               ),
             ),
             TextField(
               controller: _reply,
-              decoration: const InputDecoration(
-                labelText: 'What the app says back (optional)',
+              decoration: InputDecoration(
+                labelText: context.l10n.questionReply,
               ),
             ),
           ],
@@ -292,11 +299,13 @@ class _PromptDialogState extends State<_PromptDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.cancel),
         ),
         FilledButton(
           onPressed: _save,
-          child: Text(widget.prompt == null ? 'Add' : 'Save'),
+          child: Text(
+            widget.prompt == null ? context.l10n.add : context.l10n.save,
+          ),
         ),
       ],
     );

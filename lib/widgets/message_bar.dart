@@ -6,6 +6,7 @@ import 'aac_grid_button.dart';
 import 'app_colors.dart';
 import 'control_button.dart';
 import 'highlight.dart';
+import 'localized.dart';
 
 /// Shows the message being built, with buttons to fix it and say it. Tapping
 /// the message says it too.
@@ -53,7 +54,7 @@ class MessageBar extends StatelessWidget {
                     vertical: 4,
                   ),
                   child: message.isEmpty
-                      ? _placeholder()
+                      ? _placeholder(context)
                       : GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: onSpeak,
@@ -66,7 +67,7 @@ class MessageBar extends StatelessWidget {
               width: buttonWidth,
               child: ControlButton(
                 Icons.backspace_rounded,
-                'Undo word',
+                context.l10n.undoWord,
                 looksEnabled: !message.isEmpty,
                 onTap: onDeleteLast,
               ),
@@ -75,7 +76,7 @@ class MessageBar extends StatelessWidget {
               width: buttonWidth,
               child: ControlButton(
                 Icons.delete_rounded,
-                'Clear',
+                context.l10n.clear,
                 looksEnabled: !message.isEmpty,
                 onTap: onClear,
               ),
@@ -86,7 +87,7 @@ class MessageBar extends StatelessWidget {
                 on: highlightSpeak,
                 child: ControlButton(
                   Icons.volume_up_rounded,
-                  'Speak',
+                  context.l10n.speak,
                   color: AppColors.speak,
                   looksEnabled: !message.isEmpty,
                   onTap: onSpeak,
@@ -99,14 +100,14 @@ class MessageBar extends StatelessWidget {
     );
   }
 
-  Widget _placeholder() {
-    return const Align(
+  Widget _placeholder(BuildContext context) {
+    return Align(
       alignment: Alignment.centerLeft,
       child: Padding(
-        padding: EdgeInsets.only(left: 8),
+        padding: const EdgeInsets.only(left: 8),
         child: Text(
-          'Your message goes here',
-          style: TextStyle(color: AppColors.quietText, fontSize: 18),
+          context.l10n.messageEmpty,
+          style: const TextStyle(color: AppColors.quietText, fontSize: 18),
         ),
       ),
     );

@@ -49,7 +49,7 @@ class _SearchViewState extends State<SearchView> {
                 child: Semantics(
                   liveRegion: true,
                   child: Text(
-                    _text.isEmpty ? 'Type a word to find where it is' : _text,
+                    _text.isEmpty ? context.l10n.searchHint : _text,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -63,7 +63,7 @@ class _SearchViewState extends State<SearchView> {
               ),
               if (_text.isNotEmpty)
                 IconButton(
-                  tooltip: 'Clear search',
+                  tooltip: context.l10n.searchClear,
                   onPressed: () => setState(() => _text = ''),
                   icon: const Icon(Icons.close_rounded),
                 ),
@@ -75,7 +75,7 @@ class _SearchViewState extends State<SearchView> {
           child: results.isEmpty
               ? Center(
                   child: Text(
-                    _text.isEmpty ? '' : 'That word is not on any board.',
+                    _text.isEmpty ? '' : context.l10n.searchNone,
                     style: TextStyle(
                       fontSize: 18,
                       color: FrameLook.of(context).onFrame,
@@ -114,7 +114,7 @@ class _Result extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final way = [
-      'Home',
+      context.l10n.home,
       for (final folder in place.folders) folder.label.on(context),
     ].join(' › ');
     return SizedBox(

@@ -67,7 +67,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get practice => '연습';
 
   @override
-  String get alert => '알림';
+  String get alert => '호출';
 
   @override
   String get stop => '멈춤';
@@ -82,7 +82,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get holdToOpenSettings => '설정을 열려면 길게 누르세요.';
 
   @override
-  String get undoWord => '한 단어 지우기';
+  String get undoWord => '단어 지우기';
 
   @override
   String get clear => '모두 지우기';
@@ -121,13 +121,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get noKoreanVoice =>
-      '이 기기에 아직 한국어 음성이 없습니다. 추가하는 방법은 설정의 음성 부분에 있습니다.';
+      '이 기기에 아직 한국어 음성이 없습니다. 추가하는 방법은 이 앱의 설정에 있는 “음성”에서 볼 수 있습니다.';
 
   @override
   String get speakFailed => '메시지를 말하지 못했습니다. 다시 시도하거나 화면을 보여 주세요.';
 
   @override
-  String get alertFailed => '알림 소리를 내지 못했습니다.';
+  String get alertFailed => '호출 소리를 내지 못했습니다.';
 
   @override
   String get practiceNoWords => '이 활동에 필요한 단어가 판에 없습니다.';
@@ -166,7 +166,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get lastCoreWord => '마지막 핵심 단어가 없어집니다. 먼저 다른 버튼을 핵심 단어로 정해 주세요.';
+  String get lastCoreWord =>
+      '이렇게 하면 핵심 단어가 하나도 남지 않습니다. 먼저 다른 버튼을 핵심 단어로 정해 주세요.';
 
   @override
   String moveTo(String word) {
@@ -175,12 +176,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String folderFull(String name) {
-    return '“$name” 폴더가 가득 찼습니다. 먼저 칸 수를 늘려 주세요.';
+    return '“$name”에 빈칸이 없습니다. 먼저 칸 수를 늘려 주세요.';
   }
 
   @override
   String movedTo(String name) {
-    return '“$name” 폴더로 옮겼습니다.';
+    return '“$name”(으)로 옮겼습니다.';
   }
 
   @override
@@ -409,7 +410,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String changeText(String text) {
-    return '$text 바꾸기';
+    return '“$text” 바꾸기';
   }
 
   @override
@@ -419,7 +420,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get whatItSays => '말할 내용';
 
   @override
-  String get group => '묶음';
+  String get group => '그룹';
 
   @override
   String get groupHelp => '아래에서 고르거나 새 이름을 입력하세요.';
@@ -440,7 +441,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get searchHint => '찾을 단어를 입력하세요';
 
   @override
-  String get searchClear => '찾기 지우기';
+  String get searchClear => '검색어 지우기';
 
   @override
   String get searchNone => '그 단어는 어느 판에도 없습니다.';
@@ -453,13 +454,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get languageDetail =>
-      '한국어 단어가 없는 버튼은 영어로 표시됩니다. 추가하려면 판 편집에서 버튼을 바꾸세요.';
+      '한국어 단어가 없는 버튼은 영어로 표시됩니다. 추가하려면 “의사소통판 편집”에서 버튼을 바꾸세요.';
 
   @override
-  String get boards => '판';
+  String get boards => '의사소통판';
 
   @override
-  String get editBoards => '판 편집';
+  String get editBoards => '의사소통판 편집';
 
   @override
   String get editBoardsDetail => '버튼과 폴더를 바꾸고, 추가하고, 옮기고, 숨깁니다.';
@@ -506,7 +507,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 기기에 아직 한국어 음성이 저장되어 있지 않아 인터넷이 없으면 한국어로 말하지 못할 수 있습니다. 추가하려면 기기의 설정에서 “텍스트 음성 변환”을 찾아 음성 엔진 옆의 톱니바퀴를 누르고, “음성 데이터 설치”에서 한국어를 고르세요.';
 
   @override
-  String get speed => '빠르기';
+  String get speed => '속도';
 
   @override
   String get pitch => '음높이';
@@ -584,14 +585,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get newAfterSpeakingDetail => '말한 메시지는 다음 단어를 고를 때까지 남아 있습니다.';
 
   @override
-  String get learnWords => '내가 쓰는 말 배우기';
+  String get learnWords => '자주 쓰는 말 기억하기';
 
   @override
   String get learnWordsDetail =>
-      '키보드 위의 추천 단어가 더 잘 맞게 됩니다. 배운 내용은 이 기기 밖으로 나가지 않습니다.';
+      '키보드 위의 추천 단어가 더 잘 맞게 됩니다. 기억한 내용은 이 기기 밖으로 나가지 않습니다.';
 
   @override
-  String get forgetWords => '배운 내용 지우기';
+  String get forgetWords => '기억한 말 지우기';
 
   @override
   String get forgotten => '지웠습니다.';
@@ -624,19 +625,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get barOnRight => '옆 메뉴를 오른쪽에 두기';
 
   @override
-  String get animateWords => '고른 단어 움직이기';
+  String get animateWords => '고른 단어에 움직임 효과 주기';
 
   @override
-  String get more => '더 보기';
+  String get more => '기타';
 
   @override
-  String get resetBoards => '모든 판 초기화';
+  String get resetBoards => '모든 의사소통판 초기화';
 
   @override
   String get resetBoardsDetail => '원래 판으로 되돌립니다.';
 
   @override
-  String get resetTitle => '모든 판을 초기화할까요?';
+  String get resetTitle => '모든 의사소통판을 초기화할까요?';
 
   @override
   String get resetText => '모든 판이 원래 상태로 돌아갑니다. 지금 판은 “이전 버전”에 한동안 보관됩니다.';
@@ -773,7 +774,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get practiceAgain => '한 번 더';
 
   @override
-  String get practiceBack => '대화로 돌아가기';
+  String get practiceBack => '말하기로 돌아가기';
 
   @override
   String get practiceSaysAgain => '다시 말해 줍니다';
@@ -815,7 +816,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get questionAnyAnswer => '어떤 대답이든 좋음';
 
   @override
-  String get listOr => ', 또는 ';
+  String get listOr => ' 또는 ';
 
   @override
   String get questionLabel => '질문이나 상황';
@@ -831,7 +832,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String questionMissingWord(String word) {
-    return '“$word”에 판에 없는 단어가 있습니다';
+    return '“$word”에는 판에 없는 단어가 들어 있습니다';
   }
 
   @override

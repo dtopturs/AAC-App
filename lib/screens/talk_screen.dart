@@ -114,10 +114,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     super.initState();
     if (widget.boardsDamaged) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        _showNotice(
-          'Some saved boards could not be opened, so original boards are '
-          'showing in their place. The damaged ones were kept.',
-        );
+        if (mounted) _showNotice(context.l10n.boardsDamaged);
       });
     }
   }
@@ -288,33 +285,25 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
   void _reportSpeech(SpeechResult result) {
     if (result == SpeechResult.replaced) return;
     _speechWorks = result != SpeechResult.failed;
+    if (!mounted) return;
     switch (result) {
       case SpeechResult.spoken || SpeechResult.replaced:
         break;
       case SpeechResult.noEnglishVoice:
         if (!_voiceWarnings.add(result)) return;
-        _showNotice(
-          'This device has no English voice, so words may sound wrong. Add one '
-          'in its text-to-speech settings.',
-        );
+        _showNotice(context.l10n.noEnglishVoice);
       case SpeechResult.noKoreanVoice:
         if (!_voiceWarnings.add(result)) return;
-        _showNotice(
-          'This device has no Korean voice yet. Settings, under Voice, says how '
-          'to add one.',
-        );
+        _showNotice(context.l10n.noKoreanVoice);
       case SpeechResult.failed:
-        _showNotice(
-          'The message could not be spoken. Try again, or show the screen.',
-        );
+        _showNotice(context.l10n.speakFailed);
     }
   }
 
   Future<void> _toggleAlert() async {
     if (widget.alert.playing.value) return widget.alert.stop();
-    if (!await widget.alert.play()) {
-      _showNotice('The alert sound could not be played.');
-    }
+    final l10n = context.l10n;
+    if (!await widget.alert.play()) _showNotice(l10n.alertFailed);
   }
 
   /// Returns whether it was saved.
@@ -324,7 +313,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
       return true;
     } catch (e) {
       debugPrint('Saving failed: $e');
-      _showNotice('That change could not be saved on this device.');
+      if (mounted) _showNotice(context.l10n.changeNotSaved);
       return false;
     }
   }
@@ -363,16 +352,16 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
       context: context,
       builder: (context) => AlertDialog(
         scrollable: true,
-        title: const Text('Delete this phrase?'),
+        title: Text(context.l10n.deletePhraseTitle),
         content: Text(phrase.textIn(settings.language.code)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: Text(context.l10n.delete),
           ),
         ],
       ),
@@ -447,7 +436,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
 
   void _startPractice(ActivityKind? kind) {
     if (!_practice.start(kind)) {
-      _showNotice('The boards don\'t have the words for this one.');
+      _showNotice(context.l10n.practiceNoWords);
       return;
     }
     setState(() => _panel = _Panel.board);
@@ -455,7 +444,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
 
   /// Goes back to talking, whether or not the round was finished.
   void _endPractice({bool stopTalking = true}) {
-    if (_practice.isOn) _showNotice('Practice stopped.');
+    if (_practice.isOn) _showNotice(context.l10n.practiceStopped);
     _practice.end(stopTalking: stopTalking);
     setState(() {
       _guide = null;
@@ -598,10 +587,9 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
           onListen: (button) => _listen([button]),
           isCoreWord: isCore,
           coreWordLocked: isCore && coreWords.length == 1
-              ? 'This is the only core word, so it has to stay.'
+              ? context.l10n.onlyCoreWord
               : !isCore && coreWords.length >= BoardEditing.maxCoreWords
-              ? 'There is only room for ${BoardEditing.maxCoreWords} core '
-                    'words. Remove another one first.'
+              ? context.l10n.coreWordsFull(BoardEditing.maxCoreWords)
               : null,
         ),
       ),
@@ -620,10 +608,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
       case DeleteButtonEdit():
         final boards = vocabulary.vocabulary.deleteButton(page.id, button.id);
         if (boards.frozenRow.isEmpty && coreWords.isNotEmpty) {
-          _showNotice(
-            'This would remove the last core word. Make another button a core '
-            'word first.',
-          );
+          _showNotice(context.l10n.lastCoreWord);
           return;
         }
         await _saving(vocabulary.change(boards));
@@ -660,10 +645,11 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     final insideItself = button.action == ButtonAction.openFolder
         ? boards.pagesWithin(button.targetPageId!).toSet()
         : const <String>{};
+    final l10n = context.l10n;
     final target = await showDialog<String>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: Text('Move "${button.label.on(context)}" to'),
+        title: Text(l10n.moveTo(button.label.on(context))),
         children: [
           for (final id in boards.pagesWithin(boards.homePageId))
             if (id != page.id && !insideItself.contains(id))
@@ -684,11 +670,11 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     final name = boards.pages[target]!.name.of(settings.language.code);
     final moved = boards.moveToPage(page.id, button.id, target);
     if (moved == null) {
-      _showNotice('$name is full. Make its grid bigger first.');
+      _showNotice(l10n.folderFull(name));
       return;
     }
     await _saving(vocabulary.change(moved));
-    _showNotice('Moved to $name.');
+    _showNotice(l10n.movedTo(name));
   }
 
   @override
@@ -795,13 +781,15 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
 
   String _title() {
     final guide = _guide;
+    final l10n = context.l10n;
     return switch (_panel) {
-      _Panel.phrases => 'Phrases',
-      _Panel.keyboard => 'Keyboard',
-      _Panel.search => 'Search',
-      _Panel.practice => 'Practice',
-      _Panel.board when guide != null =>
-        'Finding "${guide.button.label.of(settings.language.code)}": press the button with the ring',
+      _Panel.phrases => l10n.phrases,
+      _Panel.keyboard => l10n.keyboard,
+      _Panel.search => l10n.search,
+      _Panel.practice => l10n.practice,
+      _Panel.board when guide != null => l10n.finding(
+        guide.button.label.of(settings.language.code),
+      ),
       _Panel.board when _practice.isOn && !_practice.usesBoard =>
         _practice.session!.step.place?.title ??
             _practice.session!.step.kind.title,
@@ -849,7 +837,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
       // Press and hold, so it isn't opened by accident while talking.
       onSettingsTap: _editing
           ? null
-          : () => _showNotice('Press and hold to open settings.'),
+          : () => _showNotice(context.l10n.holdToOpenSettings),
       onSettingsHold: _editing ? null : _openSettings,
     );
   }
@@ -940,8 +928,9 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
       message: message,
       onSpeak: _speakPhrase,
       onSave: (group) async {
+        final l10n = context.l10n;
         if (await _saving(widget.phrases.add(message.buttons, group: group))) {
-          _showNotice('Saved in "$group".');
+          _showNotice(l10n.savedInGroup(l10n.groupName(group)));
         }
       },
       onEdit: _editPhrase,

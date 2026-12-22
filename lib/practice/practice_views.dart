@@ -2,11 +2,13 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
 import '../models/aac_models.dart';
 import '../services/word_index.dart';
 import '../widgets/app_colors.dart';
 import '../widgets/control_button.dart';
 import '../widgets/highlight.dart';
+import '../widgets/localized.dart';
 import '../widgets/picture_view.dart';
 import 'activities.dart';
 import 'practice_controller.dart';
@@ -66,7 +68,7 @@ class PracticeBubble extends StatelessWidget {
             ),
             child: Semantics(
               button: onTap != null,
-              hint: onTap == null ? null : 'Says it again',
+              hint: onTap == null ? null : context.l10n.practiceSaysAgain,
               child: GestureDetector(
                 onTap: onTap,
                 child: SpeechBubble(text, tailBelow: tailBelow),
@@ -156,7 +158,7 @@ class PracticeStage extends StatelessWidget {
                   width: _buttonWidth,
                   child: ControlButton(
                     Icons.lightbulb_rounded,
-                    'Help me',
+                    context.l10n.practiceHelpMe,
                     onTap: practice.canHelp ? practice.helpMe : null,
                   ),
                 ),
@@ -166,7 +168,7 @@ class PracticeStage extends StatelessWidget {
                   answered
                       ? Icons.arrow_forward_rounded
                       : Icons.skip_next_rounded,
-                  answered ? 'Next' : 'Skip',
+                  answered ? context.l10n.next : context.l10n.practiceSkip,
                   color: answered ? AppColors.speak : null,
                   onTap: practice.next,
                 ),
@@ -192,7 +194,7 @@ class _Path extends StatelessWidget {
     final session = practice.session!;
     final results = session.results;
     return Semantics(
-      label: 'Step ${session.number} of ${session.steps.length}',
+      label: context.l10n.practiceStep(session.number, session.steps.length),
       child: ExcludeSemantics(
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -321,8 +323,8 @@ class PracticeChoices extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       practice.session!.step.kind == ActivityKind.thisOrThat
-      ? _pair()
-      : _scene();
+      ? _pair(context.l10n)
+      : _scene(context.l10n);
 
   Widget _card(String idea) => IdeaCard(
     idea,
@@ -331,7 +333,7 @@ class PracticeChoices extends StatelessWidget {
     onTap: practice.session!.isAnswered ? null : () => practice.choose(idea),
   );
 
-  Widget _pair() {
+  Widget _pair(AppLocalizations l10n) {
     final session = practice.session!;
     final said = session.isAnswered ? session.results.last.shown : null;
     return Row(
@@ -357,15 +359,15 @@ class PracticeChoices extends StatelessWidget {
           ),
         Expanded(
           child: _MoreButtons([
-            (Icons.close_rounded, 'Neither', practice.chooseNeither),
-            (Icons.apps_rounded, 'Other words', practice.openBoard),
+            (Icons.close_rounded, l10n.practiceNeither, practice.chooseNeither),
+            (Icons.apps_rounded, l10n.practiceOtherWords, practice.openBoard),
           ], enabled: !session.isAnswered),
         ),
       ],
     );
   }
 
-  Widget _scene() {
+  Widget _scene(AppLocalizations l10n) {
     final session = practice.session!;
     final answered = session.isAnswered;
     final results = session.results;
@@ -400,8 +402,8 @@ class PracticeChoices extends StatelessWidget {
     final cards = [for (final idea in practice.ideas) _card(idea)];
     final more = _MoreButtons([
       if (practice.hasMoreIdeas)
-        (Icons.autorenew_rounded, 'More ideas', practice.moreIdeas),
-      (Icons.apps_rounded, 'Other words', practice.openBoard),
+        (Icons.autorenew_rounded, l10n.practiceMoreIdeas, practice.moreIdeas),
+      (Icons.apps_rounded, l10n.practiceOtherWords, practice.openBoard),
     ], enabled: !answered);
     return LayoutBuilder(
       builder: (_, constraints) {

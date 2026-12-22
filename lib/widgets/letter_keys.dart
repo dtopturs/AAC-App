@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 import 'frame_look.dart';
+import 'localized.dart';
 
 /// A large on-screen keyboard that leaves the message in view.
 class LetterKeys extends StatefulWidget {
@@ -42,17 +43,17 @@ class _LetterKeysState extends State<LetterKeys> {
           child: _row([
             _Key(
               label: _showNumbers ? 'abc' : '123',
-              name: _showNumbers ? 'Letters' : 'Numbers',
+              name: _showNumbers ? context.l10n.letters : context.l10n.numbers,
               dark: true,
               onTap: () => setState(() => _showNumbers = !_showNumbers),
             ),
             Expanded(
               flex: 3,
-              child: _Key(label: 'space', onTap: widget.onSpace),
+              child: _Key(label: context.l10n.space, onTap: widget.onSpace),
             ),
             _Key(
               icon: Icons.backspace_rounded,
-              name: 'Delete letter',
+              name: context.l10n.deleteLetter,
               dark: true,
               onTap: widget.onDelete,
             ),

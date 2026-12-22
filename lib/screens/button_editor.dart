@@ -63,17 +63,20 @@ class ButtonEditor extends StatefulWidget {
 }
 
 class _ButtonEditorState extends State<ButtonEditor> {
-  static const _typeNames = {
-    WordType.noun: 'Thing, person or place',
-    WordType.verb: 'Action',
-    WordType.adjective: 'Describing word',
-    WordType.pronoun: 'I, you, he, she...',
-    WordType.social: 'Social word or phrase',
-    WordType.question: 'Question word',
-    WordType.preposition: 'Where (in, on, here)',
-    WordType.adverb: 'How or when (now, not)',
-    WordType.other: 'Small word (a, the, and)',
-  };
+  Map<WordType, String> get _typeNames {
+    final l10n = context.l10n;
+    return {
+      WordType.noun: l10n.typeNoun,
+      WordType.verb: l10n.typeVerb,
+      WordType.adjective: l10n.typeAdjective,
+      WordType.pronoun: l10n.typePronoun,
+      WordType.social: l10n.typeSocial,
+      WordType.question: l10n.typeQuestion,
+      WordType.preposition: l10n.typePreposition,
+      WordType.adverb: l10n.typeAdverb,
+      WordType.other: l10n.typeOther,
+    };
+  }
 
   late final _label = TextEditingController(text: widget.button.label.en);
   late final _korean = TextEditingController(
@@ -168,23 +171,20 @@ class _ButtonEditorState extends State<ButtonEditor> {
     if (!mounted) return;
     if (_snapshot() == _before ||
         await _confirm(
-          title: 'Leave without saving?',
-          text: 'Your changes to this button will be lost.',
-          action: 'Leave',
+          title: context.l10n.leaveTitle,
+          text: context.l10n.leaveText,
+          action: context.l10n.leave,
         )) {
       if (mounted) Navigator.pop(context);
     }
   }
 
   Future<void> _delete() async {
+    final l10n = context.l10n;
     final confirmed = await _confirm(
-      title: 'Delete "${widget.button.label.on(context)}"?',
-      text: _isFolder
-          ? 'Everything inside this folder is deleted too. You can take this '
-                'back with Undo.'
-          : 'You can take this back with Undo. To keep its place empty for '
-                'now, hide it instead.',
-      action: 'Delete',
+      title: l10n.deleteWordTitle(widget.button.label.on(context)),
+      text: _isFolder ? l10n.deleteFolderText : l10n.deleteButtonText,
+      action: l10n.delete,
     );
     if (confirmed && mounted) {
       Navigator.pop<ButtonEdit>(context, const DeleteButtonEdit());
@@ -205,7 +205,7 @@ class _ButtonEditorState extends State<ButtonEditor> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
@@ -243,7 +243,7 @@ class _ButtonEditorState extends State<ButtonEditor> {
       setState(() => _picture = PictureRef(PictureSource.photo, name));
     } catch (e) {
       debugPrint('Adding a photo failed: $e');
-      if (mounted) _tell('That photo could not be added.');
+      if (mounted) _tell(context.l10n.photoFailed);
     }
   }
 
@@ -256,14 +256,16 @@ class _ButtonEditorState extends State<ButtonEditor> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(widget.isNew ? 'New button' : 'Change button'),
+          title: Text(
+            widget.isNew ? context.l10n.newButton : context.l10n.changeButton,
+          ),
           actions: [
             Padding(
               padding: const EdgeInsets.all(4),
               child: FilledButton(
                 style: FilledButton.styleFrom(backgroundColor: AppColors.speak),
                 onPressed: _save,
-                child: const Text('Save'),
+                child: Text(context.l10n.save),
               ),
             ),
           ],
@@ -281,40 +283,14 @@ class _ButtonEditorState extends State<ButtonEditor> {
                   ],
                   _pictureSection(),
                   const SizedBox(height: 20),
-                  TextField(
-                    controller: _label,
-                    autofocus: widget.isNew,
-                    textInputAction: TextInputAction.next,
-                    decoration: InputDecoration(
-                      labelText: _isFolder ? 'Folder name' : 'Word or phrase',
-                      border: const OutlineInputBorder(),
-                      errorText: _triedToSave && _word.isEmpty
-                          ? 'This is needed'
-                          : null,
-                    ),
-                    onChanged: (_) => setState(() {}),
-                  ),
-                  if (_showKorean) ...[
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: _korean,
-                      textInputAction: TextInputAction.next,
-                      decoration: const InputDecoration(
-                        labelText: 'In Korean (한국어)',
-                        border: OutlineInputBorder(),
-                      ),
-                      onChanged: (_) => setState(() {}),
-                    ),
-                  ],
+                  ..._nameFields(),
                   if (_isWord) ..._wordFields(),
                   const SizedBox(height: 20),
                   _colorChoice(),
                   const SizedBox(height: 12),
                   SwitchListTile(
-                    title: const Text('Hide this button'),
-                    subtitle: const Text(
-                      'Leaves an empty place, so other buttons do not move.',
-                    ),
+                    title: Text(context.l10n.hideButton),
+                    subtitle: Text(context.l10n.hideButtonDetail),
                     value: _hidden,
                     onChanged: (on) => setState(() => _hidden = on),
                   ),
@@ -328,18 +304,59 @@ class _ButtonEditorState extends State<ButtonEditor> {
     );
   }
 
+  /// The app's own language comes first.
+  List<Widget> _nameFields() {
+    final l10n = context.l10n;
+    final showKorean = _showKorean;
+    final koreanFirst =
+        showKorean &&
+        Localizations.localeOf(context).languageCode == AppLanguage.korean.code;
+    Widget field(
+      TextEditingController controller,
+      String label, {
+      required bool first,
+    }) => TextField(
+      key: ObjectKey(controller),
+      controller: controller,
+      autofocus: first && widget.isNew,
+      textInputAction: TextInputAction.next,
+      decoration: InputDecoration(
+        labelText: label,
+        border: const OutlineInputBorder(),
+        errorText: first && _triedToSave && _word.isEmpty ? l10n.needed : null,
+      ),
+      onChanged: (_) => setState(() {}),
+    );
+    final english = field(
+      _label,
+      showKorean
+          ? l10n.wordInEnglish
+          : _isFolder
+          ? l10n.folderName
+          : l10n.wordOrPhrase,
+      first: !koreanFirst,
+    );
+    if (!showKorean) return [english];
+    final korean = field(_korean, l10n.wordInKorean, first: koreanFirst);
+    return [
+      koreanFirst ? korean : english,
+      const SizedBox(height: 12),
+      koreanFirst ? english : korean,
+    ];
+  }
+
   Widget _kindChoice() {
     return SegmentedButton<ButtonAction>(
-      segments: const [
+      segments: [
         ButtonSegment(
           value: ButtonAction.speak,
-          icon: Icon(Icons.chat_bubble_outline_rounded),
-          label: Text('Word'),
+          icon: const Icon(Icons.chat_bubble_outline_rounded),
+          label: Text(context.l10n.word),
         ),
         ButtonSegment(
           value: ButtonAction.openFolder,
-          icon: Icon(Icons.folder_outlined),
-          label: Text('Folder'),
+          icon: const Icon(Icons.folder_outlined),
+          label: Text(context.l10n.folder),
         ),
       ],
       selected: {_action},
@@ -364,18 +381,18 @@ class _ButtonEditorState extends State<ButtonEditor> {
               FilledButton.icon(
                 onPressed: _findPicture,
                 icon: const Icon(Icons.search_rounded),
-                label: const Text('Find a picture'),
+                label: Text(context.l10n.findPicture),
               ),
               if (canKeepFiles) ...[
                 OutlinedButton.icon(
                   onPressed: () => _takePhoto(ImageSource.camera),
                   icon: const Icon(Icons.photo_camera_rounded),
-                  label: const Text('Take a photo'),
+                  label: Text(context.l10n.takePhoto),
                 ),
                 OutlinedButton.icon(
                   onPressed: () => _takePhoto(ImageSource.gallery),
                   icon: const Icon(Icons.photo_library_rounded),
-                  label: const Text('Choose a photo'),
+                  label: Text(context.l10n.choosePhoto),
                 ),
               ],
               if (_isWord)
@@ -384,12 +401,12 @@ class _ButtonEditorState extends State<ButtonEditor> {
                       ? null
                       : () => widget.onListen(_result()),
                   icon: const Icon(Icons.volume_up_rounded),
-                  label: const Text('Listen'),
+                  label: Text(context.l10n.listen),
                 ),
               if (_picture != null)
                 TextButton(
                   onPressed: () => setState(() => _picture = null),
-                  child: const Text('No picture'),
+                  child: Text(context.l10n.noPicture),
                 ),
             ],
           ),
@@ -402,10 +419,10 @@ class _ButtonEditorState extends State<ButtonEditor> {
     const SizedBox(height: 16),
     TextField(
       controller: _speech,
-      decoration: const InputDecoration(
-        labelText: 'Say something different (optional)',
-        helperText: 'For example, "Break" could say "I need a break, please."',
-        border: OutlineInputBorder(),
+      decoration: InputDecoration(
+        labelText: context.l10n.sayDifferent,
+        helperText: context.l10n.sayDifferentHelp,
+        border: const OutlineInputBorder(),
       ),
       onChanged: (_) => setState(() {}),
     ),
@@ -421,9 +438,9 @@ class _ButtonEditorState extends State<ButtonEditor> {
     DropdownButtonFormField<WordType>(
       initialValue: _type,
       isExpanded: true,
-      decoration: const InputDecoration(
-        labelText: 'Kind of word',
-        border: OutlineInputBorder(),
+      decoration: InputDecoration(
+        labelText: context.l10n.kindOfWord,
+        border: const OutlineInputBorder(),
       ),
       items: [
         for (final MapEntry(key: type, value: name) in _typeNames.entries)
@@ -442,10 +459,9 @@ class _ButtonEditorState extends State<ButtonEditor> {
     ),
     const SizedBox(height: 12),
     SwitchListTile(
-      title: const Text('Show in every folder'),
+      title: Text(context.l10n.showInEveryFolder),
       subtitle: Text(
-        widget.coreWordLocked ??
-            'Adds it to the row of core words at the top of folders.',
+        widget.coreWordLocked ?? context.l10n.showInEveryFolderDetail,
       ),
       value: _core,
       onChanged: widget.coreWordLocked == null
@@ -459,14 +475,16 @@ class _ButtonEditorState extends State<ButtonEditor> {
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 8,
       children: [
-        const Text('Color'),
+        Text(context.l10n.color),
         Wrap(
           spacing: 8,
           runSpacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             ChoiceChip(
-              label: Text(_isFolder ? 'White' : 'By kind of word'),
+              label: Text(
+                _isFolder ? context.l10n.white : context.l10n.colorByKind,
+              ),
               selected: _color == null,
               onSelected: (_) => setState(() => _color = null),
             ),
@@ -484,7 +502,7 @@ class _ButtonEditorState extends State<ButtonEditor> {
     return Semantics(
       button: true,
       selected: selected,
-      label: 'Color',
+      label: context.l10n.color,
       child: InkResponse(
         onTap: () => setState(() => _color = value),
         child: _Swatch(color, size: 40, selected: selected),
@@ -503,19 +521,19 @@ class _ButtonEditorState extends State<ButtonEditor> {
             onPressed: () =>
                 Navigator.pop<ButtonEdit>(context, const OpenFolderEdit()),
             icon: const Icon(Icons.folder_open_rounded),
-            label: const Text('Open to edit inside'),
+            label: Text(context.l10n.openFolderInside),
           ),
         OutlinedButton.icon(
           onPressed: () =>
               Navigator.pop<ButtonEdit>(context, const MoveButtonEdit()),
           icon: const Icon(Icons.drive_file_move_outlined),
-          label: const Text('Move to another folder'),
+          label: Text(context.l10n.moveToFolder),
         ),
         TextButton.icon(
           style: TextButton.styleFrom(foregroundColor: AppColors.alert),
           onPressed: _delete,
           icon: const Icon(Icons.delete_rounded),
-          label: const Text('Delete'),
+          label: Text(context.l10n.delete),
         ),
       ],
     ),
