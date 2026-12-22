@@ -32,6 +32,8 @@
   "numbers": "Numbers",
   "space": "space",
   "deleteLetter": "Delete letter",
+  "doubleLetters": "Double letters",
+  "changeKeyboardLanguage": "Change between Korean and English letters",
   "opensFolder": "Opens a folder",
   "pressNext": "Press this next",
   "boardsDamaged": "Some saved boards could not be opened, so original boards are showing in their place. The damaged ones were kept.",

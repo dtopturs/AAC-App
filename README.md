@@ -109,6 +109,10 @@ What the practice turtle says is still only in English.
 After changing an `.arb` file, run `flutter gen-l10n`. In code, a text is
 `context.l10n.name`.
 
+In Korean, the keyboard has Korean letters (`lib/services/hangul.dart` joins
+them into blocks), and a 한/영 key for English ones. Search also takes only the
+first letters: ㅎㅈㅅ finds 화장실.
+
 Each button keeps both words, and one without a Korean word stays in English.
 Text with Korean letters is always said by a Korean voice. If the device has
 none, the English word is said instead.

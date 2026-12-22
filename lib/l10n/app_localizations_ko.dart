@@ -106,6 +106,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get deleteLetter => '한 글자 지우기';
 
   @override
+  String get doubleLetters => '쌍자음';
+
+  @override
+  String get changeKeyboardLanguage => '한글과 영어 바꾸기';
+
+  @override
   String get opensFolder => '폴더가 열립니다';
 
   @override

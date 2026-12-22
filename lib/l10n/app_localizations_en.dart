@@ -106,6 +106,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteLetter => 'Delete letter';
 
   @override
+  String get doubleLetters => 'Double letters';
+
+  @override
+  String get changeKeyboardLanguage =>
+      'Change between Korean and English letters';
+
+  @override
   String get opensFolder => 'Opens a folder';
 
   @override

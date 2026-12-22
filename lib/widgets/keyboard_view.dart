@@ -42,7 +42,10 @@ class KeyboardView extends StatelessWidget {
                     Expanded(
                       child: i < words.length
                           ? AACGridButton(
-                              key: ValueKey(words[i].label.en),
+                              key: ValueKey((
+                                words[i].label.en,
+                                words[i].label.ko,
+                              )),
                               button: words[i],
                               onTap: (position) => onWord(words[i], position),
                             )

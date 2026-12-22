@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../services/hangul.dart';
 import '../services/word_index.dart';
 import 'aac_grid_button.dart';
 import 'app_colors.dart';
@@ -21,12 +22,9 @@ class SearchView extends StatefulWidget {
 class _SearchViewState extends State<SearchView> {
   String _text = '';
 
-  void _type(String letter) => setState(() => _text += letter);
+  void _type(String letter) => setState(() => _text = typeKey(_text, letter));
 
-  void _delete() {
-    if (_text.isEmpty) return;
-    setState(() => _text = _text.substring(0, _text.length - 1));
-  }
+  void _delete() => setState(() => _text = deleteKey(_text));
 
   @override
   Widget build(BuildContext context) {

@@ -290,6 +290,18 @@ abstract class AppLocalizations {
   /// **'Delete letter'**
   String get deleteLetter;
 
+  /// No description provided for @doubleLetters.
+  ///
+  /// In en, this message translates to:
+  /// **'Double letters'**
+  String get doubleLetters;
+
+  /// No description provided for @changeKeyboardLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Change between Korean and English letters'**
+  String get changeKeyboardLanguage;
+
   /// No description provided for @opensFolder.
   ///
   /// In en, this message translates to:

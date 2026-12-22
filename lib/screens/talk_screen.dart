@@ -16,6 +16,7 @@ import '../practice/practice_views.dart';
 import '../services/alert_service.dart';
 import '../services/backup.dart';
 import '../services/media_library.dart';
+import '../services/sentence.dart';
 import '../services/speech_service.dart';
 import '../services/talker.dart';
 import '../services/word_index.dart';
@@ -167,7 +168,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
   /// Gives a typed word the picture of the same word on the boards.
   void _finishTyping() {
     if (message.typed.isEmpty) return;
-    message.finishTyping(vocabulary.index.placeOfWord(message.typed)?.button);
+    message.finishTyping(vocabulary.index.buttonForTyped(message.typed));
   }
 
   void _typeSpace() {
@@ -185,12 +186,15 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
 
   List<AACButton> _predictions() {
     final index = vocabulary.index;
+    final language = languageOf(message.typed, settings.language);
     final words = widget.predictor.predict(
-      previous: message.previousWord,
+      previous: message.previousWord(language.code),
       typed: message.typed,
+      language: language,
       known: [
         for (final place in index.places)
-          if (place.button.action == ButtonAction.speak) place.button.label.en,
+          if (place.button.action == ButtonAction.speak)
+            place.button.label.of(language.code),
       ],
     );
     return [
@@ -261,7 +265,9 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     if (result.wasHeard && settings.learnWords && !_practice.isOn) {
       unawaited(
         widget.predictor
-            .learn([for (final word in words) word.label.en])
+            .learn([
+              for (final word in words) word.label.of(settings.language.code),
+            ])
             .catchError((Object e) => debugPrint('Learning failed: $e')),
       );
     }

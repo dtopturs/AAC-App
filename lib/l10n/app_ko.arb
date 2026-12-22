@@ -32,6 +32,8 @@
   "numbers": "숫자",
   "space": "띄어쓰기",
   "deleteLetter": "한 글자 지우기",
+  "doubleLetters": "쌍자음",
+  "changeKeyboardLanguage": "한글과 영어 바꾸기",
   "opensFolder": "폴더가 열립니다",
   "pressNext": "다음에 누를 버튼",
   "boardsDamaged": "저장된 판 일부를 열 수 없어 원래 판을 대신 표시합니다. 손상된 판은 따로 보관했습니다.",

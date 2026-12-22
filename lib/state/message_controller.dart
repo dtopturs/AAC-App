@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../models/aac_models.dart';
 import '../models/board_editing.dart';
+import '../services/hangul.dart';
 
 /// The words picked or typed so far.
 class MessageController extends ChangeNotifier {
@@ -19,9 +20,9 @@ class MessageController extends ChangeNotifier {
   String get typed => _typed;
 
   /// The word before the one that comes next, or '' at the start.
-  String get previousWord {
+  String previousWord(String languageCode) {
     final done = _typed.isEmpty ? _buttons.length : _buttons.length - 1;
-    return done == 0 ? '' : _buttons[done - 1].label.en;
+    return done == 0 ? '' : _buttons[done - 1].label.of(languageCode);
   }
 
   String textIn(String languageCode) =>
@@ -37,7 +38,7 @@ class MessageController extends ChangeNotifier {
   /// Adds a letter to the word being typed, or starts one.
   void type(String letter, {bool startNewIfSpoken = false}) {
     if (startNewIfSpoken && _spoken) _buttons = const [];
-    final word = _typed + letter;
+    final word = typeKey(_typed, letter);
     _set([
       ..._typed.isEmpty ? _buttons : _withoutLast,
       _typed.isEmpty
@@ -48,8 +49,8 @@ class MessageController extends ChangeNotifier {
 
   /// Takes back one letter, or one word if none is being typed.
   void deleteLetter() {
-    if (_typed.length <= 1) return removeLast();
-    final word = _typed.substring(0, _typed.length - 1);
+    final word = deleteKey(_typed);
+    if (word.isEmpty) return removeLast();
     _set([
       ..._withoutLast,
       _buttons.last.copyWith(label: LocalizedText(word)),

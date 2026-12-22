@@ -1,5 +1,6 @@
 import '../models/aac_models.dart';
 import '../models/board_editing.dart';
+import 'hangul.dart';
 
 /// Where a button is, and how to get to it from the home page.
 class WordPlace {
@@ -27,6 +28,7 @@ class WordPlace {
 class WordIndex {
   final List<WordPlace> _places = [];
   final Map<String, WordPlace> _byWord = {};
+  final Map<String, WordPlace> _byKoreanWord = {};
   final Map<String, WordPlace> _byId = {};
 
   WordIndex(Vocabulary vocabulary) {
@@ -63,6 +65,10 @@ class WordIndex {
           _byId[button.id] = place;
           if (button.action == ButtonAction.speak) {
             _byWord.putIfAbsent(button.label.en.toLowerCase(), () => place);
+            final korean = button.label.ko;
+            if (korean != null) {
+              _byKoreanWord.putIfAbsent(korean, () => place);
+            }
           }
         }
       }
@@ -73,8 +79,29 @@ class WordIndex {
 
   WordPlace? placeOf(String buttonId) => _byId[buttonId];
 
-  /// The nearest place of exactly this word.
-  WordPlace? placeOfWord(String word) => _byWord[word.trim().toLowerCase()];
+  /// The nearest place of exactly this word, in English or Korean.
+  WordPlace? placeOfWord(String word) =>
+      _byWord[word.trim().toLowerCase()] ?? _byKoreanWord[word.trim()];
+
+  /// The button for a word somebody typed, or null if it is on no board. A
+  /// Korean word with a particle, such as 물을, gets the picture of the word.
+  AACButton? buttonForTyped(String text) {
+    final exact = placeOfWord(text)?.button;
+    if (exact != null) return exact;
+    final word = withoutParticle(text);
+    final button = word == null ? null : _byKoreanWord[word]?.button;
+    if (button == null ||
+        (button.wordType != WordType.noun &&
+            button.wordType != WordType.pronoun)) {
+      return null;
+    }
+    return AACButton(
+      id: newId('typed'),
+      label: LocalizedText(text),
+      picture: button.picture,
+      wordType: button.wordType,
+    );
+  }
 
   static final _punctuation = RegExp(r'[.,!?;:]+$');
 
@@ -123,16 +150,29 @@ class WordIndex {
     final query = text.trim().toLowerCase();
     if (query.isEmpty) return const [];
     final ranked = List.generate(3, (_) => <WordPlace>[]);
+    // Compared key by key, so that 무 already finds 물.
+    String keysOf(String korean) => splitHangul(korean.replaceAll(' ', ''));
+    final keys = keysOf(query);
+    final onlyFirstLetters = isFirstLetters(keys);
     for (final place in _places) {
       final name = place.button.label.en.toLowerCase();
-      final korean = place.button.label.ko;
+      final korean = place.button.label.ko ?? '';
       if (name == query || korean == query) {
         ranked[0].add(place);
-      } else if (name.startsWith(query) || (korean ?? '').startsWith(query)) {
+      } else if (name.startsWith(query) ||
+          keysOf(korean).startsWith(keys) ||
+          (onlyFirstLetters && firstLetters(korean).startsWith(keys))) {
         ranked[1].add(place);
-      } else if (name.split(' ').any((part) => part.startsWith(query))) {
+      } else if (name.split(' ').any((part) => part.startsWith(query)) ||
+          korean.split(' ').any((part) => keysOf(part).startsWith(keys))) {
         ranked[2].add(place);
       }
+    }
+    // The boards say 먹어요, but a dictionary says 먹다.
+    if (query.length > 1 &&
+        query.endsWith('다') &&
+        ranked.every((places) => places.isEmpty)) {
+      return find(query.substring(0, query.length - 1), limit: limit);
     }
     return ranked.expand((places) => places).take(limit).toList();
   }

@@ -217,10 +217,10 @@ void main() {
 
     await tap(tester, sideButton(Icons.search_rounded));
     visit('search');
-    await tap(tester, find.widgetWithText(InkWell, 'w').first);
+    await tap(tester, find.widgetWithText(InkWell, 'ㅁ').first);
     visit('search with results');
     for (var i = 0; i < 3; i++) {
-      await tap(tester, find.widgetWithText(InkWell, 'q').first);
+      await tap(tester, find.widgetWithText(InkWell, 'ㅠ').first);
     }
     visit('search without results');
 
@@ -431,6 +431,31 @@ void main() {
       expect(problems, isEmpty);
     });
   }
+
+  testWidgets('a Korean word can be typed with the keys', (tester) async {
+    await openApp(tester);
+    await tap(tester, sideButton(Icons.keyboard_rounded));
+    Future<void> key(String label) =>
+        tap(tester, find.widgetWithText(InkWell, label).first);
+    // The double letters go away after one letter.
+    await tap(tester, find.byIcon(Icons.keyboard_arrow_up_rounded));
+    expect(find.text('ㅃ'), findsOneWidget);
+    for (final letter in ['ㅃ', 'ㅏ', 'ㅇ']) {
+      await key(letter);
+    }
+    expect(find.text('ㅃ'), findsNothing);
+    expect(find.text('빵'), findsWidgets);
+    await key(l.space);
+    // The other keys, and back again.
+    await key('한/영');
+    expect(find.text('q'), findsOneWidget);
+    await key('123');
+    await key('abc');
+    await key('한/영');
+    await key('123');
+    await key('ㄱㄴㄷ');
+    expect(find.text('ㅂ'), findsOneWidget);
+  });
 
   testWidgets('a group shown in Korean keeps its English name when saved', (
     tester,
