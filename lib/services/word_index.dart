@@ -97,11 +97,17 @@ class WordIndex {
     }
     return AACButton(
       id: newId('typed'),
-      label: LocalizedText(text),
+      label: LocalizedText(button.label.en, ko: text),
       picture: button.picture,
       wordType: button.wordType,
     );
   }
+
+  /// What the buttons for the English [text] show in another language.
+  String textOf(String text, String languageCode) =>
+      languageCode == AppLanguage.english.code
+      ? text
+      : wordsIn(text).map((button) => button.label.of(languageCode)).join(' ');
 
   static final _punctuation = RegExp(r'[.,!?;:]+$');
 

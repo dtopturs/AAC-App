@@ -72,7 +72,13 @@ class PracticeProgressScreen extends StatelessWidget {
                         prompt.answers.isEmpty
                             ? context.l10n.questionAnyAnswer
                             : prompt.answers
-                                  .map((answer) => answer.join(' '))
+                                  .map(
+                                    (answer) => index.textOf(
+                                      answer.join(' '),
+                                      Localizations.localeOf(context)
+                                          .languageCode,
+                                    ),
+                                  )
                                   .join(context.l10n.listOr),
                       ),
                       trailing: IconButton(
@@ -94,7 +100,17 @@ class PracticeProgressScreen extends StatelessWidget {
                         for (final MapEntry(key: word, value: count)
                             in log.favoriteWords)
                           Chip(
-                            label: Text(context.l10n.wordCount(word, count)),
+                            label: Text(
+                              context.l10n.wordCount(
+                                index
+                                        .placeOfWord(word)
+                                        ?.button
+                                        .label
+                                        .on(context) ??
+                                    word,
+                                count,
+                              ),
+                            ),
                           ),
                       ],
                     ),
@@ -187,9 +203,20 @@ class _PromptDialog extends StatefulWidget {
 class _PromptDialogState extends State<_PromptDialog> {
   late final _question = TextEditingController(text: widget.prompt?.text);
   late final _answers = TextEditingController(
-    text: widget.prompt?.answers.map((answer) => answer.join(' ')).join(', '),
+    text: widget.prompt?.answers
+        .map(
+          (answer) => widget.index.textOf(
+            answer.join(' '),
+            Localizations.localeOf(context).languageCode,
+          ),
+        )
+        .join(', '),
   );
-  late final _reply = TextEditingController(text: widget.prompt?.reply);
+  late final _reply = TextEditingController(
+    text: widget.prompt?.hasUsualReply ?? false
+        ? context.l10n.turtleThankYou
+        : widget.prompt?.reply,
+  );
   String? _questionError;
   String? _answerError;
 
@@ -227,7 +254,9 @@ class _PromptDialogState extends State<_PromptDialog> {
       PracticePrompt(
         question,
         answers,
-        reply: reply.isEmpty ? 'Thank you for telling me.' : reply,
+        reply: reply.isEmpty || reply == context.l10n.turtleThankYou
+            ? PracticePrompt.usualReply
+            : reply,
       ),
     );
   }

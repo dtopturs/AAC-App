@@ -1,8 +1,13 @@
 import 'dart:math';
 
+import 'package:flutter/widgets.dart' show Locale;
+
+import '../l10n/app_localizations.dart';
 import '../models/aac_models.dart';
+import '../services/hangul.dart';
 import '../services/word_index.dart';
 import 'activities.dart';
+import 'korean_activities.dart';
 import 'practice_prompts.dart';
 
 /// How the turtle takes what someone says. None of them means "wrong".
@@ -86,6 +91,9 @@ class PracticeSession {
   /// What was chosen in the menu. Null means a mix.
   final ActivityKind? kind;
   final WordIndex index;
+
+  /// What the turtle speaks, for the whole round.
+  final AppLanguage language;
   final List<PracticeStep> steps;
   final List<StepResult> results = [];
   int _at = 0;
@@ -96,8 +104,19 @@ class PracticeSession {
   int help = 0;
   bool _answered = false;
 
-  PracticeSession(this.index, this.steps, {this.kind})
-    : assert(steps.isNotEmpty);
+  PracticeSession(
+    this.index,
+    this.steps, {
+    this.kind,
+    this.language = AppLanguage.english,
+  }) : assert(steps.isNotEmpty);
+
+  /// The turtle's usual lines.
+  static AppLocalizations textsIn(AppLanguage language) =>
+      lookupAppLocalizations(Locale(language.code));
+
+  late final AppLocalizations texts = textsIn(language);
+  bool get _isKorean => language == AppLanguage.korean;
 
   /// Picks steps that work with the boards, avoiding [recent] ones. Null if
   /// there are none.
@@ -106,8 +125,10 @@ class PracticeSession {
     ActivityKind? kind,
     List<PracticePrompt> own = const [],
     List<String> recent = const [],
+    AppLanguage language = AppLanguage.english,
     Random? random,
   }) {
+    final isKorean = language == AppLanguage.korean;
     final chance = random ?? Random();
 
     /// Unused ones first, then the ones from longest ago.
@@ -123,20 +144,29 @@ class PracticeSession {
       });
     }
 
+    List<PracticeStep> translated(Iterable<PracticeStep> all) =>
+        isKorean ? [for (final step in all) ?inKorean(step, index)] : [...all];
     List<PracticeStep> steps(Iterable<PracticeStep> all) =>
         fresh(all.where((step) => _works(index, step)), (step) => step.id);
     final trips = fresh(
-      dayOutSteps.values.where(
-        (steps) => steps.every((step) => _works(index, step)),
-      ),
+      dayOutSteps.values
+          .map(translated)
+          .where((steps) => steps.every((step) => _works(index, step))),
       (steps) => steps.first.id,
     );
     final possible = {
-      ActivityKind.thisOrThat: steps(thisOrThatSteps),
+      ActivityKind.thisOrThat: steps(translated(thisOrThatSteps)),
       ActivityKind.dayOut: trips.firstOrNull ?? const <PracticeStep>[],
-      ActivityKind.wordHunt: steps(wordHuntSteps),
-      ActivityKind.makeIt: steps(makeItSteps),
-      ActivityKind.question: steps(own.map(PracticeStep.own)),
+      ActivityKind.wordHunt: steps(translated(wordHuntSteps)),
+      ActivityKind.makeIt: steps(isKorean ? koreanMakeItSteps : makeItSteps),
+      ActivityKind.question: steps(
+        own.map(
+          (prompt) => PracticeStep.own(
+            prompt,
+            usualReply: textsIn(language).turtleThankYou,
+          ),
+        ),
+      ),
     };
     final List<PracticeStep> chosen;
     if (kind != null) {
@@ -157,7 +187,9 @@ class PracticeSession {
           ...possible[kind]!.take(1),
       ].take(length).toList();
     }
-    return chosen.isEmpty ? null : PracticeSession(index, chosen, kind: kind);
+    return chosen.isEmpty
+        ? null
+        : PracticeSession(index, chosen, kind: kind, language: language);
   }
 
   /// Whether enough of its words are on the boards.
@@ -206,10 +238,12 @@ class PracticeSession {
     if (_answered) return const PracticeReply(PracticeOutcome.wait);
     if (step.kind == ActivityKind.wordHunt) return _hunt(said);
 
-    final fitting = said.reversed.where(_fits).firstOrNull;
+    final fitting = said.reversed.where(_fits).map(_meant).firstOrNull;
     if (_isNo(said)) {
       // "Don't" is only the start of something.
-      final isWhole = said.length == 1 && _plain(said.single.label.en) == 'no';
+      final isWhole =
+          said.length == 1 &&
+          _names(said.single).any(const {'no', '아니요', '아니'}.contains);
       if (!spoken && !isWhole && fitting == null) {
         return const PracticeReply(PracticeOutcome.wait);
       }
@@ -262,7 +296,7 @@ class PracticeSession {
     }
     _counted = word;
     if (_fits(word)) {
-      return _answer(PracticeOutcome.fits, step.fits, [word], word);
+      return _answer(PracticeOutcome.fits, step.fits, [word], _meant(word));
     }
     _others++;
     final about = _fill(step.other, word);
@@ -270,7 +304,7 @@ class PracticeSession {
       help = max(help, 2);
       return PracticeReply(
         PracticeOutcome.keepLooking,
-        '$about Now follow the ring.',
+        '$about ${texts.turtleNowFollowRing}',
       );
     }
     help = maxHelp;
@@ -278,7 +312,7 @@ class PracticeSession {
     final reply = _answer(PracticeOutcome.other, '', [word], usual, echo: word);
     return PracticeReply(
       reply.outcome,
-      '$about And here is ${_inline(usual)}.',
+      '$about ${texts.turtleHereIs(_inline(usual))}',
     );
   }
 
@@ -293,26 +327,42 @@ class PracticeSession {
     results.add(
       StepResult(
         step,
-        said: said.map((button) => button.label.en).join(' '),
+        said: said.map((button) => button.label.of(language.code)).join(' '),
         shown: shown,
         word: word,
         help: help,
       ),
     );
     _answered = true;
-    return PracticeReply(outcome, word == null ? text : _fill(text, word));
+    if (word == null) return PracticeReply(outcome, text);
+    // The last word of a Korean sentence says little without the rest.
+    if (_isKorean && step.kind == ActivityKind.makeIt) {
+      final sentence = [...startButtons, ...said].map(_inline).join(' ');
+      return PracticeReply(outcome, text.replaceFirst('{}', sentence));
+    }
+    return PracticeReply(outcome, _fill(text, word));
   }
 
   /// Puts what was said into a reply.
-  static String _fill(String text, AACButton word) {
+  String _fill(String text, AACButton word) {
     final said = _inline(word);
+    if (_isKorean) {
+      return text
+          .replaceFirst('{}', said)
+          .replaceFirst(
+            '{이라고}',
+            endsInConsonant(said) ? '$said이라고' : '$said라고',
+          );
+    }
     return text.startsWith('{}')
         ? text.replaceFirst('{}', said[0].toUpperCase() + said.substring(1))
         : text.replaceFirst('{}', said);
   }
 
-  static String _inline(AACButton word) =>
-      word.label.en.trim().replaceFirst(RegExp(r'(?<=.)[.,!?]+$'), '');
+  String _inline(AACButton word) => word.label
+      .of(language.code)
+      .trim()
+      .replaceFirst(RegExp(r'(?<=.)[.,!?]+$'), '');
 
   List<AACButton> _withoutStart(List<AACButton> message) {
     final start = startButtons;
@@ -327,10 +377,40 @@ class PracticeSession {
   List<AACButton> get startButtons =>
       step.start.isEmpty ? const [] : index.wordsIn(step.start);
 
-  bool _isIdea(AACButton button) {
-    final word = _plain(button.label.en);
-    return step.ideas.any((idea) => _plain(idea) == word) ||
-        step.words.any((other) => _plain(other) == word);
+  /// The word in both languages, as far as they matter. A word typed in Korean
+  /// that is on no board has only its Korean.
+  Set<String> _names(AACButton button) => {
+    _plain(button.label.en),
+    if (_isKorean) _plain(button.label.of(language.code)),
+  };
+
+  bool _isIdea(AACButton button) => _ideaFor(button) != null;
+
+  /// The idea that [button] says. Some words are the same in Korean but not in
+  /// English: 눈 is both snow and an eye.
+  String? _ideaFor(AACButton button) {
+    final names = _names(button);
+    final all = [...step.ideas, ...step.words];
+    return all.where((idea) => names.contains(_plain(idea))).firstOrNull ??
+        (_isKorean
+            ? all
+                  .where(
+                    (idea) => names.contains(
+                      _plain(index.textOf(idea, language.code)),
+                    ),
+                  )
+                  .firstOrNull
+            : null);
+  }
+
+  /// [button], or the one with the picture that was meant if it only sounds the
+  /// same.
+  AACButton _meant(AACButton button) {
+    final idea = _ideaFor(button);
+    if (!_isKorean || idea == null || _plain(idea) == _plain(button.label.en)) {
+      return button;
+    }
+    return index.placeOfWord(idea)?.button ?? button;
   }
 
   bool _fits(AACButton button) {
@@ -360,20 +440,33 @@ class PracticeSession {
   bool _wantsToStop(List<AACButton> said) {
     final words = [for (final button in said) _plain(button.label.en)];
     if (step.ideas.map(_plain).contains(words.join(' '))) return false;
-    for (final (i, word) in words.indexed) {
-      if (word != 'stop' && word != 'all done') continue;
-      final isNegated = i > 0 && const {"don't", 'not'}.contains(words[i - 1]);
+    for (final i in words.indexed.map((word) => word.$1)) {
+      if (!_names(said[i]).any(_stopWords.contains)) continue;
+      // "Don't" comes before the verb in English, and after it in Korean.
+      final before = _isKorean ? i + 1 : i - 1;
+      final isNegated =
+          before >= 0 &&
+          before < words.length &&
+          const {"don't", 'not'}.contains(words[before]);
       if (!isNegated && !_isIdea(said[i])) return true;
     }
     return false;
   }
 
-  static const _negations = {"don't", 'not', 'no', 'never', 'nothing'};
+  static const _stopWords = {
+    'stop', 'all done', //
+    '그만', '그만해요', '그만할래요', '끝', '끝났어요', '다 했어요',
+  };
+
+  static const _negations = {
+    "don't", 'not', 'no', 'never', 'nothing', //
+    '아니', '아니요', '아니에요', '싫어', '싫어요', '싫어해요', '안돼요', '마세요',
+  };
 
   bool _isNo(List<AACButton> said) => said.any(
     (button) =>
         !_isIdea(button) &&
-        _plain(button.label.en).split(' ').any(_negations.contains),
+        _names(button).any((name) => name.split(' ').any(_negations.contains)),
   );
 
   static String _plain(String text) => text

@@ -17,7 +17,7 @@ final _cards = [
   for (final (index, place) in [null, ...Place.values].indexed)
     Postcard(
       time: DateTime(2026, 3, index + 1),
-      title: place?.title ?? 'A title that is much longer than any real one',
+      title: place?.title.en ?? 'A title that is much longer than any real one',
       place: place,
       words: [
         const PostcardWord('tea', PictureRef(PictureSource.arasaac, '10148')),

@@ -125,6 +125,13 @@ String firstLetters(String text) => [
 bool isFirstLetters(String text) =>
     text.isNotEmpty && text.split('').every(_starts.contains);
 
+/// Whether a word ends in a consonant, which decides many endings after it.
+bool endsInConsonant(String word) {
+  if (word.isEmpty) return false;
+  final last = word.codeUnitAt(word.length - 1);
+  return _isBlock(last) && (last - _firstBlock) % _ends.length != 0;
+}
+
 /// Endings for words, by whether the block before them ends in a consonant.
 /// Null if it doesn't matter.
 const _particles = {
@@ -140,10 +147,8 @@ String? withoutParticle(String text) {
     final word = text.substring(0, text.length - particle.length);
     // Many short words just end like this: 파도 is a wave, not 파 + 도.
     if (particle == '도' && word.length == 1) continue;
-    final last = word.codeUnitAt(word.length - 1);
-    if (!_isBlock(last)) continue;
-    final hasEnd = (last - _firstBlock) % _ends.length != 0;
-    if (needsEnd == null || needsEnd == hasEnd) return word;
+    if (!_isBlock(word.codeUnitAt(word.length - 1))) continue;
+    if (needsEnd == null || needsEnd == endsInConsonant(word)) return word;
   }
   return null;
 }

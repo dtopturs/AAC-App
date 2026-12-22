@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import '../models/aac_models.dart';
 import '../models/settings.dart';
+import '../services/sentence.dart';
 import '../services/speech_service.dart';
 import '../services/talker.dart';
 import '../services/word_index.dart';
@@ -60,6 +61,7 @@ class PracticeController extends ChangeNotifier {
   /// The message the turtle is answering.
   List<AACButton>? _answer;
   VoiceChoice? _voice;
+  AppLanguage _voiceLanguage = AppLanguage.english;
   Timer? _quiet;
   Timer? _advance;
 
@@ -173,10 +175,12 @@ class PracticeController extends ChangeNotifier {
   }
 
   /// Finds a voice for the turtle in time for its first words.
-  Future<void> prepare() async => _voice = turtleVoice(
-    await talker.speech.voicesFor(AppLanguage.english),
-    _settings.voice,
-  );
+  Future<void> prepare() async {
+    final language = _settings.language;
+    final voices = await talker.speech.voicesFor(language);
+    _voice = turtleVoice(voices, _settings.voiceFor(language));
+    _voiceLanguage = language;
+  }
 
   /// Returns false if the boards have no words for this.
   bool start(ActivityKind? kind) {
@@ -185,6 +189,7 @@ class PracticeController extends ChangeNotifier {
       kind: kind,
       own: log.ownPrompts,
       recent: log.recent,
+      language: _settings.language,
     );
     if (session == null) return false;
     if (_session == null) {
@@ -236,7 +241,9 @@ class PracticeController extends ChangeNotifier {
 
   /// Returns whether it was heard to its end.
   Future<bool> _turtleSays(String text) async {
-    final result = await talker.sayText(text, as: _voice);
+    // A helper's question can be in the other language.
+    final fits = languageOf(text, _settings.language) == _voiceLanguage;
+    final result = await talker.sayText(text, as: fits ? _voice : null);
     if (result == SpeechResult.replaced || result == SpeechResult.failed) {
       return false;
     }
@@ -323,7 +330,7 @@ class PracticeController extends ChangeNotifier {
         _showsIdeas = true;
         _suggested = null;
         _mood = TurtleMood.thinking;
-        text = 'Here are some more ideas.';
+        text = _session!.texts.turtleMoreIdeas;
       case PracticeOutcome.keepLooking:
         _mood = TurtleMood.pointing;
         _showsIdeas = true;
@@ -424,13 +431,13 @@ class PracticeController extends ChangeNotifier {
       PracticeSession.maxHelp,
     );
     if (idea == null) {
-      return _explain('Say anything you like.', TurtleMood.resting);
+      return _explain(session.texts.turtleAnything, TurtleMood.resting);
     }
     if (session.help == PracticeSession.maxHelp) return choose(idea);
     if (!usesBoard) {
       _ideaPage = 0;
       _suggested = idea;
-      final word = _inline(idea);
+      final word = _inline(index.textOf(idea, session.language.code));
       return _explain(
         '${word[0].toUpperCase()}${word.substring(1)}?',
         TurtleMood.thinking,
@@ -438,12 +445,12 @@ class PracticeController extends ChangeNotifier {
     }
     _showsIdeas = true;
     if (session.help == 2) {
-      return _explain('Follow the ring.', TurtleMood.pointing);
+      return _explain(session.texts.turtleFollowRing, TurtleMood.pointing);
     }
     _explain(
       session.step.kind == ActivityKind.wordHunt
-          ? 'It looks like this.'
-          : 'Here are some ideas.',
+          ? session.texts.turtleLooksLike
+          : session.texts.turtleSomeIdeas,
       TurtleMood.thinking,
     );
   }
@@ -476,7 +483,7 @@ class PracticeController extends ChangeNotifier {
     final words = [
       for (final result in session.results)
         if (result.word case final button?)
-          PostcardWord(_wordsOf(result, button), button.picture),
+          PostcardWord(_wordsOf(session, result, button), button.picture),
     ];
     // Nothing was said that could go on a card.
     final postcard = words.isEmpty
@@ -491,8 +498,8 @@ class PracticeController extends ChangeNotifier {
     _save(log.add(session, postcard: postcard));
     _mood = TurtleMood.happy;
     final text = postcard == null
-        ? 'Thanks for coming with me!'
-        : 'Look, a postcard for you!';
+        ? session.texts.turtleThanksForComing
+        : session.texts.turtlePostcard;
     _show(text);
     onFinished();
     await talker.stop();
@@ -502,13 +509,20 @@ class PracticeController extends ChangeNotifier {
   }
 
   static String _title(PracticeSession session) =>
-      session.trip?.title ?? session.kind?.title ?? 'A good time together';
+      (session.trip?.title ?? session.kind?.title)?.of(session.language.code) ??
+      session.texts.postcardUntitled;
 
   /// A sentence they made is worth more than its last word.
-  static String _wordsOf(StepResult result, AACButton button) =>
-      result.step.kind == ActivityKind.makeIt
-      ? '${result.step.start} ${result.said}'
-      : button.label.en;
+  static String _wordsOf(
+    PracticeSession session,
+    StepResult result,
+    AACButton button,
+  ) {
+    final language = session.language.code;
+    return result.step.kind == ActivityKind.makeIt
+        ? '${session.index.textOf(result.step.start, language)} ${result.said}'
+        : button.label.of(language);
+  }
 
   void speakPostcard(Postcard card) => _turtleSays(card.spoken);
 

@@ -13,8 +13,9 @@ const _tree = PictureRef(PictureSource.arasaac, '3057');
 
 Widget _app(Widget child, {bool still = false}) => MediaQuery(
   data: MediaQueryData(disableAnimations: still),
-  child: Directionality(
-    textDirection: TextDirection.ltr,
+  child: Localizations(
+    locale: const Locale('en'),
+    delegates: const [DefaultWidgetsLocalizations.delegate],
     child: Center(child: child),
   ),
 );

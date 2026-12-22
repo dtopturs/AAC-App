@@ -10,11 +10,11 @@ class PracticePrompt {
   /// What the other person says back.
   final String reply;
 
-  const PracticePrompt(
-    this.text,
-    this.answers, {
-    this.reply = 'Thank you for telling me.',
-  });
+  const PracticePrompt(this.text, this.answers, {this.reply = usualReply});
+
+  /// Saved when the helper wrote none. It is shown in the app's language.
+  static const usualReply = 'Thank you for telling me.';
+  bool get hasUsualReply => reply == usualReply;
 
   factory PracticePrompt.fromJson(Map<String, dynamic> json) =>
       PracticePrompt(json['text'] as String, [

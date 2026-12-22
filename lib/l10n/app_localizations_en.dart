@@ -897,4 +897,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String skippedCount(int count) {
     return '$count skipped';
   }
+
+  @override
+  String get turtleHello => 'Hi! What should we do?';
+
+  @override
+  String get turtleSomeIdeas => 'Here are some ideas.';
+
+  @override
+  String get turtleMoreIdeas => 'Here are some more ideas.';
+
+  @override
+  String get turtleAnything => 'Say anything you like.';
+
+  @override
+  String get turtleLooksLike => 'It looks like this.';
+
+  @override
+  String get turtleFollowRing => 'Follow the ring.';
+
+  @override
+  String get turtleNowFollowRing => 'Now follow the ring.';
+
+  @override
+  String turtleHereIs(String word) {
+    return 'And here is $word.';
+  }
+
+  @override
+  String get turtleThankYou => 'Thank you for telling me.';
+
+  @override
+  String get turtleThanksForComing => 'Thanks for coming with me!';
+
+  @override
+  String get turtlePostcard => 'Look, a postcard for you!';
+
+  @override
+  String get postcardUntitled => 'A good time together';
+
+  @override
+  String get practiceMixed => 'A bit of everything';
 }

@@ -189,7 +189,10 @@ class PracticeLog extends ChangeNotifier {
         withHints,
         skipped,
         title:
-            session.trip?.title ?? session.kind?.title ?? 'A bit of everything',
+            (session.trip?.title ?? session.kind?.title)?.of(
+              session.language.code,
+            ) ??
+            session.texts.practiceMixed,
         words: said,
       ),
       ..._rounds.take(_maxRounds - 1),

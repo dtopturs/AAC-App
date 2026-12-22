@@ -1,7 +1,10 @@
 import '../models/settings.dart';
 
-/// American voices that differ clearly from Android's usual one.
-const _likely = ['en-us-x-iom-', 'en-us-x-tpd-', 'en-us-x-iol-'];
+/// American and Korean voices that differ from Android's usual one.
+const _likely = [
+  'en-us-x-iom-', 'en-us-x-tpd-', 'en-us-x-iol-', //
+  'ko-kr-x-koc-', 'ko-kr-x-kod-', 'ko-kr-x-kob-',
+];
 
 /// A voice for the turtle that isn't [persons], so it is clear who is talking.
 /// Null if there is no other voice that works without internet.

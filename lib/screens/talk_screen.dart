@@ -797,8 +797,9 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
         guide.button.label.of(settings.language.code),
       ),
       _Panel.board when _practice.isOn && !_practice.usesBoard =>
-        _practice.session!.step.place?.title ??
-            _practice.session!.step.kind.title,
+        (_practice.session!.step.place?.title ??
+                _practice.session!.step.kind.title)
+            .of(settings.language.code),
       _Panel.board => vocabulary.currentPage.name.of(settings.language.code),
     };
   }

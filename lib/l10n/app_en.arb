@@ -460,5 +460,25 @@
         "type": "int"
       }
     }
-  }
+  },
+  "turtleHello": "Hi! What should we do?",
+  "turtleSomeIdeas": "Here are some ideas.",
+  "turtleMoreIdeas": "Here are some more ideas.",
+  "turtleAnything": "Say anything you like.",
+  "turtleLooksLike": "It looks like this.",
+  "turtleFollowRing": "Follow the ring.",
+  "turtleNowFollowRing": "Now follow the ring.",
+  "turtleHereIs": "And here is {word}.",
+  "@turtleHereIs": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "turtleThankYou": "Thank you for telling me.",
+  "turtleThanksForComing": "Thanks for coming with me!",
+  "turtlePostcard": "Look, a postcard for you!",
+  "postcardUntitled": "A good time together",
+  "practiceMixed": "A bit of everything"
 }

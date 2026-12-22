@@ -10,7 +10,6 @@ import 'package:flutter_application_1/main.dart';
 import 'package:flutter_application_1/models/aac_models.dart';
 import 'package:flutter_application_1/models/settings.dart';
 import 'package:flutter_application_1/practice/activities.dart';
-import 'package:flutter_application_1/practice/postcard_view.dart';
 import 'package:flutter_application_1/practice/practice_log.dart';
 import 'package:flutter_application_1/practice/practice_views.dart';
 import 'package:flutter_application_1/services/vocabulary_format.dart';
@@ -31,17 +30,6 @@ final _englishWord = RegExp('[A-Za-z]{2,}');
 
 /// Latin letters that are fine on a Korean screen.
 const _allowedInKorean = {'English', 'ARASAAC', 'TV', 'DVD', 'DJ', 'PC', 'OK'};
-
-/// English until practice is translated. The speech bubble, postcards, idea
-/// cards and the words listed as practiced are also left out for now.
-final _translatedLater = {
-  for (final kind in ActivityKind.values) ...[
-    kind.title.toLowerCase(),
-    kind.detail.toLowerCase(),
-  ],
-  for (final place in Place.values) place.title.toLowerCase(),
-  'a good time together',
-};
 
 /// Called each time a screen is showing.
 typedef Visit = void Function(String screen, {bool typedText});
@@ -281,7 +269,10 @@ void main() {
     final practice = sideButton(Icons.school_rounded);
     await tapInPractice(tester, practice);
     visit('practice menu');
-    await tapInPractice(tester, find.text(ActivityKind.thisOrThat.title));
+    await tapInPractice(
+      tester,
+      find.text(ActivityKind.thisOrThat.title.of('ko')),
+    );
     visit('practice step');
     for (var i = 0; i < 3; i++) {
       await tapInPractice(tester, find.byType(IdeaCard).first);
@@ -294,7 +285,10 @@ void main() {
     await tapInPractice(tester, sideButton(Icons.home_rounded));
 
     await tapInPractice(tester, practice);
-    await tapInPractice(tester, find.text(ActivityKind.wordHunt.title));
+    await tapInPractice(
+      tester,
+      find.text(ActivityKind.wordHunt.title.of('ko')),
+    );
     for (var i = 1; i <= 3; i++) {
       await tapInPractice(
         tester,
@@ -308,7 +302,7 @@ void main() {
     await tapInPractice(tester, practice);
     visit('practice stopped');
     await tapInPractice(tester, practice);
-    await tapInPractice(tester, find.text(ActivityKind.dayOut.title));
+    await tapInPractice(tester, find.text(ActivityKind.dayOut.title.of('ko')));
     visit('day out');
     await tapInPractice(tester, practice);
 
@@ -354,7 +348,6 @@ void main() {
 
   bool isEnglish(String text) =>
       !_hangul.hasMatch(text) &&
-      !_translatedLater.contains(text.toLowerCase()) &&
       _englishWord
           .allMatches(text)
           .any((word) => !_allowedInKorean.contains(word[0]));
@@ -395,20 +388,9 @@ void main() {
     final english = <String, String>{};
     await walk(tester, (screen, {typedText = true}) {
       tester.takeException(); // Layout is checked by the next test.
-      final later = {
-        for (final bubble in tester.widgetList<PracticeBubble>(
-          find.byType(PracticeBubble),
-        ))
-          bubble.text,
-        for (final type in [IdeaCard, PostcardView, Chip])
-          for (final text in tester.widgetList<Text>(
-            find.descendant(of: find.byType(type), matching: find.byType(Text)),
-          ))
-            text.data,
-      };
       for (final text in textsOnScreen(tester, typedText: typedText)) {
         // 'wqqq' is what the walk itself types into search.
-        if (isEnglish(text) && text != 'wqqq' && !later.contains(text)) {
+        if (isEnglish(text) && text != 'wqqq') {
           english.putIfAbsent(text, () => screen);
         }
       }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../models/aac_models.dart';
 import '../widgets/app_colors.dart';
 import '../widgets/localized.dart';
 import '../widgets/picture_view.dart';
@@ -73,7 +74,7 @@ class _PracticePanelState extends State<PracticePanel> {
                   size: header.maxHeight,
                   mood: TurtleMood.waving,
                 ),
-                const Expanded(child: PracticeBubble('Hi! What should we do?')),
+                Expanded(child: PracticeBubble(context.l10n.turtleHello)),
                 if (hasPostcards)
                   SizedBox(
                     width: 150,
@@ -99,8 +100,8 @@ class _PracticePanelState extends State<PracticePanel> {
         final cards = [
           for (final kind in kinds)
             _MenuCard(
-              title: kind.title,
-              detail: kind.detail,
+              title: kind.title.on(context),
+              detail: kind.detail.on(context),
               onTap: () => widget.onStart(kind),
               picture: _picture(kind),
             ),
@@ -156,7 +157,11 @@ class _PracticePanelState extends State<PracticePanel> {
       ActivityKind.thisOrThat => ['pizza', 'sushi'],
       ActivityKind.dayOut => ['bus', 'cafe'],
       ActivityKind.wordHunt => ['look'],
-      ActivityKind.makeIt => ['I', 'want', 'music'],
+      // In the order of the language.
+      ActivityKind.makeIt =>
+        practice.settings.value.language == AppLanguage.korean
+            ? ['music', 'listen']
+            : ['I', 'want', 'music'],
       ActivityKind.question => ['ask'],
     };
     return Row(

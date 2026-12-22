@@ -245,6 +245,10 @@ class IdeaCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final buttons = index.wordsIn(idea);
+    final text = index.textOf(
+      idea,
+      Localizations.localeOf(context).languageCode,
+    );
     final picture = buttons.reversed
         .map((button) => button.picture)
         .nonNulls
@@ -256,7 +260,7 @@ class IdeaCard extends StatelessWidget {
       on: isSuggested,
       child: Semantics(
         button: true,
-        label: idea,
+        label: text,
         excludeSemantics: true,
         onTap: onTap,
         child: Material(
@@ -291,7 +295,7 @@ class IdeaCard extends StatelessWidget {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          idea,
+                          text,
                           style: TextStyle(
                             fontSize: (constraints.maxHeight * 0.17).clamp(
                               15.0,

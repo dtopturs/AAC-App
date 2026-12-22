@@ -264,5 +264,18 @@
   "recentPractice": "최근 연습",
   "onTheirOwn": "스스로 {count}번",
   "withHelp": "도움받아 {count}번",
-  "skippedCount": "건너뜀 {count}번"
+  "skippedCount": "건너뜀 {count}번",
+  "turtleHello": "안녕하세요! 우리 뭐 할까요?",
+  "turtleSomeIdeas": "이런 말은 어때요?",
+  "turtleMoreIdeas": "이런 것도 있어요.",
+  "turtleAnything": "하고 싶은 말을 해 보세요.",
+  "turtleLooksLike": "이렇게 생겼어요.",
+  "turtleFollowRing": "동그라미를 따라가 보세요.",
+  "turtleNowFollowRing": "이제 동그라미를 따라가 보세요.",
+  "turtleHereIs": "{word} 여기 있어요.",
+  "turtleThankYou": "말해 줘서 고마워요.",
+  "turtleThanksForComing": "같이 해 줘서 고마워요!",
+  "turtlePostcard": "여기요, 엽서가 왔어요!",
+  "postcardUntitled": "함께한 즐거운 시간",
+  "practiceMixed": "여러 가지"
 }

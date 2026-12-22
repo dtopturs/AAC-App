@@ -869,4 +869,45 @@ class AppLocalizationsKo extends AppLocalizations {
   String skippedCount(int count) {
     return '건너뜀 $count번';
   }
+
+  @override
+  String get turtleHello => '안녕하세요! 우리 뭐 할까요?';
+
+  @override
+  String get turtleSomeIdeas => '이런 말은 어때요?';
+
+  @override
+  String get turtleMoreIdeas => '이런 것도 있어요.';
+
+  @override
+  String get turtleAnything => '하고 싶은 말을 해 보세요.';
+
+  @override
+  String get turtleLooksLike => '이렇게 생겼어요.';
+
+  @override
+  String get turtleFollowRing => '동그라미를 따라가 보세요.';
+
+  @override
+  String get turtleNowFollowRing => '이제 동그라미를 따라가 보세요.';
+
+  @override
+  String turtleHereIs(String word) {
+    return '$word 여기 있어요.';
+  }
+
+  @override
+  String get turtleThankYou => '말해 줘서 고마워요.';
+
+  @override
+  String get turtleThanksForComing => '같이 해 줘서 고마워요!';
+
+  @override
+  String get turtlePostcard => '여기요, 엽서가 왔어요!';
+
+  @override
+  String get postcardUntitled => '함께한 즐거운 시간';
+
+  @override
+  String get practiceMixed => '여러 가지';
 }

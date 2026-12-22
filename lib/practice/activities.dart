@@ -1,29 +1,45 @@
+import '../models/aac_models.dart';
 import 'practice_prompts.dart';
 
 /// The ways to practice. Each works differently on screen.
 enum ActivityKind {
-  thisOrThat('This or that', 'Pick what you like'),
-  dayOut('Day out', 'Go somewhere together'),
-  wordHunt('Word hunt', 'Find words on the board'),
-  makeIt('Make it', 'Finish a sentence'),
-  question('Your questions', 'From your helper');
+  thisOrThat(
+    LocalizedText('This or that', ko: '둘 중 하나'),
+    LocalizedText('Pick what you like', ko: '마음에 드는 걸 골라요'),
+  ),
+  dayOut(
+    LocalizedText('Day out', ko: '나들이'),
+    LocalizedText('Go somewhere together', ko: '같이 나가요'),
+  ),
+  wordHunt(
+    LocalizedText('Word hunt', ko: '단어 찾기'),
+    LocalizedText('Find words on the board', ko: '판에서 단어를 찾아요'),
+  ),
+  makeIt(
+    LocalizedText('Make it', ko: '문장 만들기'),
+    LocalizedText('Finish a sentence', ko: '문장을 완성해요'),
+  ),
+  question(
+    LocalizedText('Your questions', ko: '직접 만든 질문'),
+    LocalizedText('From your helper', ko: '준비해 둔 질문이에요'),
+  );
 
-  final String title;
-  final String detail;
+  final LocalizedText title;
+  final LocalizedText detail;
 
   const ActivityKind(this.title, this.detail);
 }
 
 /// Where a day out goes.
 enum Place {
-  cafe('At the cafe'),
-  movie('At the movies'),
-  shop('Going shopping'),
-  bus('On the bus'),
-  doctor('At the doctor'),
-  party('At the party');
+  cafe(LocalizedText('At the cafe', ko: '카페에서')),
+  movie(LocalizedText('At the movies', ko: '영화관에서')),
+  shop(LocalizedText('Going shopping', ko: '쇼핑하기')),
+  bus(LocalizedText('On the bus', ko: '버스에서')),
+  doctor(LocalizedText('At the doctor', ko: '병원에서')),
+  party(LocalizedText('At the party', ko: '파티에서'));
 
-  final String title;
+  final LocalizedText title;
 
   const Place(this.title);
 }
@@ -81,15 +97,22 @@ class PracticeStep {
   String get usual => ideas.first;
 
   /// A helper's own question. Any answer is fine.
-  factory PracticeStep.own(PracticePrompt prompt) => PracticeStep(
-    id: 'own/${prompt.text}',
-    kind: ActivityKind.question,
-    say: prompt.text,
-    ideas: [for (final answer in prompt.answers) answer.join(' ')],
-    fits: prompt.reply,
-    other: prompt.reply,
-    no: prompt.reply,
-  );
+  /// [usualReply] is said if the helper wrote none.
+  factory PracticeStep.own(
+    PracticePrompt prompt, {
+    String usualReply = PracticePrompt.usualReply,
+  }) {
+    final reply = prompt.hasUsualReply ? usualReply : prompt.reply;
+    return PracticeStep(
+      id: 'own/${prompt.text}',
+      kind: ActivityKind.question,
+      say: prompt.text,
+      ideas: [for (final answer in prompt.answers) answer.join(' ')],
+      fits: reply,
+      other: reply,
+      no: reply,
+    );
+  }
 }
 
 /// Pairs to choose from. Neither is ever the right one.

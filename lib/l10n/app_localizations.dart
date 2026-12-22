@@ -1687,6 +1687,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} skipped'**
   String skippedCount(int count);
+
+  /// No description provided for @turtleHello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi! What should we do?'**
+  String get turtleHello;
+
+  /// No description provided for @turtleSomeIdeas.
+  ///
+  /// In en, this message translates to:
+  /// **'Here are some ideas.'**
+  String get turtleSomeIdeas;
+
+  /// No description provided for @turtleMoreIdeas.
+  ///
+  /// In en, this message translates to:
+  /// **'Here are some more ideas.'**
+  String get turtleMoreIdeas;
+
+  /// No description provided for @turtleAnything.
+  ///
+  /// In en, this message translates to:
+  /// **'Say anything you like.'**
+  String get turtleAnything;
+
+  /// No description provided for @turtleLooksLike.
+  ///
+  /// In en, this message translates to:
+  /// **'It looks like this.'**
+  String get turtleLooksLike;
+
+  /// No description provided for @turtleFollowRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the ring.'**
+  String get turtleFollowRing;
+
+  /// No description provided for @turtleNowFollowRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Now follow the ring.'**
+  String get turtleNowFollowRing;
+
+  /// No description provided for @turtleHereIs.
+  ///
+  /// In en, this message translates to:
+  /// **'And here is {word}.'**
+  String turtleHereIs(String word);
+
+  /// No description provided for @turtleThankYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for telling me.'**
+  String get turtleThankYou;
+
+  /// No description provided for @turtleThanksForComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for coming with me!'**
+  String get turtleThanksForComing;
+
+  /// No description provided for @turtlePostcard.
+  ///
+  /// In en, this message translates to:
+  /// **'Look, a postcard for you!'**
+  String get turtlePostcard;
+
+  /// No description provided for @postcardUntitled.
+  ///
+  /// In en, this message translates to:
+  /// **'A good time together'**
+  String get postcardUntitled;
+
+  /// No description provided for @practiceMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'A bit of everything'**
+  String get practiceMixed;
 }
 
 class _AppLocalizationsDelegate

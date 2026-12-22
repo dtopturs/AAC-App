@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../models/aac_models.dart';
 import '../widgets/app_colors.dart';
+import '../widgets/localized.dart';
 import '../widgets/picture_view.dart';
 import 'activities.dart';
 
@@ -31,7 +32,7 @@ class SceneView extends StatelessWidget {
   Widget build(BuildContext context) {
     final mayMove = moves && !MediaQuery.disableAnimationsOf(context);
     return Semantics(
-      label: place.title,
+      label: place.title.on(context),
       excludeSemantics: true,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(12),

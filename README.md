@@ -98,13 +98,13 @@ Backups hold personal information, so keep them somewhere private.
 ## Languages
 
 Settings, under Language, switches the whole app between English and Korean.
-What the practice turtle says is still only in English.
 
 | Text | Where it is |
 |---|---|
 | Menus, settings and messages | `lib/l10n/app_en.arb` and `app_ko.arb`, with the same names in both |
 | Words on the boards | The `korean` columns in `tool/*.csv` |
 | Ready-made phrases | `lib/models/korean_phrases.dart` |
+| Practice | `lib/practice/korean_activities.dart`, and the titles in `activities.dart` |
 
 After changing an `.arb` file, run `flutter gen-l10n`. In code, a text is
 `context.l10n.name`.
@@ -112,6 +112,10 @@ After changing an `.arb` file, run `flutter gen-l10n`. In code, a text is
 In Korean, the keyboard has Korean letters (`lib/services/hangul.dart` joins
 them into blocks), and a 한/영 key for English ones. Search also takes only the
 first letters: ㅎㅈㅅ finds 화장실.
+
+Practice recognizes answers by their button, so the ideas in an activity are
+always the English names. "Make it" has its own Korean sentences, because the
+verb comes last.
 
 Each button keeps both words, and one without a Korean word stays in English.
 Text with Korean letters is always said by a Korean voice. If the device has
