@@ -13,7 +13,7 @@ import '../state/settings_controller.dart';
 import '../state/vocabulary_controller.dart';
 import 'activities.dart';
 import 'practice_log.dart';
-import 'practice_rewards.dart';
+import 'postcard.dart';
 import 'practice_session.dart';
 import 'practice_sounds.dart';
 import 'turtle_view.dart';
@@ -50,7 +50,6 @@ class PracticeController extends ChangeNotifier {
   final VoidCallback onAsk;
 
   final _sounds = PracticeSounds();
-  final _random = Random();
 
   PracticeSession? _session;
 
@@ -80,7 +79,6 @@ class PracticeController extends ChangeNotifier {
   bool _showsIdeas = false;
   String? _suggested;
   Postcard? _postcard;
-  List<TurtleItem> _choices = const [];
 
   PracticeController({
     required this.vocabulary,
@@ -113,11 +111,8 @@ class PracticeController extends ChangeNotifier {
   /// The idea with a ring around it.
   String? get suggested => _suggested;
 
-  /// The card for the round that just finished.
+  /// The card for the round that just finished, if anything was said.
   Postcard? get postcard => _postcard;
-
-  /// What the turtle could wear next, until one is picked.
-  List<TurtleItem> get choices => _choices;
 
   /// Whether the step is answered on the board, and not with big pictures.
   bool get usesBoard => switch (_session?.step.kind) {
@@ -198,7 +193,6 @@ class PracticeController extends ChangeNotifier {
     }
     _session = session;
     _postcard = null;
-    _choices = const [];
     _ask();
     return true;
   }
@@ -479,32 +473,26 @@ class PracticeController extends ChangeNotifier {
   Future<void> _finish(PracticeSession session) async {
     final turn = _begin();
     message.clear();
-    final reward = _settings.reward;
-    final postcard = Postcard(
-      time: DateTime.now(),
-      title: _title(session),
-      place: session.trip,
-      words: [
-        for (final result in session.results)
-          if (result.word case final button?)
-            PostcardWord(_wordsOf(result, button), button.picture),
-      ],
-    );
-    if (reward == RewardKind.postcards) {
-      _postcard = postcard;
-    } else {
-      _choices = log.choices(_random);
-    }
-    _save(
-      log.add(
-        session,
-        postcard: reward == RewardKind.postcards ? postcard : null,
-      ),
-    );
+    final words = [
+      for (final result in session.results)
+        if (result.word case final button?)
+          PostcardWord(_wordsOf(result, button), button.picture),
+    ];
+    // Nothing was said that could go on a card.
+    final postcard = words.isEmpty
+        ? null
+        : Postcard(
+            time: DateTime.now(),
+            title: _title(session),
+            place: session.trip,
+            words: words,
+          );
+    _postcard = postcard;
+    _save(log.add(session, postcard: postcard));
     _mood = TurtleMood.happy;
-    final text = reward == RewardKind.postcards
-        ? 'Look, a postcard for you!'
-        : 'Pick one for me!';
+    final text = postcard == null
+        ? 'Thanks for coming with me!'
+        : 'Look, a postcard for you!';
     _show(text);
     onFinished();
     await talker.stop();
@@ -521,15 +509,6 @@ class PracticeController extends ChangeNotifier {
       result.step.kind == ActivityKind.makeIt
       ? '${result.step.start} ${result.said}'
       : button.label.en;
-
-  /// Puts on something the turtle was given.
-  void wear(TurtleItem item) {
-    _choices = const [];
-    _save(log.own(item));
-    _explain('${item.title}! How do I look?', TurtleMood.waving);
-  }
-
-  void changeClothes(TurtleItem item) => _save(log.toggle(item));
 
   void speakPostcard(Postcard card) => _turtleSays(card.spoken);
 
@@ -551,7 +530,6 @@ class PracticeController extends ChangeNotifier {
     _messageBefore = const [];
     _session = null;
     _postcard = null;
-    _choices = const [];
     notifyListeners();
   }
 

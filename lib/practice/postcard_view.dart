@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../widgets/app_colors.dart';
 import '../widgets/picture_view.dart';
 import 'activities.dart';
-import 'practice_rewards.dart';
+import 'postcard.dart';
 import 'turtle_view.dart';
 
 const _paper = Color(0xFFFDF9F0);

@@ -19,7 +19,7 @@ extra pictures.
   timers, points or wrong answers: any word moves things along. Choose between
   two things, spend a day out, hunt for words or finish a sentence. "Help me"
   shows ideas, then the way, then says it together. Every round ends with a
-  postcard or something for the turtle to wear. Helpers can add their own
+  postcard of what was said, kept in an album. Helpers can add their own
   questions, and make it calmer.
 - **Phrases and alert:** ready-made and saved messages, sorted into groups, and a
   loud chime to get attention.
@@ -78,7 +78,7 @@ starter words there, use **Settings → Reset all boards**.
 | `lib/models` | Plain data, and changes to boards |
 | `lib/services` | Storage, speech, search, prediction, media, backup |
 | `lib/state` | What the screens listen to |
-| `lib/practice` | The turtle, activities, scenes, rewards and progress |
+| `lib/practice` | The turtle, activities, scenes, postcards and progress |
 | `lib/screens`, `lib/widgets` | Everything visible |
 
 ## Privacy

@@ -4,16 +4,15 @@ import '../widgets/app_colors.dart';
 import '../widgets/picture_view.dart';
 import 'activities.dart';
 import 'confetti.dart';
-import 'dress_up_view.dart';
 import 'postcard_view.dart';
 import 'practice_controller.dart';
 import 'practice_log.dart';
-import 'practice_rewards.dart';
+import 'postcard.dart';
 import 'practice_views.dart';
 import 'turtle_view.dart';
 
-/// What is shown between rounds: the menu, the reward, and everything collected
-/// so far.
+/// What is shown between rounds: the menu, the postcard, and all postcards so
+/// far.
 class PracticePanel extends StatefulWidget {
   final PracticeController practice;
 
@@ -33,26 +32,24 @@ class PracticePanel extends StatefulWidget {
 }
 
 class _PracticePanelState extends State<PracticePanel> {
-  bool _showsCollection = false;
+  bool _showsAlbum = false;
 
   PracticeController get practice => widget.practice;
   PracticeLog get log => practice.log;
-  bool get _dressesUp => practice.settings.value.reward == RewardKind.dressUp;
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: log,
-      builder: (_, _) => _showsCollection
-          ? _collection()
+      builder: (_, _) => _showsAlbum
+          ? _album()
           : practice.isFinished
           ? _finished()
           : _menu(),
     );
   }
 
-  void _show({required bool collection}) =>
-      setState(() => _showsCollection = collection);
+  void _show({required bool album}) => setState(() => _showsAlbum = album);
 
   // ── The menu ──────────────────────────────────────────────────────────────
 
@@ -61,9 +58,7 @@ class _PracticePanelState extends State<PracticePanel> {
       for (final kind in ActivityKind.values)
         if (kind != ActivityKind.question || log.ownPrompts.isNotEmpty) kind,
     ];
-    final hasCollection = _dressesUp
-        ? log.owned.isNotEmpty
-        : log.postcards.isNotEmpty;
+    final hasPostcards = log.postcards.isNotEmpty;
     return LayoutBuilder(
       builder: (_, constraints) {
         final isWide = constraints.maxWidth >= 620;
@@ -78,15 +73,13 @@ class _PracticePanelState extends State<PracticePanel> {
                   mood: TurtleMood.waving,
                 ),
                 const Expanded(child: PracticeBubble('Hi! What should we do?')),
-                if (hasCollection)
+                if (hasPostcards)
                   SizedBox(
                     width: 150,
                     child: _PanelButton(
-                      _dressesUp
-                          ? Icons.checkroom_rounded
-                          : Icons.photo_library_rounded,
-                      _dressesUp ? 'Dress up' : 'Postcards',
-                      onTap: () => _show(collection: true),
+                      Icons.photo_library_rounded,
+                      'Postcards',
+                      onTap: () => _show(album: true),
                     ),
                   ),
               ],
@@ -178,11 +171,10 @@ class _PracticePanelState extends State<PracticePanel> {
     );
   }
 
-  // ── The reward ────────────────────────────────────────────────────────────
+  // ── The postcard ───────────────────────────────────────────────────────────
 
   Widget _finished() {
     final postcard = practice.postcard;
-    final choices = practice.choices;
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -205,11 +197,9 @@ class _PracticePanelState extends State<PracticePanel> {
                 onTap: () => widget.onStart(practice.session?.kind),
               ),
               _PanelButton(
-                _dressesUp
-                    ? Icons.checkroom_rounded
-                    : Icons.photo_library_rounded,
-                _dressesUp ? 'Dress up' : 'Postcards',
-                onTap: () => _show(collection: true),
+                Icons.photo_library_rounded,
+                'Postcards',
+                onTap: () => _show(album: true),
               ),
               _PanelButton(
                 Icons.chat_bubble_rounded,
@@ -224,20 +214,13 @@ class _PracticePanelState extends State<PracticePanel> {
                 Expanded(
                   child: postcard != null
                       ? _postcard(postcard, besideTurtle ? bubble : null)
-                      : choices.isEmpty
-                      ? LayoutBuilder(
+                      : LayoutBuilder(
                           builder: (_, box) => Center(
                             child: PracticeTurtle(
                               practice,
                               size: box.biggest.shortestSide,
                             ),
                           ),
-                        )
-                      : DressUpView(
-                          choices: choices,
-                          wearing: log.wearing,
-                          onChoose: practice.wear,
-                          moves: !practice.isCalm,
                         ),
                 ),
                 SizedBox(
@@ -292,42 +275,13 @@ class _PracticePanelState extends State<PracticePanel> {
     ],
   );
 
-  // ── Everything collected ──────────────────────────────────────────────────
+  // ── All postcards ───────────────────────────────────────────────────────
 
-  Widget _collection() {
-    if (!_dressesUp) {
-      return PostcardAlbum(
-        cards: log.postcards,
-        onSpeak: practice.speakPostcard,
-        onClose: () => _show(collection: false),
-      );
-    }
-    return Column(
-      spacing: 8,
-      children: [
-        Expanded(
-          child: DressUpView(
-            choices: [
-              for (final item in TurtleItem.values)
-                if (log.owned.contains(item)) item,
-            ],
-            wearing: log.wearing,
-            onChoose: practice.changeClothes,
-            moves: !practice.isCalm,
-          ),
-        ),
-        SizedBox(
-          height: 60,
-          width: 220,
-          child: _PanelButton(
-            Icons.arrow_back_rounded,
-            'Back',
-            onTap: () => _show(collection: false),
-          ),
-        ),
-      ],
-    );
-  }
+  Widget _album() => PostcardAlbum(
+    cards: log.postcards,
+    onSpeak: practice.speakPostcard,
+    onClose: () => _show(album: false),
+  );
 }
 
 /// One way to practice, shown as a picture.

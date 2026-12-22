@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../models/settings.dart';
-import '../practice/practice_rewards.dart';
 import '../services/speech_service.dart';
 import '../services/word_predictor.dart';
 import '../state/settings_controller.dart';
@@ -121,7 +120,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           'Less movement, no extra sounds, and it waits for '
                           'Next.',
                     ),
-                    _rewardPicker(),
                   ]),
                   const _Heading('Voice'),
                   _Section([
@@ -307,32 +305,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
               : 'Nothing was changed, because a copy of your boards could not '
                     'be kept. The device may be full.',
         ),
-      ),
-    );
-  }
-
-  Widget _rewardPicker() {
-    const names = {
-      RewardKind.postcards: 'Postcards',
-      RewardKind.dressUp: 'Dress up the turtle',
-    };
-    return ListTile(
-      title: const Text('Reward after a round'),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 8,
-        children: [
-          const Text('For trying both. Choose the one that feels better.'),
-          SegmentedButton<RewardKind>(
-            segments: [
-              for (final MapEntry(key: reward, value: name) in names.entries)
-                ButtonSegment(value: reward, label: Text(name)),
-            ],
-            selected: {_settings.reward},
-            onSelectionChanged: (reward) =>
-                _update(_settings.copyWith(reward: reward.single)),
-          ),
-        ],
       ),
     );
   }

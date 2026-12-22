@@ -1,11 +1,10 @@
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:flutter_application_1/models/aac_models.dart';
 import 'package:flutter_application_1/practice/activities.dart';
 import 'package:flutter_application_1/practice/practice_log.dart';
 import 'package:flutter_application_1/practice/practice_prompts.dart';
-import 'package:flutter_application_1/practice/practice_rewards.dart';
+import 'package:flutter_application_1/practice/postcard.dart';
 import 'package:flutter_application_1/practice/practice_session.dart';
 import 'package:flutter_application_1/services/json_store.dart';
 import 'package:flutter_application_1/services/word_index.dart';
@@ -146,40 +145,6 @@ void main() {
     expect(log.recent.where((id) => id == 'step170'), hasLength(1));
   });
 
-  test('the turtle wears one thing in each spot', () async {
-    final log = PracticeLog();
-    await log.toggle(TurtleItem.cap);
-    expect(log.wearing, isEmpty);
-    await log.own(TurtleItem.cap);
-    await log.own(TurtleItem.redScarf);
-    await log.own(TurtleItem.beanie);
-    expect(log.wearing, {TurtleItem.redScarf, TurtleItem.beanie});
-    await log.toggle(TurtleItem.cap);
-    expect(log.wearing, {TurtleItem.redScarf, TurtleItem.cap});
-    await log.toggle(TurtleItem.cap);
-    expect(log.wearing, {TurtleItem.redScarf});
-
-    final again = await reopen();
-    expect(again.owned, log.owned);
-    expect(again.wearing, log.wearing);
-  });
-
-  test('new things are offered first, from different spots', () async {
-    final log = PracticeLog();
-    for (var seed = 0; seed < 20; seed++) {
-      final choices = log.choices(Random(seed));
-      expect({for (final item in choices) item.spot}, hasLength(3));
-    }
-    for (final item in TurtleItem.values.skip(1)) {
-      await log.own(item);
-    }
-    final choices = log.choices(Random(1));
-    expect(choices.toSet(), hasLength(3));
-    expect(choices.first, TurtleItem.values.first);
-    await log.own(TurtleItem.values.first);
-    expect(log.choices(Random(1)).toSet(), hasLength(3));
-  });
-
   test('practice saved by the previous version loads fully', () async {
     await SharedPreferencesAsync().setString(
       'aac_practice',
@@ -209,8 +174,6 @@ void main() {
   test('unknown names are left out, and the rest is kept', () async {
     final log = PracticeLog();
     await log.replaceAll({
-      'owned': ['cap', 'jetpack'],
-      'wearing': ['jetpack', 'cap', 'beanie'],
       'postcards': [
         {
           'time': 0,
@@ -225,8 +188,6 @@ void main() {
         },
       ],
     });
-    expect(log.owned, {TurtleItem.cap});
-    expect(log.wearing, {TurtleItem.cap});
     expect(log.postcards.single.place, isNull);
     expect(log.postcards.single.words.single.text, 'tea');
   });
@@ -246,9 +207,7 @@ void main() {
     var changes = 0;
     log.addListener(() => changes++);
     await expectLater(log.add(round([said('tea')])), throwsStateError);
-    await expectLater(log.own(TurtleItem.cap), throwsStateError);
     expect(log.rounds, hasLength(1));
-    expect(log.wearing, {TurtleItem.cap});
-    expect(changes, 2);
+    expect(changes, 1);
   });
 }

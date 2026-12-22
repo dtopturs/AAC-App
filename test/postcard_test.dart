@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/models/aac_models.dart';
 import 'package:flutter_application_1/practice/activities.dart';
-import 'package:flutter_application_1/practice/dress_up_view.dart';
 import 'package:flutter_application_1/practice/postcard_view.dart';
-import 'package:flutter_application_1/practice/practice_rewards.dart';
+import 'package:flutter_application_1/practice/postcard.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _sizes = [
@@ -116,65 +115,5 @@ void main() {
       PostcardAlbum(cards: const [], onSpeak: (_) {}, onClose: () {}),
       () async => expect(find.text('Your postcards will be here.'), findsOne),
     );
-  });
-
-  testWidgets('every item can be reached and chosen', (tester) async {
-    for (final choices in [
-      const [TurtleItem.cap, TurtleItem.bowTie, TurtleItem.starShell],
-      TurtleItem.values,
-      const <TurtleItem>[],
-    ]) {
-      final chosen = <TurtleItem>[];
-      await onEveryScreen(
-        tester,
-        DressUpView(
-          choices: choices,
-          wearing: const {TurtleItem.cap},
-          onChoose: chosen.add,
-          moves: true,
-        ),
-        () async {
-          chosen.clear();
-          for (final item in choices) {
-            final card = labelled(item.title);
-            await tester.ensureVisible(card);
-            await tester.pump();
-            expect(tester.getSize(card).shortestSide, greaterThanOrEqualTo(64));
-            await tester.tap(card);
-          }
-          expect(chosen, choices);
-        },
-      );
-    }
-  });
-
-  testWidgets('putting something on makes the turtle jump, then it is still', (
-    tester,
-  ) async {
-    Future<void> show(Set<TurtleItem> wearing) => tester.pumpWidget(
-      MaterialApp(
-        home: DressUpView(
-          choices: TurtleItem.values,
-          wearing: wearing,
-          onChoose: (_) {},
-          moves: true,
-        ),
-      ),
-    );
-    await show(const {});
-    await tester.pump(const Duration(seconds: 1));
-    expect(tester.hasRunningAnimations, isFalse);
-    for (final wearing in const [
-      {TurtleItem.cap},
-      {TurtleItem.beanie},
-    ]) {
-      await show(wearing);
-      await tester.pump(const Duration(milliseconds: 100));
-      expect(tester.hasRunningAnimations, isTrue);
-      await tester.pump(const Duration(seconds: 2));
-      await tester.pump();
-      expect(tester.hasRunningAnimations, isFalse);
-    }
-    await tester.pumpWidget(const SizedBox());
   });
 }

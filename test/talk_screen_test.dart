@@ -8,10 +8,8 @@ import 'package:flutter_application_1/main.dart';
 import 'package:flutter_application_1/models/aac_models.dart';
 import 'package:flutter_application_1/models/phrase.dart';
 import 'package:flutter_application_1/models/settings.dart';
-import 'package:flutter_application_1/practice/dress_up_view.dart';
 import 'package:flutter_application_1/practice/postcard_view.dart';
 import 'package:flutter_application_1/practice/practice_log.dart';
-import 'package:flutter_application_1/practice/practice_rewards.dart';
 import 'package:flutter_application_1/practice/practice_views.dart';
 import 'package:flutter_application_1/practice/scene_view.dart';
 import 'package:flutter_application_1/screens/talk_screen.dart';
@@ -973,31 +971,6 @@ void main() {
     expect(practiceButton('Skip'), findsOneWidget);
   });
 
-  testWidgets('dressing up gives the turtle something to keep', (tester) async {
-    await openApp(
-      tester,
-      saved: full,
-      withSettings: const Settings(reward: RewardKind.dressUp),
-    );
-    await startPractice(tester);
-    for (var i = 0; i < 3; i++) {
-      await tester.tap(practiceButton('Skip'));
-      await wait(tester);
-    }
-    final choices = tester.widget<DressUpView>(find.byType(DressUpView));
-    expect(choices.choices, hasLength(3));
-    final title = choices.choices.first.title;
-    await tester.ensureVisible(find.text(title));
-    await wait(tester);
-    await tester.tap(find.text(title));
-    await wait(tester);
-    expect(practice.wearing, {choices.choices.first});
-    expect(practice.postcards, isEmpty);
-    await tester.tap(find.text('Again'));
-    await wait(tester);
-    expect(stage, findsOneWidget);
-  });
-
   testWidgets('a helper adds a question, and any answer is fine', (
     tester,
   ) async {
@@ -1140,6 +1113,8 @@ void main() {
         await wait(tester);
       }
       expect(find.text('Back to talking'), findsOneWidget);
+      // There is no blank postcard for saying nothing.
+      expect(practice.postcards, isEmpty);
       await tester.tap(barButton(way));
       await wait(tester);
       expect(
@@ -1155,8 +1130,8 @@ void main() {
   ) async {
     await openApp(tester, saved: full);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
-    for (final reward in RewardKind.values) {
-      await settings.update(Settings(reward: reward));
+    for (final showTurtle in [true, false]) {
+      await settings.update(Settings(showTurtle: showTurtle));
       for (final (size, scale) in const [
         (Size(1280, 800), 1.0),
         (Size(960, 600), 2.0),

@@ -1,11 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-
-import 'practice_rewards.dart';
-import 'turtle_outfit.dart';
 
 /// What the turtle is doing.
 enum TurtleMood { resting, happy, thinking, pointing, waving }
@@ -22,15 +18,11 @@ class TurtleView extends StatefulWidget {
   /// Whether it may move. It also keeps still if the device asks for that.
   final bool moves;
 
-  /// Its clothes, one for each spot.
-  final Set<TurtleItem> wearing;
-
   const TurtleView({
     super.key,
     this.mood = TurtleMood.resting,
     this.size = 160,
     this.moves = true,
-    this.wearing = const {},
   });
 
   @override
@@ -74,19 +66,7 @@ class _TurtleViewState extends State<TurtleView>
   int _turn = 0;
   bool? _moved;
 
-  /// Keeps its old clothes on until the new ones are ready.
-  LottieComposition? _turtle;
-
-  /// A copy, as the set it was given may be changed later.
-  var _wearing = const <TurtleItem>{};
-
   bool get _mayMove => widget.moves && !MediaQuery.disableAnimationsOf(context);
-
-  @override
-  void initState() {
-    super.initState();
-    _dress();
-  }
 
   @override
   void didChangeDependencies() {
@@ -97,7 +77,6 @@ class _TurtleViewState extends State<TurtleView>
   @override
   void didUpdateWidget(TurtleView old) {
     super.didUpdateWidget(old);
-    if (!setEquals(_wearing, widget.wearing)) _dress();
     if (old.mood != widget.mood || _moved != _mayMove) _show();
   }
 
@@ -107,24 +86,6 @@ class _TurtleViewState extends State<TurtleView>
     _pause?.cancel();
     _position.dispose();
     super.dispose();
-  }
-
-  Future<void> _dress() async {
-    final wearing = _wearing = {...widget.wearing};
-    final ready = loadedTurtle(wearing);
-    if (ready != null) {
-      _turtle = ready;
-      return;
-    }
-    LottieComposition? turtle;
-    try {
-      turtle = await loadTurtle(wearing);
-    } catch (_) {
-      // Practice works without the turtle, so nothing is shown instead.
-    }
-    if (mounted && identical(wearing, _wearing)) {
-      setState(() => _turtle = turtle);
-    }
   }
 
   Future<void> _show() async {
@@ -203,13 +164,13 @@ class _TurtleViewState extends State<TurtleView>
         child: Transform.flip(
           // The artists drew it looking to the left.
           flipX: true,
-          child: _turtle == null
-              ? null
-              : Lottie(
-                  composition: _turtle,
-                  controller: _position,
-                  options: LottieOptions(enableMergePaths: true),
-                ),
+          child: Lottie.asset(
+            'assets/turtle/turtle.json',
+            controller: _position,
+            options: LottieOptions(enableMergePaths: true),
+            // Practice works without the turtle too.
+            errorBuilder: (_, _, _) => const SizedBox(),
+          ),
         ),
       ),
     );

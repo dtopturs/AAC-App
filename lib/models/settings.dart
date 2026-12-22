@@ -3,8 +3,6 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 
-import '../practice/practice_rewards.dart';
-
 /// One of the device's voices.
 class VoiceChoice {
   final String name;
@@ -89,9 +87,6 @@ class Settings {
   /// for people who find a lot going on hard.
   final bool calmPractice;
 
-  /// Both kinds are offered, to find out which one feels better.
-  final RewardKind reward;
-
   /// Null means settings and editing open without one.
   final Passcode? passcode;
 
@@ -110,7 +105,6 @@ class Settings {
     this.passcode,
     this.showTurtle = true,
     this.calmPractice = false,
-    this.reward = RewardKind.postcards,
   });
 
   factory Settings.fromJson(Map<String, dynamic> json) {
@@ -136,7 +130,6 @@ class Settings {
       bigWords: json['bigWords'] as bool? ?? defaults.bigWords,
       showTurtle: json['showTurtle'] as bool? ?? defaults.showTurtle,
       calmPractice: json['calmPractice'] as bool? ?? defaults.calmPractice,
-      reward: RewardKind.values.asNameMap()[json['reward']] ?? defaults.reward,
       passcode: switch (json['passcode']) {
         {'salt': final String salt, 'hash': final String hash} => Passcode._(
           salt,
@@ -170,7 +163,6 @@ class Settings {
     'bigWords': bigWords,
     'showTurtle': showTurtle,
     'calmPractice': calmPractice,
-    'reward': reward.name,
     if (passcode != null)
       'passcode': {'salt': passcode!._salt, 'hash': passcode!._hash},
   };
@@ -190,7 +182,6 @@ class Settings {
     Passcode? Function()? passcode,
     bool? showTurtle,
     bool? calmPractice,
-    RewardKind? reward,
   }) {
     return Settings(
       voice: voice == null ? this.voice : voice(),
@@ -208,7 +199,6 @@ class Settings {
       passcode: passcode == null ? this.passcode : passcode(),
       showTurtle: showTurtle ?? this.showTurtle,
       calmPractice: calmPractice ?? this.calmPractice,
-      reward: reward ?? this.reward,
     );
   }
 }

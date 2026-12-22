@@ -10,12 +10,11 @@ import '../widgets/highlight.dart';
 import '../widgets/picture_view.dart';
 import 'activities.dart';
 import 'practice_controller.dart';
-import 'practice_rewards.dart';
 import 'scene_view.dart';
 import 'speech_bubble.dart';
 import 'turtle_view.dart';
 
-/// The turtle as it is set up: hidden, still or dressed.
+/// The turtle as it is set up: hidden, still or moving.
 class PracticeTurtle extends StatelessWidget {
   final PracticeController practice;
   final double size;
@@ -36,9 +35,6 @@ class PracticeTurtle extends StatelessWidget {
       mood: mood ?? practice.mood,
       size: size,
       moves: !practice.isCalm,
-      wearing: settings.reward == RewardKind.dressUp
-          ? practice.log.wearing
-          : const {},
     );
   }
 }

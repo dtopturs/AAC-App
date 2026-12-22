@@ -4,7 +4,6 @@ import 'dart:convert';
 import 'package:flutter_application_1/models/aac_models.dart';
 import 'package:flutter_application_1/models/phrase.dart';
 import 'package:flutter_application_1/models/settings.dart';
-import 'package:flutter_application_1/practice/practice_rewards.dart';
 import 'package:flutter_application_1/state/phrases_controller.dart';
 import 'package:flutter_application_1/state/settings_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,7 +32,6 @@ void main() {
       bigWords: true,
       showTurtle: false,
       calmPractice: true,
-      reward: RewardKind.dressUp,
     );
     final json = jsonEncode(changed.toJson());
     final loaded = Settings.fromJson(jsonDecode(json) as Map<String, dynamic>);
@@ -53,17 +51,12 @@ void main() {
   test('missing and impossible values fall back safely', () {
     expect(Settings.fromJson({}).toJson(), const Settings().toJson());
     expect(Settings.fromJson({'speed': 99}).speed, Settings.maxSpeed);
-    expect(
-      Settings.fromJson({'reward': 'medals'}).reward,
-      RewardKind.postcards,
-    );
   });
 
   test('practice starts lively, with the turtle and postcards', () {
     final settings = Settings.fromJson({});
     expect(settings.showTurtle, isTrue);
     expect(settings.calmPractice, isFalse);
-    expect(settings.reward, RewardKind.postcards);
   });
 
   test('the old robotic speed is replaced once, unless it is chosen', () {
