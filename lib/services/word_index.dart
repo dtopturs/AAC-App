@@ -15,9 +15,7 @@ class WordPlace {
   const WordPlace(this.button, this.pageIds, this.folders);
 
   /// What to press next on [pageId], or null if the way there is through Home.
-  /// [coreWordIds] are the buttons that can be pressed on any page.
-  String? nextStep(String pageId, {Set<String> coreWordIds = const {}}) {
-    if (coreWordIds.contains(button.id)) return button.id;
+  String? nextStep(String pageId) {
     final at = pageIds.indexOf(pageId);
     if (at < 0) return null;
     return at == pageIds.length - 1 ? button.id : folders[at].id;

@@ -72,16 +72,6 @@
     }
   },
   "changeThisButton": "Change this button",
-  "onlyCoreWord": "This is the only core word, so it has to stay.",
-  "coreWordsFull": "There is only room for {count} core words. Remove another one first.",
-  "@coreWordsFull": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "lastCoreWord": "This would remove the last core word. Make another button a core word first.",
   "moveTo": "Move \"{word}\" to",
   "@moveTo": {
     "placeholders": {
@@ -120,6 +110,25 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "foldersHidden": "You won't be able to open: {folders}",
+  "@foldersHidden": {
+    "placeholders": {
+      "folders": {
+        "type": "String"
+      }
+    }
+  },
+  "changesOutOfReach": "Your changes are saved, but the folder {folder} doesn't fit on the {page} page. Give {page} a bigger grid to get to them.",
+  "@changesOutOfReach": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      },
+      "page": {
+        "type": "String"
       }
     }
   },
@@ -170,8 +179,6 @@
   "sayDifferent": "Say something different in English (optional)",
   "sayDifferentHelp": "For example, \"Break\" could say \"I need a break, please.\"",
   "kindOfWord": "Kind of word",
-  "showInEveryFolder": "Show in every folder",
-  "showInEveryFolderDetail": "Adds it to the row of core words at the top of folders.",
   "color": "Color",
   "white": "White",
   "colorByKind": "By kind of word",
@@ -302,7 +309,6 @@
   "lookLight": "Light",
   "lookBlack": "Black",
   "biggerWords": "Bigger words on buttons",
-  "showCoreWords": "Show core words in every folder",
   "barOnRight": "Put the side bar on the right",
   "animateWords": "Animate picked words",
   "more": "More",

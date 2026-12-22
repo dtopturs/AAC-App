@@ -56,7 +56,7 @@ void main() {
 
     test('shows every button on its page', () {
       for (final page in starter.pages.values) {
-        expect(page.buttonsOutside(page.rows, page.columns), 0);
+        expect(page.buttonsOutside(page.rows, page.columns), isEmpty);
         expect(
           page.slots.expand((row) => row).nonNulls.toSet(),
           page.buttons.keys.toSet(),
@@ -149,52 +149,27 @@ void main() {
     expect(restoreMissingPages(starter, starter), same(starter));
   });
 
-  test('core words exist on the home page', () {
-    final starter = readVocabulary(readJson('assets/vocab/starter.json'));
-    expect(starter.frozenRow, hasLength(10));
-    for (final id in starter.frozenRow) {
-      expect(starter.homePage.buttons, contains(id));
-    }
-  });
-
-  test('boards saved by the last version get new pictures and core words', () {
+  test('boards saved by the last version get new pictures', () {
     final starter = readVocabulary(readJson('assets/vocab/starter.json'));
     AACButton find(Vocabulary boards, String id) =>
         boards.homePage.buttons[id]!;
     final home = starter.homePage;
-    final saved = starter
-        .withPage(
-          home.copyWith(
-            rows: 5,
-            buttons: {
-              ...home.buttons,
-              for (final id in ['home/yes', 'home/some'])
-                id: home.buttons[id]!.withPicture(
-                  const PictureRef(PictureSource.arasaac, 'not-included'),
-                ),
-            },
-          ),
-        )
-        .copyWith(frozenRow: []);
+    final saved = starter.withPage(
+      home.copyWith(
+        rows: 5,
+        buttons: {
+          ...home.buttons,
+          for (final id in ['home/yes', 'home/some'])
+            id: home.buttons[id]!.withPicture(
+              const PictureRef(PictureSource.arasaac, 'not-included'),
+            ),
+        },
+      ),
+    );
     final updated = updateSavedBoards(saved, starter);
     expect(find(updated, 'home/yes').picture!.id, '5583');
     expect(find(updated, 'home/some').picture, isNull);
     expect(updated.homePage.rows, 5);
-    expect(updated.frozenRow, starter.frozenRow);
-  });
-
-  test('boards from version 1 get core words by matching the word', () {
-    final starter = readVocabulary(readJson('assets/vocab/starter.json'));
-    final old = readVocabulary(readJson('test/fixtures/boards_v1.json'));
-    final updated = updateSavedBoards(old, starter);
-    final words = [
-      for (final id in updated.frozenRow)
-        updated.homePage.buttons[id]!.label.en,
-    ];
-    // That home page had no "I".
-    expect(words, [
-      'you', 'want', 'like', "don't", 'help', 'more', 'stop', 'yes', 'no', //
-    ]);
   });
 
   group('Korean', () {

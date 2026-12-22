@@ -271,17 +271,12 @@ class BoardPage {
     return buttons[slots[row][column]];
   }
 
-  /// How many buttons would not fit on a [rows] x [columns] grid.
-  int buttonsOutside(int rows, int columns) {
-    var count = 0;
-    for (var row = 0; row < slots.length; row++) {
-      for (var column = 0; column < slots[row].length; column++) {
-        final isOutside = row >= rows || column >= columns;
-        if (isOutside && buttonAt(row, column) != null) count++;
-      }
-    }
-    return count;
-  }
+  /// The buttons that would not fit on a [rows] x [columns] grid.
+  List<AACButton> buttonsOutside(int rows, int columns) => [
+    for (var row = 0; row < slots.length; row++)
+      for (var column = 0; column < slots[row].length; column++)
+        if (row >= rows || column >= columns) ?buttonAt(row, column),
+  ];
 }
 
 /// Everything a person can say with the app: all pages and folders.
@@ -290,15 +285,9 @@ class Vocabulary {
 
   final String homePageId;
 
-  /// Ids of the buttons that stay visible in every folder.
-  final List<String> frozenRow;
   final Map<String, BoardPage> pages;
 
-  const Vocabulary({
-    required this.homePageId,
-    this.frozenRow = const [],
-    required this.pages,
-  });
+  const Vocabulary({required this.homePageId, required this.pages});
 
   BoardPage get homePage => pages[homePageId]!;
 
@@ -314,28 +303,18 @@ class Vocabulary {
     if (!pages.containsKey(homePageId)) {
       throw const FormatException('The vocabulary has no home page');
     }
-    return Vocabulary(
-      homePageId: homePageId,
-      frozenRow: (json['frozenRow'] as List<dynamic>? ?? []).cast<String>(),
-      pages: pages,
-    );
+    return Vocabulary(homePageId: homePageId, pages: pages);
   }
 
   Map<String, dynamic> toJson() => {
     'version': version,
     'homePageId': homePageId,
-    'frozenRow': frozenRow,
     'pages': [for (final page in pages.values) page.toJson()],
   };
 
-  Vocabulary copyWith({
-    String? homePageId,
-    List<String>? frozenRow,
-    Map<String, BoardPage>? pages,
-  }) {
+  Vocabulary copyWith({String? homePageId, Map<String, BoardPage>? pages}) {
     return Vocabulary(
       homePageId: homePageId ?? this.homePageId,
-      frozenRow: frozenRow ?? this.frozenRow,
       pages: pages ?? this.pages,
     );
   }

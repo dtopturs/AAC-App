@@ -216,11 +216,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       (on) => _settings.copyWith(bigWords: on),
                     ),
                     _switch(
-                      context.l10n.showCoreWords,
-                      _settings.showCoreWords,
-                      (on) => _settings.copyWith(showCoreWords: on),
-                    ),
-                    _switch(
                       context.l10n.barOnRight,
                       _settings.barOnRight,
                       (on) => _settings.copyWith(barOnRight: on),

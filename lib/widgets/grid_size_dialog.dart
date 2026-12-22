@@ -24,7 +24,15 @@ class _GridSizeDialogState extends State<GridSizeDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final hidden = widget.page.buttonsOutside(rows, columns);
+    final outside = widget.page.buttonsOutside(rows, columns);
+    final hidden = outside.length;
+    final folders = [
+      for (final button in outside)
+        if (button.action == ButtonAction.openFolder) button.label.on(context),
+    ];
+    final hasFolders = widget.page.buttons.values.any(
+      (button) => button.action == ButtonAction.openFolder,
+    );
 
     return AlertDialog(
       scrollable: true,
@@ -64,6 +72,22 @@ class _GridSizeDialogState extends State<GridSizeDialog> {
                 ),
               ],
             ),
+            if (hasFolders) ...[
+              const SizedBox(height: 8),
+              Stack(
+                children: [
+                  // Invisible: always holds space for three lines.
+                  const ExcludeSemantics(child: Text('\n\n')),
+                  if (folders.isNotEmpty)
+                    Text(
+                      l10n.foldersHidden(folders.join(', ')),
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                ],
+              ),
+            ],
           ],
         ),
       ),

@@ -106,6 +106,9 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
   );
   bool _editing = false;
 
+  /// The boards as they were when editing began.
+  late Vocabulary _beforeEditing;
+
   VocabularyController get vocabulary => widget.vocabulary;
   MessageController get message => widget.message;
   Settings get settings => widget.settings.value;
@@ -530,6 +533,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
   void _startEditing() {
     Navigator.of(context).popUntil((route) => route.isFirst);
     if (_practice.session != null) _endPractice();
+    _beforeEditing = vocabulary.vocabulary;
     setState(() {
       _editing = true;
       _panel = _Panel.board;
@@ -537,7 +541,24 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     });
   }
 
-  void _stopEditing() => setState(() => _editing = false);
+  void _stopEditing() {
+    setState(() => _editing = false);
+    // Changes inside a folder that doesn't fit on the board look lost.
+    final boards = vocabulary.vocabulary;
+    for (final page in boards.pages.values) {
+      if (identical(page, _beforeEditing.pages[page.id])) continue;
+      final way = boards.folderInTheWay(page.id);
+      if (way == null) continue;
+      final code = settings.language.code;
+      _showNotice(
+        context.l10n.changesOutOfReach(
+          way.folder.label.of(code),
+          way.page.name.of(code),
+        ),
+      );
+      return;
+    }
+  }
 
   Future<void> _editGridSize() async {
     final page = vocabulary.currentPage;
@@ -583,40 +604,25 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
           label: const LocalizedText(''),
           wordType: WordType.noun,
         );
-    final coreWords = vocabulary.vocabulary.frozenRow;
-    final isCore = coreWords.contains(button.id);
     final edit = await Navigator.of(context).push(
       MaterialPageRoute<ButtonEdit>(
         builder: (_) => ButtonEditor(
           button: button,
           isNew: existing == null,
           onListen: (button) => _listen([button]),
-          isCoreWord: isCore,
-          coreWordLocked: isCore && coreWords.length == 1
-              ? context.l10n.onlyCoreWord
-              : !isCore && coreWords.length >= BoardEditing.maxCoreWords
-              ? context.l10n.coreWordsFull(BoardEditing.maxCoreWords)
-              : null,
         ),
       ),
     );
     if (!mounted) return;
     _clearOldNotices();
     switch (edit) {
-      case SaveButtonEdit(button: final saved, :final isCoreWord):
-        var boards = existing == null
+      case SaveButtonEdit(button: final saved):
+        final boards = existing == null
             ? _addButton(page, slot, saved)
             : vocabulary.vocabulary.changeButton(page.id, saved);
-        if (isCoreWord != isCore) {
-          boards = boards.setCoreWord(saved.id, isCoreWord);
-        }
         await _saving(vocabulary.change(boards));
       case DeleteButtonEdit():
         final boards = vocabulary.vocabulary.deleteButton(page.id, button.id);
-        if (boards.frozenRow.isEmpty && coreWords.isNotEmpty) {
-          _showNotice(context.l10n.lastCoreWord);
-          return;
-        }
         await _saving(vocabulary.change(boards));
       case MoveButtonEdit():
         await _moveToFolder(page, button);
@@ -635,7 +641,8 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     final inside = BoardPage(
       id: newId('page'),
       name: button.label,
-      rows: 7,
+      // The same size as the page it is on.
+      rows: page.rows,
       columns: page.columns,
       slots: const [],
       buttons: const {},
@@ -805,16 +812,8 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
   }
 
   /// The button to press next on the way to the word being looked for.
-  String? get _nextStep => (_guide ?? _practice.wayTo)?.nextStep(
-    vocabulary.currentPage.id,
-    coreWordIds: {for (final word in _shownCoreWords) word.id},
-  );
-
-  /// The home page already has these words in their own places.
-  List<AACButton> get _shownCoreWords =>
-      settings.showCoreWords && !vocabulary.isHome && !_editing
-      ? vocabulary.coreWords
-      : const [];
+  String? get _nextStep =>
+      (_guide ?? _practice.wayTo)?.nextStep(vocabulary.currentPage.id);
 
   Widget _sideBar() {
     final onBoard = _panel == _Panel.board;
@@ -857,7 +856,6 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
           : vocabulary,
       builder: (_, _) => BoardGrid(
         page: vocabulary.currentPage,
-        coreWords: _shownCoreWords,
         highlightId: _nextStep,
         onTap: _onButtonTapped,
         editor: _editing

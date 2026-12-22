@@ -46,20 +46,6 @@ class VocabularyController extends ChangeNotifier {
     return _index!;
   }
 
-  /// The words that stay visible in every folder.
-  List<AACButton> get coreWords {
-    final wanted = _vocabulary.frozenRow;
-    if (wanted.isEmpty) return const [];
-    final found = <String, AACButton>{};
-    for (final page in _vocabulary.pages.values) {
-      for (final id in wanted) {
-        final button = page.buttons[id];
-        if (button != null && !button.hidden) found[id] = button;
-      }
-    }
-    return [for (final id in wanted) ?found[id]];
-  }
-
   void openPage(String? pageId) {
     if (pageId == _currentPageId || !_vocabulary.pages.containsKey(pageId)) {
       return;

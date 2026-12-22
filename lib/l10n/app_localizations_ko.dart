@@ -164,18 +164,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get changeThisButton => '이 버튼 바꾸기';
 
   @override
-  String get onlyCoreWord => '하나뿐인 핵심 단어라서 그대로 두어야 합니다.';
-
-  @override
-  String coreWordsFull(int count) {
-    return '핵심 단어는 $count개까지만 넣을 수 있습니다. 먼저 다른 단어를 빼 주세요.';
-  }
-
-  @override
-  String get lastCoreWord =>
-      '이렇게 하면 핵심 단어가 하나도 남지 않습니다. 먼저 다른 버튼을 핵심 단어로 정해 주세요.';
-
-  @override
   String moveTo(String word) {
     return '“$word” 옮길 곳';
   }
@@ -201,6 +189,16 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String buttonsHidden(int count) {
     return '버튼 $count개가 보이지 않게 됩니다. 칸 수를 늘리면 다시 나타납니다.';
+  }
+
+  @override
+  String foldersHidden(String folders) {
+    return '열 수 없게 되는 폴더: $folders';
+  }
+
+  @override
+  String changesOutOfReach(String folder, String page) {
+    return '바꾼 내용은 저장되었지만 $folder 폴더가 $page 화면에 들어가지 않습니다. $page 화면의 칸 수를 늘리면 다시 나타납니다.';
   }
 
   @override
@@ -325,12 +323,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get kindOfWord => '단어 종류';
-
-  @override
-  String get showInEveryFolder => '모든 폴더에 표시';
-
-  @override
-  String get showInEveryFolderDetail => '폴더 맨 위의 핵심 단어 줄에 추가합니다.';
 
   @override
   String get color => '색';
@@ -623,9 +615,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get biggerWords => '버튼 글자 크게';
-
-  @override
-  String get showCoreWords => '모든 폴더에 핵심 단어 표시';
 
   @override
   String get barOnRight => '옆 메뉴를 오른쪽에 두기';

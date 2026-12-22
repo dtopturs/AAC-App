@@ -10,6 +10,11 @@ import 'package:flutter_application_1/services/vocabulary_format.dart';
 import 'package:flutter_application_1/services/word_index.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+/// Words that fit almost any answer.
+const _common = [
+  'I', 'you', 'want', 'like', "don't", 'help', 'more', 'stop', 'yes', 'no', //
+];
+
 void main() {
   final starter = readVocabulary(
     jsonDecode(File('assets/vocab/starter.json').readAsStringSync())
@@ -130,11 +135,11 @@ void main() {
       own,
     ].indexed) {
       // All the words take too long for every step, so each step has every
-      // third one, a different third from its neighbour's. The words on every
-      // page and in its own sentence start are always tried.
+      // third one, a different third from its neighbour's. The words
+      // said most and those in its own sentence start are always tried.
       final sample = {
         for (var at = i % 3; at < everyWord.length; at += 3) everyWord[at],
-        for (final id in starter.frozenRow) index.placeOf(id)!.button,
+        for (final word in _common) index.placeOfWord(word)!.button,
         ...index.wordsIn(step.start),
       };
       for (final button in sample) {

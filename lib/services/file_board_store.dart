@@ -127,7 +127,6 @@ class FileBoardStore implements BoardStore {
     await _writeJson(_index, {
       'version': Vocabulary.version,
       'homePageId': vocabulary.homePageId,
-      'frozenRow': vocabulary.frozenRow,
       'pageIds': vocabulary.pages.keys.toList(),
     });
     // Pages that gained a button go first. Stopping in the middle of moving one

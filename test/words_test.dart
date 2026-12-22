@@ -64,11 +64,6 @@ void main() {
       expect(bare, isEmpty);
     });
 
-    test('uses a core word where it already is', () {
-      final want = index.placeOfWord('want')!;
-      expect(want.nextStep('animals', coreWordIds: {'home/want'}), 'home/want');
-    });
-
     test('finds the nearest exact word first', () {
       final found = index.find('More');
       expect(found.first.button.id, 'home/more');

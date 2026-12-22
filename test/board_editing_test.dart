@@ -99,18 +99,14 @@ void main() {
     expect(changed.pages, isNot(contains('meals')));
   });
 
-  test('deleting a core word takes it out of every folder', () {
-    final changed = starter.deleteButton('home', 'home/want');
-    expect(changed.frozenRow, isNot(contains('home/want')));
-    expect(changed.frozenRow, hasLength(9));
-  });
-
-  test('core words inside a deleted folder are taken out too', () {
-    final kimchi = starter.pages['korean_food']!.buttons.keys.first;
-    final boards = starter.setCoreWord(kimchi, true);
-    expect(boards.frozenRow, hasLength(11));
-    final changed = boards.deleteButton('home', 'home/folder-food');
-    expect(changed.frozenRow, starter.frozenRow);
+  test('a folder outside the grid is in the way of everything inside it', () {
+    expect(starter.folderInTheWay('fruit'), isNull);
+    final small = starter.withPage(starter.homePage.copyWith(columns: 2));
+    final way = small.folderInTheWay('fruit')!;
+    expect(way.page.id, 'home');
+    expect(way.folder.label.en, 'Food');
+    expect(small.folderInTheWay('chat'), isNull);
+    expect(small.folderInTheWay('home'), isNull);
   });
 
   test('every change can be undone, and undo is saved', () async {

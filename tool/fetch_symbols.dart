@@ -21,13 +21,9 @@ const _wordLists = ['tool/starter_home.csv', 'tool/starter_words.csv'];
 const _columns = 10;
 const _rows = 8;
 
-/// Folders are one row shorter, to make room for the core words above them.
+/// Folders are one row shorter if their words fit, so buttons are larger.
 const _folderRows = 7;
 
-/// The core words that stay visible in every folder. All are on the home page.
-const _coreWords = [
-  'I', 'you', 'want', 'like', "don't", 'help', 'more', 'stop', 'yes', 'no', //
-];
 const _noPicture = '-';
 
 final _http = HttpClient()..maxConnectionsPerHost = 6;
@@ -209,7 +205,6 @@ Vocabulary _buildVocabulary(
 
   return Vocabulary(
     homePageId: 'home',
-    frozenRow: [for (final word in _coreWords) 'home/${_slug(word)}'],
     pages: {for (final page in pages) page['id']!: build(page)},
   );
 }

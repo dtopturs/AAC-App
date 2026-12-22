@@ -19,9 +19,8 @@ sealed class ButtonEdit {
 
 class SaveButtonEdit extends ButtonEdit {
   final AACButton button;
-  final bool isCoreWord;
 
-  const SaveButtonEdit(this.button, {required this.isCoreWord});
+  const SaveButtonEdit(this.button);
 }
 
 class DeleteButtonEdit extends ButtonEdit {
@@ -41,10 +40,6 @@ class ButtonEditor extends StatefulWidget {
   /// For a new button, an empty one with the id it should get.
   final AACButton button;
   final bool isNew;
-  final bool isCoreWord;
-
-  /// Why the core word switch can't be changed, or null if it can.
-  final String? coreWordLocked;
 
   /// Says the button as it would be saved now.
   final ValueChanged<AACButton> onListen;
@@ -53,8 +48,6 @@ class ButtonEditor extends StatefulWidget {
     super.key,
     required this.button,
     required this.isNew,
-    required this.isCoreWord,
-    this.coreWordLocked,
     required this.onListen,
   });
 
@@ -91,7 +84,6 @@ class _ButtonEditorState extends State<ButtonEditor> {
   late String? _audio = widget.button.audioFile;
   late bool _hidden = widget.button.hidden;
   late ButtonAction _action = widget.button.action;
-  late bool _core = widget.isCoreWord;
   bool _triedToSave = false;
   final GlobalKey<RecordingFieldState> _recording = GlobalKey();
 
@@ -120,7 +112,7 @@ class _ButtonEditorState extends State<ButtonEditor> {
     super.dispose();
   }
 
-  String _snapshot() => jsonEncode([_result().toJson(), _core]);
+  String _snapshot() => jsonEncode(_result().toJson());
 
   AACButton _result() {
     final speech = _speech.text.trim();
@@ -160,10 +152,7 @@ class _ButtonEditorState extends State<ButtonEditor> {
       setState(() => _triedToSave = true);
       return;
     }
-    Navigator.pop<ButtonEdit>(
-      context,
-      SaveButtonEdit(_result(), isCoreWord: _core && _isWord),
-    );
+    Navigator.pop<ButtonEdit>(context, SaveButtonEdit(_result()));
   }
 
   Future<void> _confirmLeave() async {
@@ -456,17 +445,6 @@ class _ButtonEditorState extends State<ButtonEditor> {
           ),
       ],
       onChanged: (type) => setState(() => _type = type!),
-    ),
-    const SizedBox(height: 12),
-    SwitchListTile(
-      title: Text(context.l10n.showInEveryFolder),
-      subtitle: Text(
-        widget.coreWordLocked ?? context.l10n.showInEveryFolderDetail,
-      ),
-      value: _core,
-      onChanged: widget.coreWordLocked == null
-          ? (on) => setState(() => _core = on)
-          : null,
     ),
   ];
 

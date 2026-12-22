@@ -23,8 +23,6 @@ class BoardGrid extends StatelessWidget {
 
   final BoardPage page;
 
-  /// Shown as an extra row above the page.
-  final List<AACButton> coreWords;
   final void Function(AACButton button, Rect position) onTap;
 
   /// The button to draw attention to, if any.
@@ -36,7 +34,6 @@ class BoardGrid extends StatelessWidget {
   const BoardGrid({
     super.key,
     required this.page,
-    this.coreWords = const [],
     required this.onTap,
     this.highlightId,
     this.editor,
@@ -46,8 +43,7 @@ class BoardGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final rowCount = page.rows + (coreWords.isEmpty ? 0 : 1);
-        final smallest = rowCount * (_minRowHeight + _spacing);
+        final smallest = page.rows * (_minRowHeight + _spacing);
         if (constraints.maxHeight >= smallest) return _grid();
         // On a phone the rows would be too small to see, so scroll instead.
         return SingleChildScrollView(
@@ -63,12 +59,6 @@ class BoardGrid extends StatelessWidget {
       child: Column(
         spacing: _spacing,
         children: [
-          if (coreWords.isNotEmpty) ...[
-            Expanded(
-              child: _row([for (final word in coreWords) _button(word)]),
-            ),
-            const SizedBox(height: 2),
-          ],
           for (var row = 0; row < page.rows; row++)
             Expanded(
               child: _row([

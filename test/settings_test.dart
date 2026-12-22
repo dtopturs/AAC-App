@@ -26,7 +26,6 @@ void main() {
       pitch: 0.9,
       speakEachWord: false,
       newMessageAfterSpeaking: true,
-      showCoreWords: false,
       animateWords: false,
       barOnRight: false,
       learnWords: false,

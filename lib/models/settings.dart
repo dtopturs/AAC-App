@@ -77,7 +77,6 @@ class Settings {
 
   /// Once a message has been spoken, the next word starts a new one.
   final bool newMessageAfterSpeaking;
-  final bool showCoreWords;
   final bool animateWords;
   final bool barOnRight;
 
@@ -104,7 +103,6 @@ class Settings {
     this.pitch = 1,
     this.speakEachWord = true,
     this.newMessageAfterSpeaking = false,
-    this.showCoreWords = true,
     this.animateWords = true,
     this.barOnRight = true,
     this.learnWords = true,
@@ -136,7 +134,6 @@ class Settings {
       newMessageAfterSpeaking:
           json['newMessageAfterSpeaking'] as bool? ??
           defaults.newMessageAfterSpeaking,
-      showCoreWords: json['showCoreWords'] as bool? ?? defaults.showCoreWords,
       animateWords: json['animateWords'] as bool? ?? defaults.animateWords,
       barOnRight: json['barOnRight'] as bool? ?? defaults.barOnRight,
       learnWords: json['learnWords'] as bool? ?? defaults.learnWords,
@@ -183,7 +180,6 @@ class Settings {
     'pitch': pitch,
     'speakEachWord': speakEachWord,
     'newMessageAfterSpeaking': newMessageAfterSpeaking,
-    'showCoreWords': showCoreWords,
     'animateWords': animateWords,
     'barOnRight': barOnRight,
     'learnWords': learnWords,
@@ -203,7 +199,6 @@ class Settings {
     double? pitch,
     bool? speakEachWord,
     bool? newMessageAfterSpeaking,
-    bool? showCoreWords,
     bool? animateWords,
     bool? barOnRight,
     bool? learnWords,
@@ -222,7 +217,6 @@ class Settings {
       speakEachWord: speakEachWord ?? this.speakEachWord,
       newMessageAfterSpeaking:
           newMessageAfterSpeaking ?? this.newMessageAfterSpeaking,
-      showCoreWords: showCoreWords ?? this.showCoreWords,
       animateWords: animateWords ?? this.animateWords,
       barOnRight: barOnRight ?? this.barOnRight,
       learnWords: learnWords ?? this.learnWords,

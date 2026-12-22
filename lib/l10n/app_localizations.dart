@@ -386,24 +386,6 @@ abstract class AppLocalizations {
   /// **'Change this button'**
   String get changeThisButton;
 
-  /// No description provided for @onlyCoreWord.
-  ///
-  /// In en, this message translates to:
-  /// **'This is the only core word, so it has to stay.'**
-  String get onlyCoreWord;
-
-  /// No description provided for @coreWordsFull.
-  ///
-  /// In en, this message translates to:
-  /// **'There is only room for {count} core words. Remove another one first.'**
-  String coreWordsFull(int count);
-
-  /// No description provided for @lastCoreWord.
-  ///
-  /// In en, this message translates to:
-  /// **'This would remove the last core word. Make another button a core word first.'**
-  String get lastCoreWord;
-
   /// No description provided for @moveTo.
   ///
   /// In en, this message translates to:
@@ -439,6 +421,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 button will be hidden.} other{{count} buttons will be hidden.}} Make the grid bigger to bring them back.'**
   String buttonsHidden(int count);
+
+  /// No description provided for @foldersHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t be able to open: {folders}'**
+  String foldersHidden(String folders);
+
+  /// No description provided for @changesOutOfReach.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes are saved, but the folder {folder} doesn\'t fit on the {page} page. Give {page} a bigger grid to get to them.'**
+  String changesOutOfReach(String folder, String page);
 
   /// No description provided for @allButtonsFit.
   ///
@@ -679,18 +673,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Kind of word'**
   String get kindOfWord;
-
-  /// No description provided for @showInEveryFolder.
-  ///
-  /// In en, this message translates to:
-  /// **'Show in every folder'**
-  String get showInEveryFolder;
-
-  /// No description provided for @showInEveryFolderDetail.
-  ///
-  /// In en, this message translates to:
-  /// **'Adds it to the row of core words at the top of folders.'**
-  String get showInEveryFolderDetail;
 
   /// No description provided for @color.
   ///
@@ -1249,12 +1231,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bigger words on buttons'**
   String get biggerWords;
-
-  /// No description provided for @showCoreWords.
-  ///
-  /// In en, this message translates to:
-  /// **'Show core words in every folder'**
-  String get showCoreWords;
 
   /// No description provided for @barOnRight.
   ///

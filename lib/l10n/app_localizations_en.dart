@@ -167,18 +167,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changeThisButton => 'Change this button';
 
   @override
-  String get onlyCoreWord => 'This is the only core word, so it has to stay.';
-
-  @override
-  String coreWordsFull(int count) {
-    return 'There is only room for $count core words. Remove another one first.';
-  }
-
-  @override
-  String get lastCoreWord =>
-      'This would remove the last core word. Make another button a core word first.';
-
-  @override
   String moveTo(String word) {
     return 'Move \"$word\" to';
   }
@@ -210,6 +198,16 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 button will be hidden.',
     );
     return '$_temp0 Make the grid bigger to bring them back.';
+  }
+
+  @override
+  String foldersHidden(String folders) {
+    return 'You won\'t be able to open: $folders';
+  }
+
+  @override
+  String changesOutOfReach(String folder, String page) {
+    return 'Your changes are saved, but the folder $folder doesn\'t fit on the $page page. Give $page a bigger grid to get to them.';
   }
 
   @override
@@ -337,13 +335,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kindOfWord => 'Kind of word';
-
-  @override
-  String get showInEveryFolder => 'Show in every folder';
-
-  @override
-  String get showInEveryFolderDetail =>
-      'Adds it to the row of core words at the top of folders.';
 
   @override
   String get color => 'Color';
@@ -642,9 +633,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get biggerWords => 'Bigger words on buttons';
-
-  @override
-  String get showCoreWords => 'Show core words in every folder';
 
   @override
   String get barOnRight => 'Put the side bar on the right';

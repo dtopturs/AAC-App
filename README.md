@@ -10,8 +10,7 @@ extra pictures.
 
 ## What it does
 
-- **Talk:** 1,610 words in 39 folders, color-coded by kind of word, with core
-  words that stay in place in every folder. Words can be spoken one by one or as
+- **Talk:** 1,610 words in 39 folders, color-coded by kind of word. Words can be spoken one by one or as
   a whole message.
 - **Type:** a large keyboard with suggestions that learn from use.
 - **Search:** finds a word and rings each button on the way to it.

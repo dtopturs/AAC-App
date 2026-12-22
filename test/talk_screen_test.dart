@@ -289,26 +289,6 @@ void main() {
     expect(find.widgetWithText(MessageBar, 'more'), findsOneWidget);
   });
 
-  testWidgets('core words stay in place in every folder, but not on home', (
-    tester,
-  ) async {
-    final home = starter.homePage;
-    final want = home.buttons.values.firstWhere((b) => b.label.en == 'want');
-    final boards = starter.copyWith(frozenRow: [want.id]);
-    await openApp(tester, saved: boards);
-    expect(gridButton('want'), findsOneWidget);
-    await tester.tap(gridButton('off'));
-    await tester.pumpAndSettle();
-    expect(gridButton('want'), findsOneWidget);
-    await tester.tap(gridButton('want'));
-    await tester.pumpAndSettle();
-    expect(find.widgetWithText(MessageBar, 'want'), findsOneWidget);
-
-    await settings.update(const Settings(showCoreWords: false));
-    await tester.pumpAndSettle();
-    expect(gridButton('want'), findsNothing);
-  });
-
   testWidgets('a phrase can be saved, spoken and deleted', (tester) async {
     await openApp(tester, withSettings: const Settings(speakEachWord: false));
     await tester.tap(gridButton('want'));
@@ -720,6 +700,97 @@ void main() {
     await tester.tap(find.text('Delete').last);
     await tester.pumpAndSettle();
     expect(store.saved!.pages, hasLength(starter.pages.length));
+  });
+
+  testWidgets('new folders start empty, as big as the page they are on', (
+    tester,
+  ) async {
+    await openApp(
+      tester,
+      saved: starter.withPage(
+        starter.homePage.copyWith(rows: 2, columns: 7, slots: [], buttons: {}),
+      ),
+    );
+    Future<void> addFolder(String name) async {
+      await tester.tap(find.bySemanticsLabel('Empty, row 1, column 1'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Folder'));
+      await tester.pumpAndSettle();
+      await tester.enterText(field('Folder name'), name);
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+    }
+
+    await startEditing(tester);
+    await addFolder('Church');
+    await tester.tap(find.text('CHURCH'));
+    await tester.pumpAndSettle();
+    final open = find.text('Open to edit inside');
+    await tester.scrollUntilVisible(
+      open,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(open);
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel(RegExp('^Empty, row')), findsNWidgets(14));
+    await addFolder('Songs');
+    final whileEditing = tester.getRect(find.text('SONGS'));
+
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(gridButtons, findsOneWidget);
+    expect(tester.getRect(find.text('SONGS')), whileEditing);
+
+    await tester.tap(barButton('Home'));
+    await tester.pumpAndSettle();
+    await tester.tap(gridButton('Church'));
+    await tester.pumpAndSettle();
+    await tester.tap(gridButton('Songs'));
+    await tester.pumpAndSettle();
+    expect(find.text('SONGS'), findsOneWidget);
+    expect(gridButtons, findsNothing);
+    for (final page in store.saved!.pages.values) {
+      if (page.id.startsWith('page-')) {
+        expect((page.rows, page.columns), (2, 7));
+      }
+    }
+  });
+
+  testWidgets('changes in a folder that does not fit are not lost silently', (
+    tester,
+  ) async {
+    final home = starter.homePage;
+    final folder = home.buttons.values.firstWhere((b) => b.label.en == 'off');
+    await openApp(tester);
+    await tester.tap(gridButton('off'));
+    await tester.pumpAndSettle();
+    await startEditing(tester);
+    // Leaves the folder's own button outside the home page's grid.
+    await tester.tap(find.text('Grid size'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Fewer rows'));
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    await tester.tap(barButton('Home'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Grid size'));
+    await tester.pumpAndSettle();
+    while (find
+        .textContaining("You won't be able to open")
+        .evaluate()
+        .isEmpty) {
+      await tester.tap(find.byTooltip('Fewer rows'));
+      await tester.pump();
+    }
+    expect(find.textContaining(folder.label.en), findsWidgets);
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Done'));
+    await tester.pump();
+    expect(find.textContaining('Your changes are saved, but'), findsOneWidget);
+    await tester.pumpAndSettle(const Duration(seconds: 10));
   });
 
   testWidgets('holding and dragging swaps two buttons', (tester) async {

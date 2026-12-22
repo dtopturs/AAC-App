@@ -8,9 +8,6 @@ typedef Slot = ({int row, int column});
 /// Changes to boards. Each returns a new vocabulary and leaves the old one as
 /// it was, which is what makes undo possible.
 extension BoardEditing on Vocabulary {
-  /// The most core words that fit in one row.
-  static const maxCoreWords = 12;
-
   /// Puts [button] at [slot], replacing what was there.
   Vocabulary putButton(String pageId, Slot slot, AACButton button) {
     final page = pages[pageId]!;
@@ -73,13 +70,11 @@ extension BoardEditing on Vocabulary {
   /// too.
   Vocabulary deleteButton(String pageId, String buttonId) {
     final changed = _withoutButton(pageId, buttonId);
-    final left = {
-      for (final id in changed.pagesWithin(homePageId)) id: changed.pages[id]!,
-    };
-    final buttons = {for (final page in left.values) ...page.buttons.keys};
     return changed.copyWith(
-      frozenRow: frozenRow.where(buttons.contains).toList(),
-      pages: left,
+      pages: {
+        for (final id in changed.pagesWithin(homePageId))
+          id: changed.pages[id]!,
+      },
     );
   }
 
@@ -96,14 +91,32 @@ extension BoardEditing on Vocabulary {
     );
   }
 
-  /// Adds or removes a button from the words shown in every folder.
-  Vocabulary setCoreWord(String buttonId, bool isCore) => copyWith(
-    frozenRow: [
-      for (final id in frozenRow)
-        if (id != buttonId) id,
-      if (isCore) buttonId,
-    ],
-  );
+  /// The folder that has to be opened to get to [pageId] but does not fit on the
+  /// grid of the page it is on. Null if nothing is in the way.
+  ({BoardPage page, AACButton folder})? folderInTheWay(String pageId) {
+    final seen = {homePageId};
+    final queue = [homePageId];
+    final cutOff = <({BoardPage page, AACButton folder})>[];
+    for (var i = 0; i < queue.length; i++) {
+      final page = pages[queue[i]]!;
+      final outside = page.buttonsOutside(page.rows, page.columns).toSet();
+      for (final button in page.buttons.values) {
+        final target = button.targetPageId;
+        if (button.action != ButtonAction.openFolder) continue;
+        if (!pages.containsKey(target)) continue;
+        if (outside.contains(button)) {
+          cutOff.add((page: page, folder: button));
+        } else if (seen.add(target!)) {
+          queue.add(target);
+        }
+      }
+    }
+    if (seen.contains(pageId)) return null;
+    for (final way in cutOff) {
+      if (pagesWithin(way.folder.targetPageId!).contains(pageId)) return way;
+    }
+    return null;
+  }
 
   /// [pageId] and every page that can be opened from it, nearest first.
   List<String> pagesWithin(String pageId) {
