@@ -2,7 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_application_1/models/aac_models.dart';
+import 'package:flutter_application_1/models/korean_phrases.dart';
+import 'package:flutter_application_1/models/phrase.dart';
+import 'package:flutter_application_1/models/starter_phrases.dart';
 import 'package:flutter_application_1/services/vocabulary_format.dart';
+import 'package:flutter_application_1/services/word_index.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Map<String, dynamic> readJson(String path) =>
@@ -191,6 +195,93 @@ void main() {
     expect(words, [
       'you', 'want', 'like', "don't", 'help', 'more', 'stop', 'yes', 'no', //
     ]);
+  });
+
+  group('Korean', () {
+    final starter = readVocabulary(readJson('assets/vocab/starter.json'));
+    final hangul = RegExp('[가-힣]');
+
+    AACButton buttonIn(Vocabulary boards, String id) =>
+        boards.pages[id.split('/').first]!.buttons[id]!;
+
+    /// [starter] as it was saved before it had any Korean.
+    Vocabulary withoutKorean() => starter.copyWith(
+      pages: {
+        for (final page in starter.pages.values)
+          page.id: page.copyWith(
+            name: LocalizedText(page.name.en),
+            buttons: {
+              for (final MapEntry(key: id, value: button)
+                  in page.buttons.entries)
+                id: AACButton.fromJson({
+                  ...button.toJson(),
+                  'label': {'en': button.label.en},
+                  if (button.speech != null)
+                    'speech': {'en': button.speech!.en},
+                }),
+            },
+          ),
+      },
+    );
+
+    test('every starter word, folder and phrase has some', () {
+      for (final page in starter.pages.values) {
+        expect(page.name.ko, matches(hangul), reason: page.id);
+        for (final button in page.buttons.values) {
+          expect(button.spoken.ko, matches(hangul), reason: button.id);
+          // Digits are written the same in both languages.
+          expect(
+            button.label.ko ?? button.label.en,
+            matches(RegExp('[가-힣0-9]')),
+            reason: button.id,
+          );
+        }
+      }
+      final phrases = starterPhrases(WordIndex(starter));
+      expect({
+        for (final phrase in phrases) phrase.textIn('en').toLowerCase(),
+      }, koreanPhrases.keys.toSet());
+    });
+
+    test('boards saved before it get the right word for each folder', () {
+      final updated = updateSavedBoards(withoutKorean(), starter);
+      expect(buttonIn(updated, 'fruit/orange').label.ko, '오렌지');
+      expect(buttonIn(updated, 'colors/orange').label.ko, '주황색');
+      expect(buttonIn(updated, 'numbers/7').spoken.of('ko'), '칠');
+      expect(updated.homePage.name.ko, '홈');
+      expect(jsonEncode(updated.toJson()), jsonEncode(starter.toJson()));
+    });
+
+    test('words someone changed or added are kept', () {
+      final old = withoutKorean();
+      AACButton change(AACButton button, String en, [String? ko]) =>
+          button.copyWith(label: LocalizedText(en, ko: ko));
+      final home = old.homePage;
+      final saved = old.withPage(
+        home.copyWith(
+          buttons: {
+            ...home.buttons,
+            'home/want': change(home.buttons['home/want']!, 'want', '원해요'),
+            'home/yes': change(home.buttons['home/yes']!, 'yep'),
+          },
+        ),
+      );
+      final updated = updateSavedBoards(saved, starter);
+      expect(buttonIn(updated, 'home/want').label.ko, '원해요');
+      expect(buttonIn(updated, 'home/yes').label.ko, isNull);
+      expect(buttonIn(updated, 'home/no').label.ko, '아니요');
+    });
+
+    test('a starter phrase is one whole sentence, others go word by word', () {
+      final index = WordIndex(starter);
+      final phrase = Phrase(index.wordsIn('I want to go home'));
+      expect(phrase.textIn('ko'), '집에 가고 싶어요');
+      expect(phrase.buttonsIn('ko').single.spoken.of('ko'), '집에 가고 싶어요');
+      expect(phrase.buttonsIn('en'), phrase.buttons);
+      final own = Phrase(index.wordsIn('water want'));
+      expect(own.textIn('ko'), '물 주세요');
+      expect(own.buttonsIn('ko'), own.buttons);
+    });
   });
 
   test('every button field survives saving', () {

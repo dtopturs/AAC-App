@@ -83,7 +83,10 @@ Vocabulary updateSavedBoards(
   bool Function(String id)? hasPicture,
 }) {
   final updated = restoreMissingPages(
-    replaceOldPictures(saved, starter, hasPicture: hasPicture),
+    addKorean(
+      replaceOldPictures(saved, starter, hasPicture: hasPicture),
+      starter,
+    ),
     starter,
   );
   // The last core word can't be removed, so none means the boards were saved
@@ -161,6 +164,51 @@ Vocabulary replaceOldPictures(
     },
   );
 }
+
+/// Gives the buttons and pages in [saved] the Korean words of [starter]. Words
+/// that already have Korean, or that [starter] doesn't have, stay as they are.
+Vocabulary addKorean(Vocabulary saved, Vocabulary starter) {
+  final translate = koreanFrom(starter);
+  return saved.copyWith(
+    pages: {
+      for (final page in saved.pages.values)
+        page.id: page.copyWith(
+          name: _withKorean(page.name, starter.pages[page.id]?.name),
+          buttons: {
+            for (final button in page.buttons.values)
+              button.id: translate(button),
+          },
+        ),
+    },
+  );
+}
+
+/// Adds Korean to a button from the same one in [starter], or else from one with
+/// the same word. The same one is best, as "orange" is a fruit and a color.
+AACButton Function(AACButton button) koreanFrom(Vocabulary starter) {
+  String key(AACButton button) =>
+      '${button.action.name} ${button.label.en.toLowerCase()}';
+  final byId = <String, AACButton>{};
+  final byWord = <String, AACButton>{};
+  for (final page in [starter.homePage, ...starter.pages.values]) {
+    for (final button in page.buttons.values) {
+      byId[button.id] = button;
+      byWord.putIfAbsent(key(button), () => button);
+    }
+  }
+  return (button) {
+    if (button.label.ko != null || button.speech?.ko != null) return button;
+    final same = byId[button.id];
+    final match = same != null && key(same) == key(button)
+        ? same
+        : byWord[key(button)];
+    if (match == null) return button;
+    return button.withKorean(match.label.ko, speech: match.speech?.ko);
+  };
+}
+
+LocalizedText _withKorean(LocalizedText text, LocalizedText? starter) =>
+    text.ko == null && text.en == starter?.en ? starter! : text;
 
 /// Puts back pages that folders in [saved] open but that are missing, such as
 /// ones that were damaged, when [starter] has them.

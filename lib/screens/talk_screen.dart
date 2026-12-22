@@ -281,7 +281,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
   }
 
   void _speakPhrase(Phrase phrase) {
-    message.replace(phrase.buttons);
+    message.replace(phrase.buttonsIn(settings.language.code));
     _speakMessage();
   }
 

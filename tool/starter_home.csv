@@ -1,61 +1,61 @@
-page,word,type,say,search,arasaac
-home,yes,social,,,5583
-home,who,question,,,9853
-home,all,adjective,,,5596
-home,don't,verb,,no,32366
-home,help,verb,,,32648
-home,turn,verb,,,6630
-home,open,verb,,,24825
-home,a,other,,,-
-home,here,preposition,,,5382
-home,different,adjective,,,4628
-home,all done,social,,finish,28429
-home,what,question,,,22620
-home,you,pronoun,,,6625
-home,do,verb,,,32751
-home,put,verb,,,6989
-home,get,verb,,,24208
-home,make,verb,,,11749
-home,the,other,,,-
-home,there,preposition,,,5375
-home,some,adjective,,,-
-home,something else,social,,other,17056
-home,when,question,,,32874
-home,it,pronoun,,,31670
-home,is,verb,,be,-
-home,stop,verb,,,7196
-home,go,verb,,,8142
-home,come,verb,,,32669
-home,to,other,,,7041
-home,out,preposition,,,5475
-home,not,adverb,,no,5526
-home,something's wrong,social,,problem,34639
-home,where,question,,,7764
-home,that,pronoun,,,7091
-home,can,verb,,,35949
-home,want,verb,,,5441
-home,drink,verb,,,6061
-home,eat,verb,,,6456
-home,at,other,,,-
-home,in,preposition,,,7034
-home,more,adjective,,,5508
-home,let's,social,,we,32306
-home,why,question,,,36719
-home,he,pronoun,,,6480
-home,will,verb,,,-
-home,look,verb,,,6564
-home,say,verb,,,9693
-home,play,verb,,,6537
-home,and,other,,,-
-home,on,preposition,,,7814
-home,same,adjective,,,4667
-home,no,social,,,39149
-home,how,question,,,22619
-home,she,pronoun,,,7028
-home,shall,verb,,will,-
-home,like,verb,,,7124
-home,feel,verb,,,30196
-home,now,adverb,,,32747
-home,for,other,,,7194
-home,off,preposition,,turn off,21365
-home,I,pronoun,,,6632
+page,word,type,say,search,arasaac,korean,korean_say
+home,yes,social,,,5583,네,
+home,who,question,,,9853,누구,
+home,all,adjective,,,5596,전부,
+home,don't,verb,,no,32366,하지 마세요,
+home,help,verb,,,32648,도와주세요,
+home,turn,verb,,,6630,돌려요,
+home,open,verb,,,24825,열어요,
+home,a,other,,,-,하나,
+home,here,preposition,,,5382,여기,
+home,different,adjective,,,4628,달라요,
+home,all done,social,,finish,28429,다 했어요,
+home,what,question,,,22620,뭐,
+home,you,pronoun,,,6625,당신,
+home,do,verb,,,32751,해요,
+home,put,verb,,,6989,놓아요,
+home,get,verb,,,24208,가져와요,
+home,make,verb,,,11749,만들어요,
+home,the,other,,,-,그,
+home,there,preposition,,,5375,저기,
+home,some,adjective,,,-,조금,
+home,something else,social,,other,17056,다른 거,
+home,when,question,,,32874,언제,
+home,it,pronoun,,,31670,그거,
+home,is,verb,,be,-,이에요,
+home,stop,verb,,,7196,그만,
+home,go,verb,,,8142,가요,
+home,come,verb,,,32669,와요,
+home,to,other,,,7041,으로,
+home,out,preposition,,,5475,밖으로,
+home,not,adverb,,no,5526,아니에요,
+home,something's wrong,social,,problem,34639,뭔가 이상해요,
+home,where,question,,,7764,어디,
+home,that,pronoun,,,7091,저거,
+home,can,verb,,,35949,할 수 있어요,
+home,want,verb,,,5441,주세요,
+home,drink,verb,,,6061,마셔요,
+home,eat,verb,,,6456,먹어요,
+home,at,other,,,-,에서,
+home,in,preposition,,,7034,안에,
+home,more,adjective,,,5508,더,
+home,let's,social,,we,32306,같이 해요,
+home,why,question,,,36719,왜,
+home,he,pronoun,,,6480,그 남자,
+home,will,verb,,,-,할 거예요,
+home,look,verb,,,6564,봐요,
+home,say,verb,,,9693,말해요,
+home,play,verb,,,6537,놀아요,
+home,and,other,,,-,그리고,
+home,on,preposition,,,7814,위에,
+home,same,adjective,,,4667,같아요,
+home,no,social,,,39149,아니요,
+home,how,question,,,22619,어떻게,
+home,she,pronoun,,,7028,그 여자,
+home,shall,verb,,will,-,할까요,
+home,like,verb,,,7124,좋아해요,
+home,feel,verb,,,30196,느껴요,
+home,now,adverb,,,32747,지금,
+home,for,other,,,7194,위해서,
+home,off,preposition,,turn off,21365,꺼요,
+home,I,pronoun,,,6632,저,

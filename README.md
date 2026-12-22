@@ -61,6 +61,11 @@ dart analyze && flutter test
 | `tool/starter_words.csv` | Words in every folder, in order |
 | `tool/starter_pages.csv` | The folders |
 
+The `korean` column is what a button shows in Korean, and `korean_say` is what it
+says if that differs. Ready-made phrases are in `lib/models/korean_phrases.dart`.
+The Korean is a draft: `docs/korean_review.xlsx` is the list for a Korean speaker
+to correct.
+
 Then rebuild the vocabulary. This downloads any new pictures and writes
 `build/picture_review.html`, a page for checking them by eye:
 

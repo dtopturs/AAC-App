@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter_application_1/models/aac_models.dart';
 import 'package:flutter_application_1/practice/activities.dart';
+import 'package:flutter_application_1/practice/postcard.dart';
 import 'package:flutter_application_1/practice/practice_log.dart';
 import 'package:flutter_application_1/practice/practice_prompts.dart';
-import 'package:flutter_application_1/practice/postcard.dart';
 import 'package:flutter_application_1/practice/practice_session.dart';
 import 'package:flutter_application_1/services/json_store.dart';
 import 'package:flutter_application_1/services/word_index.dart';

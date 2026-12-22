@@ -24,8 +24,12 @@ class PhrasesController extends ChangeNotifier {
   ];
 
   /// Reads the saved phrases. [starters] are used the first time, and added
-  /// once to phrases saved before there were any.
-  Future<void> load({List<Phrase> starters = const []}) async {
+  /// once to phrases saved before there were any. [update] brings their saved
+  /// buttons up to date.
+  Future<void> load({
+    List<Phrase> starters = const [],
+    AACButton Function(AACButton button)? update,
+  }) async {
     _phrases =
         await _store.load((json) {
           final isOld = json is List<dynamic>;
@@ -34,7 +38,8 @@ class PhrasesController extends ChangeNotifier {
               : (json as Map<String, dynamic>)['phrases'] as List<dynamic>;
           final saved = [
             for (final phrase in list)
-              Phrase.fromJson(phrase as Map<String, dynamic>),
+              Phrase.fromJson(phrase as Map<String, dynamic>)
+                  .mapButtons(update),
           ];
           final known = {for (final phrase in saved) _key(phrase.buttons)};
           return [

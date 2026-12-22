@@ -1,40 +1,40 @@
-id,name,parent,icon
-home,Home,,
-chat,Chat,home,6517
-people,People,home,people
-feelings,Feelings,home,emotions
-health,Health,home,doctor
-body,Body,health,body
-food,Food,home,food
-fruit,Fruit,food,fruit
-vegetables,Vegetables,food,vegetables
-meals,Meals,food,lunch
-korean_food,Korean food,food,39387
-snacks,Snacks & sweets,food,sweets
-drinks,Drinks,home,drink
-actions,Actions,home,run
-describe,Describe,home,big
-places,Places,home,building
-house,House,home,house
-kitchen,Kitchen,house,kitchen
-bathroom,Bathroom,house,bathroom
-bedroom,Bedroom,house,bedroom
-cleaning,Chores & tools,house,clean
-time,Time,home,clock
-clothes,Clothes,home,clothes
-activities,Activities,home,11653
-music_tv,Music & TV,activities,music
-games,Games,activities,game
-art,Art & crafts,activities,paint
-sports,Sports,home,football
-learning,School & work,home,school
-jobs,Jobs,learning,job
-shopping,Shopping & money,home,money
-travel,Travel,home,car
-animals,Animals,home,animals
-nature,Nature & weather,home,nature
-numbers,Numbers,learning,numbers
-colors,Colors & shapes,describe,colours
-technology,Technology,activities,computer
-holidays,Holidays & events,home,party
-safety,Safety & rights,health,danger
+id,name,parent,icon,korean
+home,Home,,,홈
+chat,Chat,home,6517,대화
+people,People,home,people,사람
+feelings,Feelings,home,emotions,기분
+health,Health,home,doctor,건강
+body,Body,health,body,몸
+food,Food,home,food,음식
+fruit,Fruit,food,fruit,과일
+vegetables,Vegetables,food,vegetables,채소
+meals,Meals,food,lunch,식사
+korean_food,Korean food,food,39387,한국 음식
+snacks,Snacks & sweets,food,sweets,간식
+drinks,Drinks,home,drink,음료
+actions,Actions,home,run,행동
+describe,Describe,home,big,설명하는 말
+places,Places,home,building,장소
+house,House,home,house,집
+kitchen,Kitchen,house,kitchen,부엌
+bathroom,Bathroom,house,bathroom,욕실
+bedroom,Bedroom,house,bedroom,침실
+cleaning,Chores & tools,house,clean,청소와 도구
+time,Time,home,clock,시간
+clothes,Clothes,home,clothes,옷
+activities,Activities,home,11653,활동
+music_tv,Music & TV,activities,music,음악과 TV
+games,Games,activities,game,게임
+art,Art & crafts,activities,paint,미술과 만들기
+sports,Sports,home,football,운동
+learning,School & work,home,school,학교와 직장
+jobs,Jobs,learning,job,직업
+shopping,Shopping & money,home,money,쇼핑과 돈
+travel,Travel,home,car,교통
+animals,Animals,home,animals,동물
+nature,Nature & weather,home,nature,자연과 날씨
+numbers,Numbers,learning,numbers,숫자
+colors,Colors & shapes,describe,colours,색과 모양
+technology,Technology,activities,computer,전자 기기
+holidays,Holidays & events,home,party,명절과 행사
+safety,Safety & rights,health,danger,안전과 권리

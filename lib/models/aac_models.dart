@@ -123,6 +123,12 @@ class AACButton {
       ? label
       : LocalizedText(speech!.en, ko: speech!.ko ?? label.ko);
 
+  /// A copy that shows [label] in Korean, and says [speech] if that differs.
+  AACButton withKorean(String? label, {String? speech}) => copyWith(
+    label: LocalizedText(this.label.en, ko: label),
+    speech: speech == null ? this.speech : LocalizedText(spoken.en, ko: speech),
+  );
+
   /// A copy with [picture], which unlike in [copyWith] may be null for none.
   AACButton withPicture(PictureRef? picture) => AACButton(
     id: id,

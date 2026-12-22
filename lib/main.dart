@@ -43,9 +43,16 @@ Future<void> main() async {
   final phrases = PhrasesController();
   final predictor = WordPredictor();
   final practice = PracticeLog();
+  final translate = koreanFrom(starter);
   await Future.wait([
     settings.load(),
-    phrases.load(starters: starterPhrases(WordIndex(saved ?? starter))),
+    phrases.load(
+      starters: [
+        for (final phrase in starterPhrases(WordIndex(saved ?? starter)))
+          phrase.mapButtons(translate),
+      ],
+      update: translate,
+    ),
     predictor.load(),
     practice.load(),
   ]);

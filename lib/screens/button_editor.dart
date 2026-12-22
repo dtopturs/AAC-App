@@ -123,12 +123,15 @@ class _ButtonEditorState extends State<ButtonEditor> {
     final speech = _speech.text.trim();
     final korean = _korean.text.trim();
     final old = widget.button;
+    // A changed Korean word is said as it is written.
+    final koreanSpeech = korean == (old.label.ko ?? '') ? old.speech?.ko : null;
+    final hasSpeech = speech.isNotEmpty && speech != _word;
     return AACButton(
       id: old.id,
       label: LocalizedText(_word, ko: korean.isEmpty ? null : korean),
-      speech: !_isWord || speech.isEmpty || speech == _word
-          ? null
-          : LocalizedText(speech, ko: old.speech?.ko),
+      speech: _isWord && (hasSpeech || koreanSpeech != null)
+          ? LocalizedText(hasSpeech ? speech : _word, ko: koreanSpeech)
+          : null,
       picture: _picture,
       wordType: _type,
       color: _color,

@@ -1,0 +1,31 @@
+/// The starter phrases as whole Korean sentences, by their English in lower
+/// case. Korean puts words in another order and joins endings to them, so
+/// translating the pictures one by one would not make a sentence.
+const koreanPhrases = {
+  'i need help': '도와주세요',
+  'i need a break': '좀 쉬고 싶어요',
+  'i need the bathroom': '화장실 가고 싶어요',
+  'please wait': '기다려 주세요',
+  'it hurts': '아파요',
+  'i feel sick': '몸이 안 좋아요',
+  'please call my family': '우리 가족에게 전화해 주세요',
+  "i don't understand": '이해가 안 돼요',
+  'please say that again': '다시 말해 주세요',
+  'yes please': '네, 주세요',
+  'no thank you': '아니요, 괜찮아요',
+  'i am hungry': '배고파요',
+  'i am thirsty': '목말라요',
+  'i am tired': '피곤해요',
+  'i want to go home': '집에 가고 싶어요',
+  'what are we doing today': '오늘 우리 뭐 해요?',
+  'i want something else': '다른 거 하고 싶어요',
+  'i am finished': '다 했어요',
+  'hello': '안녕하세요',
+  'nice to meet you': '만나서 반가워요',
+  'how are you': '어떻게 지내세요?',
+  'i am good': '잘 지내요',
+  'i use this to talk': '저는 이걸로 말해요',
+  'please give me time to answer': '대답할 시간을 주세요',
+  'thank you': '감사합니다',
+  'goodbye': '안녕히 가세요',
+};

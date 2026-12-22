@@ -161,7 +161,7 @@ Vocabulary _buildVocabulary(
         if (child['parent'] == id)
           AACButton(
             id: '$id/folder-${child['id']}',
-            label: LocalizedText(child['name']!),
+            label: LocalizedText(child['name']!, ko: _korean(child)),
             picture: picture(child),
             action: ButtonAction.openFolder,
             targetPageId: child['id'],
@@ -172,8 +172,8 @@ Vocabulary _buildVocabulary(
         if (row['page'] == id)
           AACButton(
             id: '$id/${_slug(row['word']!)}',
-            label: LocalizedText(row['word']!),
-            speech: row['say']!.isEmpty ? null : LocalizedText(row['say']!),
+            label: LocalizedText(row['word']!, ko: _korean(row)),
+            speech: _speech(row),
             picture: picture(row),
             wordType: WordType.values.byName(row['type']!),
           ),
@@ -193,7 +193,7 @@ Vocabulary _buildVocabulary(
     final fitsInFolder = buttons.length <= _folderRows * _columns;
     return BoardPage(
       id: id,
-      name: LocalizedText(page['name']!),
+      name: LocalizedText(page['name']!, ko: _korean(page)),
       rows: id != 'home' && fitsInFolder ? _folderRows : _rows,
       columns: _columns,
       slots: [
@@ -212,6 +212,21 @@ Vocabulary _buildVocabulary(
     frozenRow: [for (final word in _coreWords) 'home/${_slug(word)}'],
     pages: {for (final page in pages) page['id']!: build(page)},
   );
+}
+
+String? _korean(Map<String, String> row) =>
+    row['korean']!.isEmpty ? null : row['korean'];
+
+/// What a button says, if either language differs from its label.
+LocalizedText? _speech(Map<String, String> row) {
+  final english = row['say']!;
+  final korean = row['korean_say']!;
+  return english.isEmpty && korean.isEmpty
+      ? null
+      : LocalizedText(
+          english.isEmpty ? row['word']! : english,
+          ko: korean.isEmpty ? null : korean,
+        );
 }
 
 String _slug(String word) => word

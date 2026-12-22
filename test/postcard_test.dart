@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/models/aac_models.dart';
 import 'package:flutter_application_1/practice/activities.dart';
-import 'package:flutter_application_1/practice/postcard_view.dart';
 import 'package:flutter_application_1/practice/postcard.dart';
+import 'package:flutter_application_1/practice/postcard_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _sizes = [

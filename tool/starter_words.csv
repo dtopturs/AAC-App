@@ -1,1551 +1,1551 @@
-page,word,type,say,search,arasaac
-chat,Good morning,social,,morning,25704
-chat,Good afternoon,social,,afternoon,7268
-chat,Good evening,social,,evening,38567
-chat,See you later,social,,goodbye,6028
-chat,Good night,social,,night,7181
-chat,How are you?,social,,hello,6522
-chat,I'm fine,social,,happy,35533
-chat,Not so good,social,,sad,35545
-chat,Thank you,social,,thanks,8129
-chat,You're welcome,social,,thanks,8129
-chat,Excuse me,social,,sorry,11625
-chat,I don't know,social,,know,16885
-chat,I understand,social,,understand,11697
-chat,I don't understand,social,,understand,7180
-chat,"Wait, I'm not finished",social,,wait,16697
-chat,Not what I meant,social,That's not what I meant.,no,5526
-chat,Ask me yes or no,social,Please ask me yes or no.,question,7217
-chat,I use this to talk,social,,communicate,27685
-chat,Please be patient,social,,wait,16697
-chat,Please say it again,social,,repeat,37163
-chat,Please go slower,social,,slow,4676
-chat,I need more time,social,,time,28599
-chat,Can you help me?,social,,help,32648
-chat,Please come here,social,,come,13356
-chat,Nice to meet you,social,,meet again,39520
-chat,What's your name?,social,,name,27357
-chat,I agree,social,,agree,37861
-chat,I disagree,social,,disagree with,16002
-chat,I think so,social,,think,8661
-chat,That's funny,social,,laugh,13354
-chat,That's great,social,,happy,35533
-chat,That's too bad,social,,sad,35545
-chat,I like it,social,,like,7124
-chat,I don't like it,social,,dislike,7179
-chat,I love you,social,,love,6600
-chat,I miss you,social,,miss,36909
-chat,Happy birthday,social,,birthday,37363
-chat,Let's go,social,,go,8142
-chat,Let's talk,social,,talk,6517
-chat,Tell me more,social,,talk,6517
-chat,What's up?,social,,hello,6522
-chat,What happened?,social,,question,7217
-chat,How was your day?,social,,day,26799
-chat,What do you think?,social,,think,8661
-chat,I have a question,social,,question,7217
-chat,I have an idea,social,,have an idea,6019
-chat,I'm listening,social,,listen,6572
-chat,Look at this,social,,look,6564
-chat,Never mind,social,,no,5526
-chat,Of course,social,,yes,5584
-chat,I'll be right back,social,,return,6630
-chat,Call me,social,,telephone,26479
-chat,Text me,social,,send a whatsapp message,37867
-chat,Have a nice day,social,,day,26799
-chat,Take care,social,,care,-
-chat,Me too,social,,also,-
-chat,I'm busy,social,,busy,-
-chat,I'm ready,social,,ready,17000
-chat,"Be quiet, please",social,,quiet,38050
-chat,Can I tell you?,social,Can I tell you something?,talk,6517
-chat,Hello,social,,,6009
-chat,Goodbye,social,,,5896
-chat,Please,social,,,8194
-chat,Sorry,social,,,38361
-chat,Maybe,social,,,11696
-chat,I'm not sure,social,,,11696
-chat,I changed my mind,social,,,11199
-chat,I made a mistake,social,,,-
-chat,This one,other,This one.,,7095
-chat,That one,other,That one.,,6906
-chat,"Yes, you can",social,,,5584
-chat,"No, you can't",social,,,5526
-chat,I can't hear you,social,,,5912
-chat,I can't see well,social,,,3329
-people,I,pronoun,,,6632
-people,me,pronoun,,,6632
-people,my,pronoun,,,12264
-people,mine,pronoun,,,12266
-people,you,pronoun,,,6625
-people,your,pronoun,,,12281
-people,yours,pronoun,,,12281
-people,we,pronoun,,,7183
-people,us,pronoun,,,7185
-people,our,pronoun,,,12268
-people,they,pronoun,,,7032
-people,them,pronoun,,,7032
-people,their,pronoun,,,-
-people,he,pronoun,,,6480
-people,his,pronoun,,,12272
-people,she,pronoun,,,7028
-people,her,pronoun,,,12272
-people,myself,pronoun,,,-
-people,someone,pronoun,,,37779
-people,everyone,pronoun,,,36081
-people,nobody,pronoun,,,11314
-people,mom,noun,,mother,31148
-people,dad,noun,,father,2497
-people,parents,noun,,,35059
-people,sister,noun,,,2422
-people,brother,noun,,,2423
-people,grandmother,noun,,,23710
-people,grandfather,noun,,,23718
-people,aunt,noun,,,30271
-people,uncle,noun,,,30255
-people,cousin,noun,,,30340
-people,son,noun,,,9887
-people,daughter,noun,,,9885
-people,wife,noun,,,8110
-people,husband,noun,,,8111
-people,partner,noun,,,10344
-people,boyfriend,noun,,,38939
-people,girlfriend,noun,,,38937
-people,family,noun,,,2392
-people,baby,noun,,,6060
-people,niece,noun,,,30305
-people,nephew,noun,,,30288
-people,friend,noun,,,25790
-people,best friend,noun,,friend,25790
-people,neighbor,noun,,,37228
-people,roommate,noun,,,-
-people,boss,noun,,,16039
-people,coworker,noun,,colleague,-
-people,classmate,noun,,,39421
-people,teacher,noun,,,2457
-people,caregiver,noun,,carer,14662
-people,support worker,noun,,assistant,38378
-people,job coach,noun,,teacher,2457
-people,case manager,noun,,social worker,5103
-people,social worker,noun,,,5103
-feelings,happy,adjective,,,35533
-feelings,sad,adjective,,,35545
-feelings,angry,adjective,,,35539
-feelings,scared,adjective,,afraid,39248
-feelings,tired,adjective,,,35537
-feelings,excited,adjective,,,39090
-feelings,nervous,adjective,,,38929
-feelings,worried,adjective,,,26985
-feelings,lonely,adjective,,,7253
-feelings,bored,adjective,,,35531
-feelings,proud,adjective,,,31408
-feelings,embarrassed,adjective,,,6922
-feelings,frustrated,adjective,,,21820
-feelings,confused,adjective,,,2352
-feelings,surprised,adjective,,,35529
-feelings,calm,adjective,,,37828
-feelings,relaxed,adjective,,relax,3299
-feelings,upset,adjective,,,3239
-feelings,jealous,adjective,,,30630
-feelings,shy,adjective,,,8707
-feelings,safe,adjective,,,-
-feelings,hurt,adjective,,,30620
-feelings,disappointed,adjective,,,11959
-feelings,grateful,adjective,,thank,38783
-feelings,hopeful,adjective,,hope,32564
-feelings,stressed,adjective,,,30391
-feelings,overwhelmed,adjective,,,-
-feelings,annoyed,adjective,,,35539
-feelings,comfortable,adjective,,,11248
-feelings,uncomfortable,adjective,,,32528
-feelings,sleepy,adjective,,sleep,6479
-feelings,hungry,adjective,,,4962
-feelings,thirsty,adjective,,,4963
-feelings,full,adjective,,,26176
-feelings,in love,adjective,,love,6600
-feelings,silly,adjective,,,24733
-feelings,okay,adjective,,ok,31410
-feelings,better,adjective,,,11470
-feelings,worse,adjective,,,-
-feelings,Break please,social,"I need a break, please.",break,6604
-feelings,I need space,social,,alone,10213
-feelings,I need a hug,social,,hug,4550
-feelings,I want to be alone,social,,alone,10213
-feelings,I feel better,social,,happy,35533
-feelings,I feel worse,social,,sick,7040
-feelings,I'm okay,social,,ok,31410
-feelings,I'm not okay,social,,sad,35545
-feelings,I'm so happy,social,,happy,35533
-health,pain,noun,,,2367
-health,headache,noun,,headache,28651
-health,stomachache,noun,,stomach ache,28766
-health,toothache,noun,,,10263
-health,backache,noun,,back pain,7775
-health,sore throat,noun,,sore throat,28761
-health,cough,noun,,,35585
-health,fever,noun,,,32530
-health,cold,noun,I have a cold.,cold,26384
-health,flu,noun,,flu,5479
-health,allergy,noun,,allergy,5372
-health,nausea,noun,,vomit,7155
-health,vomit,noun,,,2777
-health,diarrhea,noun,,diarrhoea,7023
-health,constipation,noun,,constipation,7097
-health,dizzy,adjective,,,2464
-health,rash,noun,,rash,5578
-health,itchy,adjective,,,11356
-health,swollen,adjective,,,-
-health,bleeding,noun,,bleed,39616
-health,bruise,noun,,,8170
-health,cramps,noun,,pain,2367
-health,period,noun,,menstruation,32490
-health,pad,noun,,sanitary towel,3018
-health,tampon,noun,,tampon,6619
-health,seizure,noun,,seizure,31432
-health,infection,noun,,,35345
-health,cut,noun,,wound,5484
-health,burn,noun,,burn,10266
-health,sick,adjective,,,7040
-health,injury,noun,,wound,38748
-health,medicine,noun,,,8163
-health,pill,noun,,tablet,34565
-health,shot,noun,,injection,5601
-health,vitamins,noun,,vitamin,36504
-health,inhaler,noun,,inhaler,6017
-health,bandage,noun,,plaster,5457
-health,cream,noun,,cream,3376
-health,prescription,noun,,prescription,38606
-health,pharmacy,noun,,,6497
-health,doctor,noun,,,2467
-health,nurse,noun,,,6050
-health,dentist,noun,,,2733
-health,hospital,noun,,,6523
-health,clinic,noun,,hospital,6523
-health,ambulance,noun,,,6899
-health,appointment,noun,,appointment,16165
-health,I need a doctor,social,,doctor,2467
-health,I feel sick,social,,sick,7040
-health,Where does it hurt?,social,,pain,2367
-health,It hurts here,social,,pain,2367
-health,I need my medicine,social,,medicine,8163
-health,I need the restroom,social,,toilet,5921
-health,I'm allergic to this,social,,allergy,5372
-health,I need to lie down,social,,bed,25900
-health,I need water,social,,water,4768
-health,wheelchair,noun,,,6212
-health,walker,noun,,,5902
-health,cane,noun,,walking stick,39130
-health,crutches,noun,,,6154
-health,glasses,noun,,,3329
-health,hearing aid,noun,,,5912
-health,sore,adjective,,,30620
-health,I'm in pain,social,,,2367
-health,I had an accident,social,,,-
-health,Medicine time?,social,Is it time for my medicine?,,8163
-body,head,noun,,,2673
-body,hair,noun,,,2851
-body,face,noun,,,2684
-body,eye,noun,,,6573
-body,ear,noun,,,2871
-body,nose,noun,,,2887
-body,mouth,noun,,,2663
-body,tooth,noun,,tooth,10267
-body,tongue,noun,,,2944
-body,lips,noun,,lip,-
-body,neck,noun,,,2727
-body,shoulder,noun,,,2977
-body,arm,noun,,,2669
-body,elbow,noun,,,2707
-body,wrist,noun,,,2904
-body,hand,noun,,,2928
-body,finger,noun,,,3298
-body,thumb,noun,,,7799
-body,chest,noun,,,2853
-body,back,noun,,,2748
-body,stomach,noun,,,3309
-body,belly button,noun,,navel,-
-body,hip,noun,,,3000
-body,leg,noun,,,8666
-body,knee,noun,,,2810
-body,ankle,noun,,,3405
-body,foot,noun,,,25327
-body,toe,noun,,,-
-body,skin,noun,,,2840
-body,bone,noun,,,2972
-body,heart,noun,,,4613
-body,lungs,noun,,lung,8365
-body,brain,noun,,,2696
-body,throat,noun,,,3332
-body,breasts,noun,,breast,2853
-body,penis,noun,,penis,3362
-body,vagina,noun,,vagina,3410
-body,testicles,noun,,testicle,-
-body,buttocks,noun,,buttock,26030
-body,anus,noun,,anus,39783
-body,private parts,noun,,private,39684
-body,chin,noun,,,2991
-body,cheek,noun,,,2919
-body,forehead,noun,,,3326
-body,eyebrow,noun,,,3011
-body,beard,noun,,,2657
-food,food,noun,,,4610
-food,breakfast,noun,,,4626
-food,lunch,noun,,,4611
-food,dinner,noun,,,4592
-food,snack,noun,,,29090
-food,dessert,noun,,,7216
-food,bread,noun,,,2494
-food,rice,noun,,,6911
-food,noodles,noun,,,8584
-food,pasta,noun,,,8652
-food,cereal,noun,,,34749
-food,egg,noun,,,2427
-food,cheese,noun,,,2541
-food,butter,noun,,,2461
-food,meat,noun,,,2316
-food,chicken,noun,,,4952
-food,beef,noun,,,25630
-food,pork,noun,,,25622
-food,fish,noun,,,2520
-food,shrimp,noun,,,8350
-food,bacon,noun,,,2994
-food,sausage,noun,,,6647
-food,ham,noun,,,2433
-food,soup,noun,,,2573
-food,salad,noun,,,2377
-food,sandwich,noun,,,2281
-food,pizza,noun,,,2527
-food,hamburger,noun,,,2419
-food,hot dog,noun,,sausage,7201
-food,fries,noun,,chips,8653
-food,tacos,noun,,sandwich,39698
-food,burrito,noun,,sandwich,10219
-food,sushi,noun,,,38993
-food,tofu,noun,,soy,38557
-food,beans,noun,,bean,3294
-food,nuts,noun,,nut,20105
-food,peanut butter,noun,,peanut,8338
-food,jelly,noun,,jam,2470
-food,honey,noun,,,2911
-food,sugar,noun,,,25560
-food,salt,noun,,,25576
-food,I'm hungry,social,,hungry,4962
-food,sweet,adjective,,,4636
-food,sour,adjective,,,-
-food,spicy,adjective,,,4719
-food,delicious,adjective,,,32340
-fruit,apple,noun,,,2462
-fruit,banana,noun,,,2530
-fruit,orange,noun,,,2483
-fruit,grapes,noun,,grape,3247
-fruit,strawberry,noun,,,2400
-fruit,blueberry,noun,,berry,36488
-fruit,raspberry,noun,,,36540
-fruit,watermelon,noun,,,2557
-fruit,melon,noun,,,2469
-fruit,peach,noun,,,2468
-fruit,pear,noun,,,2561
-fruit,plum,noun,,,8305
-fruit,cherry,noun,,,8303
-fruit,pineapple,noun,,,2525
-fruit,mango,noun,,,16813
-fruit,lemon,noun,,,3022
-fruit,lime,noun,,,15453
-fruit,kiwi,noun,,,2955
-fruit,grapefruit,noun,,,13352
-fruit,coconut,noun,,,10224
-fruit,avocado,noun,,,8009
-fruit,pomegranate,noun,,,37869
-fruit,apricot,noun,,,2983
-fruit,fig,noun,,,2979
-fruit,persimmon,noun,,fruit,13074
-fruit,Asian pear,noun,,pear,2561
-fruit,tangerine,noun,,mandarin,11298
-fruit,dates,noun,,date fruit,11227
-vegetables,potato,noun,,,2503
-vegetables,tomato,noun,,,2594
-vegetables,carrot,noun,,,2619
-vegetables,onion,noun,,,2323
-vegetables,garlic,noun,,,2641
-vegetables,lettuce,noun,,,2446
-vegetables,cabbage,noun,,,2708
-vegetables,broccoli,noun,,,23853
-vegetables,corn,noun,,,4879
-vegetables,peas,noun,,pea,23847
-vegetables,green beans,noun,,bean,8354
-vegetables,spinach,noun,,,8311
-vegetables,cucumber,noun,,,2847
-vegetables,celery,noun,,,8492
-vegetables,bell pepper,noun,,pepper,2838
-vegetables,mushroom,noun,,,10220
-vegetables,pumpkin,noun,,,2679
-vegetables,sweet potato,noun,,potato,36354
-vegetables,radish,noun,,,8678
-vegetables,zucchini,noun,,courgette,2678
-vegetables,eggplant,noun,,aubergine,2660
-vegetables,cauliflower,noun,,,23953
-vegetables,asparagus,noun,,,2384
-vegetables,beets,noun,,beetroot,26370
-vegetables,bean sprouts,noun,,sprout,17183
-vegetables,seaweed,noun,,,6040
-vegetables,kale,noun,,cabbage,2708
-vegetables,ginger,noun,,,37252
-meals,breakfast,noun,,,4626
-meals,lunch,noun,,,4611
-meals,dinner,noun,,,4592
-meals,brunch,noun,,breakfast,4626
-meals,snack,noun,,,32486
-meals,dessert,noun,,,7216
-meals,menu,noun,,menu,32514
-meals,plate,noun,,,16857
-meals,bowl,noun,,,3257
-meals,fork,noun,,,2588
-meals,knife,noun,,,4931
-meals,spoon,noun,,,2362
-meals,chopsticks,noun,,chopstick,36564
-meals,napkin,noun,,,36303
-meals,straw,noun,,,6164
-meals,table,noun,,,3129
-meals,waiter,noun,,waiter,6072
-meals,I'm hungry,social,,hungry,4962
-meals,I'm full,social,,full,26176
-meals,"More, please",social,,more,5508
-meals,"No more, thank you",social,,no,5526
-meals,I'm allergic,social,,allergy,5372
-meals,Can I have the check?,social,,bill,38971
-meals,Can I order?,social,,order,25062
-meals,"To go, please",social,,take away,36107
-meals,Pass the salt,social,,salt,25576
-meals,I'd like water,social,,water,4768
-meals,What's good here?,social,,menu,32514
-meals,Table for two,social,,table,3129
-meals,It's too hot,social,,hot,2300
-meals,It's delicious,social,,delicious,32340
-meals,I don't like it,social,,dislike,7179
-meals,I want something else,social,,different,4628
-meals,"No spicy, please",social,,spicy,4719
-korean_food,kimchi,noun,,cabbage,2708
-korean_food,bibimbap,noun,,rice,39387
-korean_food,bulgogi,noun,,meat,2316
-korean_food,galbi,noun,,meat,2316
-korean_food,japchae,noun,,noodles,25486
-korean_food,tteokbokki,noun,,rice,16827
-korean_food,kimbap,noun,,sushi,38993
-korean_food,samgyeopsal,noun,,bacon,2994
-korean_food,sundubu jjigae,noun,,soup,2573
-korean_food,kimchi jjigae,noun,,soup,2573
-korean_food,doenjang jjigae,noun,,soup,2573
-korean_food,samgyetang,noun,,soup,16049
-korean_food,seolleongtang,noun,,soup,16043
-korean_food,gamjatang,noun,,soup,2573
-korean_food,naengmyeon,noun,,noodles,8584
-korean_food,ramyeon,noun,,noodles,8584
-korean_food,jajangmyeon,noun,,noodles,8584
-korean_food,kalguksu,noun,,noodles,38994
-korean_food,mandu,noun,,dumpling,37003
-korean_food,pajeon,noun,,pancakes,37849
-korean_food,hotteok,noun,,pancakes,37849
-korean_food,banchan,noun,,salad,2377
-korean_food,kongnamul,noun,,sprout,17183
-korean_food,kkakdugi,noun,,radish,8678
-korean_food,gyeran jjim,noun,,egg,2427
-korean_food,dakgalbi,noun,,chicken,2533
-korean_food,Korean fried chicken,noun,,chicken,24817
-korean_food,bossam,noun,,pork,25622
-korean_food,Korean BBQ,noun,,meat,2316
-korean_food,gochujang,noun,,sauce,35735
-korean_food,doenjang,noun,,sauce,35735
-korean_food,ssamjang,noun,,sauce,35735
-korean_food,gim,noun,,seaweed,6040
-korean_food,miyeok guk,noun,,seaweed,38007
-korean_food,tteok,noun,,cake,2502
-korean_food,bingsu,noun,,ice cream,38470
-snacks,cookie,noun,,,3331
-snacks,cake,noun,,,2502
-snacks,candy,noun,,,2686
-snacks,chocolate,noun,,,25940
-snacks,ice cream,noun,,,2420
-snacks,chips,noun,,crisps,2505
-snacks,popcorn,noun,,,5534
-snacks,pretzel,noun,,,39058
-snacks,crackers,noun,,biscuit,8312
-snacks,cupcake,noun,,cake,8623
-snacks,donut,noun,,doughnut,8212
-snacks,pie,noun,,,16651
-snacks,brownie,noun,,cake,38503
-snacks,cheesecake,noun,,cake,38499
-snacks,gum,noun,,chewing gum,8724
-snacks,granola bar,noun,,cereal,35899
-snacks,pudding,noun,,dessert,37102
-snacks,gummies,noun,,sweets,7118
-snacks,candy bar,noun,,chocolate,25940
-snacks,pastry,noun,,pastry,32476
-snacks,muffin,noun,,cake,27903
-snacks,bagel,noun,,bread,2494
-snacks,croissant,noun,,pastry,32476
-snacks,cotton candy,noun,,sweets,2686
-snacks,marshmallow,noun,,sweets,2686
-snacks,fruit snacks,noun,,sweets,28339
-snacks,trail mix,noun,,nut,20105
-snacks,rice cake,noun,,cake,2502
-snacks,I want something sweet,social,,sweet,2686
-snacks,Just a little,social,,little,4716
-drinks,water,noun,,,32464
-drinks,milk,noun,,,2445
-drinks,juice,noun,,,11461
-drinks,coffee,noun,,,24479
-drinks,tea,noun,,,29802
-drinks,soda,noun,,soft drink,4732
-drinks,hot chocolate,noun,,chocolate,6448
-drinks,lemonade,noun,,lemon,3022
-drinks,orange juice,noun,,orange,2483
-drinks,apple juice,noun,,apple,2462
-drinks,sparkling water,noun,,water,38420
-drinks,iced tea,noun,,tea,37734
-drinks,iced coffee,noun,,coffee,24479
-drinks,latte,noun,,coffee,24479
-drinks,smoothie,noun,,milkshake,8503
-drinks,milkshake,noun,,,8503
-drinks,beer,noun,,,2330
-drinks,wine,noun,,,2614
-drinks,energy drink,noun,,drink,4575
-drinks,sports drink,noun,,drink,4575
-drinks,protein shake,noun,,milkshake,8503
-drinks,hot water,noun,,water,32464
-drinks,ice,noun,,ice,7128
-drinks,cup,noun,,,2582
-drinks,bottle,noun,,,2288
-drinks,straw,noun,,,6164
-drinks,decaf,noun,,coffee,24479
-drinks,creamer,noun,,milk,2445
-drinks,I'm thirsty,social,,thirsty,4963
-drinks,"More, please",social,,more,5508
-actions,need,verb,,,37160
-actions,have,verb,,,7271
-actions,know,verb,,,16885
-actions,think,verb,,,8661
-actions,walk,verb,,,6044
-actions,run,verb,,,6465
-actions,sit,verb,,,6611
-actions,stand,verb,,,13370
-actions,sleep,verb,,,6479
-actions,wake up,verb,,,8989
-actions,wait,verb,,,16697
-actions,give,verb,,,28431
-actions,take,verb,,,10148
-actions,bring,verb,,,7280
-actions,buy,verb,,,6457
-actions,pay,verb,,,9014
-actions,find,verb,,,24773
-actions,lose,verb,,,24779
-actions,learn,verb,,,37810
-actions,read,verb,,,7141
-actions,write,verb,,,2380
-actions,draw,verb,,,8088
-actions,listen,verb,,,6572
-actions,hear,verb,,,6572
-actions,see,verb,,,6564
-actions,watch,verb,,,8718
-actions,talk,verb,,,6517
-actions,tell,verb,,,9693
-actions,ask,verb,,,9840
-actions,answer,verb,,,9031
-actions,call,verb,,telephone,4691
-actions,text,verb,,message,37867
-actions,show,verb,,,16823
-actions,meet,verb,,meeting,8207
-actions,visit,verb,,,27125
-actions,love,verb,,,6600
-actions,hate,verb,,,38936
-actions,hug,verb,,,4550
-actions,wave,verb,,,6522
-actions,point,verb,,,6612
-actions,push,verb,,,6485
-actions,pull,verb,,pull down,11751
-actions,carry,verb,,,6553
-actions,lift,verb,,,36073
-actions,drop,verb,,,5447
-actions,throw,verb,,,6543
-actions,catch,verb,,,39647
-actions,kick,verb,,,5961
-actions,cut,verb,,,5975
-actions,close,verb,,,24976
-actions,lock,verb,,,3261
-actions,unlock,verb,,,11161
-actions,start,verb,,,40025
-actions,finish,verb,,,28429
-actions,try,verb,,,26144
-actions,use,verb,,,15485
-actions,share,verb,,,38900
-actions,hold,verb,,,38011
-actions,touch,verb,,,3293
-actions,move,verb,,,27371
-actions,wash,verb,,,8977
-actions,brush,verb,,,5425
-actions,clean,verb,,,3351
-actions,cook,verb,,,2342
-actions,bake,verb,,,5487
-actions,mix,verb,,,5515
-actions,understand,verb,,,11697
-actions,remember,verb,,,37369
-actions,forget,verb,,,26258
-actions,choose,verb,,,11694
-actions,leave,verb,,,2806
-actions,send,verb,,,27359
-actions,wear,verb,,,6627
-actions,rest,verb,,,3299
-describe,big,adjective,,,4658
-describe,small,adjective,,,4716
-describe,tall,adjective,,,25782
-describe,short,adjective,,,25839
-describe,long,adjective,,,26162
-describe,thin,adjective,,,10200
-describe,heavy,adjective,,,27025
-describe,light,adjective,,light,4679
-describe,hot,adjective,,,2300
-describe,cold,adjective,,,4652
-describe,warm,adjective,,,8521
-describe,cool,adjective,,,27735
-describe,wet,adjective,,,25253
-describe,dry,adjective,,,4741
-describe,clean,adjective,,,26172
-describe,dirty,adjective,,,4750
-describe,new,adjective,,,4705
-describe,old,adjective,,,4770
-describe,young,adjective,,,4673
-describe,good,adjective,,,4581
-describe,bad,adjective,,,5504
-describe,better,adjective,,,11470
-describe,worse,adjective,,,-
-describe,right,adjective,,,9202
-describe,wrong,adjective,,,22198
-describe,easy,adjective,,,4645
-describe,hard,adjective,,difficult,4629
-describe,fast,adjective,,,37850
-describe,slow,adjective,,,4676
-describe,loud,adjective,,,-
-describe,quiet,adjective,,,38050
-describe,soft,adjective,,,4578
-describe,firm,adjective,,hard,4637
-describe,full,adjective,,,26176
-describe,empty,adjective,,,26527
-describe,closed,adjective,,,4596
-describe,beautiful,adjective,,,11194
-describe,ugly,adjective,,,26090
-describe,nice,adjective,,,8484
-describe,mean,adjective,,unkind,-
-describe,kind,adjective,,,33994
-describe,funny,adjective,,,24733
-describe,strange,adjective,,,9853
-describe,important,adjective,,,11471
-describe,special,adjective,,,-
-describe,dangerous,adjective,,danger,25315
-describe,expensive,adjective,,,4589
-describe,cheap,adjective,,,4574
-describe,free,adjective,,,11474
-describe,busy,adjective,,,-
-describe,ready,adjective,,,17000
-describe,late,adjective,,,37780
-describe,early,adjective,,,-
-describe,sharp,adjective,,,5362
-describe,smooth,adjective,,,4685
-describe,rough,adjective,,,4568
-describe,sticky,adjective,,,25307
-describe,shiny,adjective,,,-
-describe,broken,adjective,,,32388
-describe,strong,adjective,,,25121
-describe,weak,adjective,,,25044
-describe,healthy,adjective,,,12293
-describe,very,adverb,,,25708
-describe,too,adverb,,,39188
-describe,enough,adverb,,,28429
-describe,a little,adverb,,,5546
-describe,a lot,adverb,,,5521
-describe,another,adjective,,,17054
-describe,favorite,adjective,,,30012
-describe,with,preposition,,,7064
-describe,without,preposition,,,7813
-describe,but,other,,,11377
-describe,because,other,,,11348
-places,home,noun,,house,6964
-places,house,noun,,,6964
-places,apartment,noun,,flat,38665
-places,school,noun,,,32446
-places,work,noun,,work,6624
-places,office,noun,,,36089
-places,store,noun,,shop,35695
-places,grocery store,noun,,supermarket,3389
-places,supermarket,noun,,,3389
-places,mall,noun,,shopping centre,11211
-places,restaurant,noun,,,32408
-places,cafe,noun,,cafe,28889
-places,park,noun,,,30609
-places,library,noun,,,6063
-places,hospital,noun,,,6523
-places,clinic,noun,,hospital,6523
-places,pharmacy,noun,,,6497
-places,bank,noun,,,3062
-places,post office,noun,,,36233
-places,church,noun,,,3118
-places,temple,noun,,temple,8231
-places,mosque,noun,,,24177
-places,gym,noun,,gym,24785
-places,pool,noun,,swimming pool,30516
-places,beach,noun,,,30518
-places,movie theater,noun,,cinema,30387
-places,museum,noun,,,32406
-places,zoo,noun,,,4773
-places,airport,noun,,,6031
-places,bus stop,noun,,,2499
-places,train station,noun,,station,29905
-places,gas station,noun,,petrol station,32404
-places,parking lot,noun,,car park,24755
-places,street,noun,,street,2299
-places,city,noun,,,2704
-places,town,noun,,,2823
-places,neighborhood,noun,,street,2299
-places,restroom,noun,,toilet,5921
-places,elevator,noun,,lift,2260
-places,stairs,noun,,stair,2379
-places,entrance,noun,,entrance,37334
-places,exit,noun,,exit,37332
-places,day program,noun,,school,32446
-places,group home,noun,,house,6964
-places,community center,noun,,centre,36247
-places,barber shop,noun,,barber chair,35897
-places,inside,preposition,,,5439
-places,outside,preposition,,,5475
-places,near,preposition,,,5367
-places,far,preposition,,,30385
-house,kitchen,noun,,,10752
-house,bathroom,noun,,,6929
-house,bedroom,noun,,,5988
-house,living room,noun,,sitting room,6211
-house,dining room,noun,,,5970
-house,garage,noun,,,16975
-house,yard,noun,,garden,2974
-house,porch,noun,,porch,37045
-house,door,noun,,,3244
-house,window,noun,,,2611
-house,wall,noun,,,2860
-house,floor,noun,,,2575
-house,ceiling,noun,,,2583
-house,roof,noun,,,2584
-house,stairs,noun,,stair,2379
-house,hallway,noun,,corridor,16315
-house,closet,noun,,wardrobe,2258
-house,basement,noun,,cellar,27608
-house,balcony,noun,,,8254
-house,key,noun,,,8153
-house,doorbell,noun,,bell,5949
-house,mailbox,noun,,letterbox,2293
-house,front door,noun,,door,3244
-house,back door,noun,,door,3244
-house,couch,noun,,sofa,25479
-house,chair,noun,,,3155
-house,table,noun,,,3129
-house,lamp,noun,,,4936
-house,Turn on the light,social,,light,8619
-house,Turn off the light,social,,light,8619
-house,Open the window,social,,window,2611
-house,Close the door,social,,door,3244
-house,It's too hot in here,social,,hot,28655
-house,It's too cold in here,social,,cold,35557
-kitchen,refrigerator,noun,,,3272
-kitchen,freezer,noun,,freezer,39938
-kitchen,stove,noun,,cooker,2341
-kitchen,oven,noun,,,2426
-kitchen,microwave,noun,,,2473
-kitchen,sink,noun,,,2399
-kitchen,dishwasher,noun,,,2444
-kitchen,faucet,noun,,tap,2414
-kitchen,counter,noun,,worktop,24025
-kitchen,cabinet,noun,,cupboard,23753
-kitchen,drawer,noun,,,6070
-kitchen,pot,noun,,saucepan,3231
-kitchen,pan,noun,,frying pan,2558
-kitchen,kettle,noun,,,39004
-kitchen,toaster,noun,,,2598
-kitchen,blender,noun,,,17175
-kitchen,rice cooker,noun,,pressure cooker,9087
-kitchen,coffee maker,noun,,coffee,24479
-kitchen,plate,noun,,,16857
-kitchen,bowl,noun,,,3257
-kitchen,cup,noun,,,2582
-kitchen,mug,noun,,,9091
-kitchen,glass,noun,,,2610
-kitchen,fork,noun,,,2588
-kitchen,knife,noun,,,4931
-kitchen,spoon,noun,,,2362
-kitchen,chopsticks,noun,,chopstick,36564
-kitchen,spatula,noun,,spatula,8572
-kitchen,ladle,noun,,ladle,2320
-kitchen,cutting board,noun,,chopping board,9090
-kitchen,can opener,noun,,tin opener,17338
-kitchen,tongs,noun,,tongs,9088
-kitchen,measuring cup,noun,,jug,2435
-kitchen,I'm cooking,social,,cook,2342
-kitchen,Dinner is ready,social,,dinner,4592
-kitchen,Can you help me cook?,social,,cook,2342
-kitchen,I'll wash the dishes,social,,wash,30969
-kitchen,"It's hot, be careful",social,,hot,26716
-bathroom,toilet,noun,,,5921
-bathroom,shower,noun,,,2370
-bathroom,bathtub,noun,,bath,32142
-bathroom,sink,noun,,sink,2399
-bathroom,towel,noun,,,2593
-bathroom,soap,noun,,,8094
-bathroom,shampoo,noun,,shampoo,2699
-bathroom,conditioner,noun,,shampoo,2699
-bathroom,toothbrush,noun,,,38813
-bathroom,toothpaste,noun,,,2858
-bathroom,floss,noun,,dental floss,9144
-bathroom,mouthwash,noun,,mouthwash,8561
-bathroom,toilet paper,noun,,toilet paper,2862
-bathroom,tissue,noun,,,8647
-bathroom,comb,noun,,,2852
-bathroom,hairbrush,noun,,brush,2695
-bathroom,razor,noun,,razor,2726
-bathroom,shaving cream,noun,,shave,32691
-bathroom,deodorant,noun,,deodorant,2735
-bathroom,lotion,noun,,cream,8515
-bathroom,mirror,noun,,,8573
-bathroom,Use the restroom,social,I need to use the restroom.,toilet,5921
-bathroom,Help in bathroom,social,I need help in the bathroom.,toilet,5921
-bathroom,Please give me privacy,social,,private,22637
-bathroom,I need to be changed,social,,change,37360
-bathroom,I need a pad,social,,sanitary towel,3018
-bathroom,I'm finished,social,,finish,28429
-bathroom,Please knock first,social,,knock,4687
-bathroom,The water is too hot,social,,hot,2300
-bathroom,The water is too cold,social,,cold,4652
-bedroom,bed,noun,,,25900
-bedroom,pillow,noun,,,2250
-bedroom,blanket,noun,,blanket,2459
-bedroom,sheet,noun,,sheet,8367
-bedroom,mattress,noun,,,8078
-bedroom,pajamas,noun,,pyjama,2522
-bedroom,nightstand,noun,,bedside table,3295
-bedroom,lamp,noun,,,4936
-bedroom,alarm clock,noun,,alarm clock,5560
-bedroom,closet,noun,,wardrobe,2258
-bedroom,dresser,noun,,chest of drawers,16281
-bedroom,hanger,noun,,hanger,2846
-bedroom,slippers,noun,,slipper,8333
-bedroom,robe,noun,,dressing gown,36499
-bedroom,curtains,noun,,curtain,8344
-bedroom,nightlight,noun,,light,8619
-bedroom,comforter,noun,,duvet,16297
-bedroom,I'm tired,social,,tired,35537
-bedroom,I can't sleep,social,,sleep,6479
-bedroom,Turn off the light,social,,light,8619
-bedroom,Good night,social,,night,7181
-bedroom,I want to rest,social,,rest,16643
-bedroom,Time for bed,social,,bed,25900
-bedroom,I had a bad dream,social,,nightmare,24272
-bedroom,I need another blanket,social,,blanket,2459
-bedroom,I'm cold,social,,cold,35557
-cleaning,broom,noun,,,2693
-cleaning,mop,noun,,,2908
-cleaning,vacuum cleaner,noun,,vacuum cleaner,3227
-cleaning,dustpan,noun,,dustpan,2818
-cleaning,bucket,noun,,,2725
-cleaning,sponge,noun,,sponge,2749
-cleaning,cloth,noun,,cloth,34862
-cleaning,trash bag,noun,,bin bag,6065
-cleaning,laundry,noun,,laundry,29841
-cleaning,detergent,noun,,detergent,7021
-cleaning,bleach,noun,,bleach,2997
-cleaning,spray,noun,,spray,8204
-cleaning,rubber gloves,noun,,glove,8353
-cleaning,duster,noun,,feather duster,2825
-cleaning,washing machine,noun,,,2442
-cleaning,dryer,noun,,dryer,26431
-cleaning,iron,noun,,iron,2528
-cleaning,hammer,noun,,,2922
-cleaning,screwdriver,noun,,,2736
-cleaning,wrench,noun,,spanner,2938
-cleaning,pliers,noun,,pliers,2644
-cleaning,saw,noun,,saw,5586
-cleaning,drill,noun,,drill,3392
-cleaning,nail,noun,,nail,8306
-cleaning,screw,noun,,screw,2788
-cleaning,tape,noun,,tape,27681
-cleaning,glue,noun,,,2709
-cleaning,scissors,noun,,,2591
-cleaning,ladder,noun,,step ladder,2743
-cleaning,flashlight,noun,,torch,6138
-time,now,adverb,,,32747
-time,today,adverb,,,7131
-time,tomorrow,adverb,,,7152
-time,yesterday,adverb,,,6926
-time,morning,noun,,,25704
-time,afternoon,noun,,,7268
-time,evening,noun,,good evening,38567
-time,night,noun,,,7181
-time,noon,noun,,afternoon,4611
-time,midnight,noun,,,-
-time,day,noun,,,26799
-time,week,noun,,,37372
-time,month,noun,,,7161
-time,year,noun,,,6903
-time,hour,noun,,,7129
-time,minute,noun,,,37374
-time,second,noun,,second,-
-time,Monday,noun,,,37730
-time,Tuesday,noun,,,37729
-time,Wednesday,noun,,,37728
-time,Thursday,noun,,,37727
-time,Friday,noun,,,37726
-time,Saturday,noun,,,37725
-time,Sunday,noun,,,37723
-time,January,noun,,,6488
-time,February,noun,,,6498
-time,March,noun,,,6558
-time,April,noun,,,6024
-time,May,noun,,,6559
-time,June,noun,,,6539
-time,July,noun,,,6538
-time,August,noun,,,6034
-time,September,noun,,,6613
-time,October,noun,,,6571
-time,November,noun,,,6570
-time,December,noun,,,6476
-time,early,adverb,,,-
-time,late,adverb,,,37780
-time,soon,adverb,,,-
-time,What time is it?,social,,clock,5561
-time,How long?,social,,long,26162
-time,Right now,social,,now,32747
-time,Next week,social,,week,37372
-time,Last week,social,,week,37372
-time,A long time,social,,long,39716
-time,What day is it?,social,,calendar,32488
-time,Is it time?,social,,clock,5561
-time,Just a minute,social,,minute,37374
-time,It's late,social,,late,37780
-time,It's early,social,,early,-
-time,again,adverb,,,37163
-time,always,adverb,,,17322
-time,never,adverb,,,5527
-time,later,adverb,,,13080
-time,before,preposition,,,7044
-time,after,preposition,,,7818
-clothes,shirt,noun,,,13640
-clothes,T-shirt,noun,,t-shirt,2309
-clothes,pants,noun,,trousers,2565
-clothes,jeans,noun,,jeans,24222
-clothes,shorts,noun,,short,13638
-clothes,dress,noun,,,2613
-clothes,skirt,noun,,,2391
-clothes,sweater,noun,,jumper,2436
-clothes,hoodie,noun,,sweatshirt,8701
-clothes,jacket,noun,,,4872
-clothes,coat,noun,,,2242
-clothes,vest,noun,,waistcoat,2698
-clothes,underwear,noun,,underpants,2303
-clothes,bra,noun,,bra,2576
-clothes,socks,noun,,sock,8339
-clothes,shoes,noun,,shoe,32922
-clothes,sneakers,noun,,trainer,2621
-clothes,boots,noun,,boot,8299
-clothes,sandals,noun,,sandal,8368
-clothes,slippers,noun,,slipper,8333
-clothes,hat,noun,,,2572
-clothes,cap,noun,,cap,2412
-clothes,gloves,noun,,glove,8353
-clothes,scarf,noun,,,2290
-clothes,belt,noun,,,2336
-clothes,tie,noun,,tie,4614
-clothes,suit,noun,,suit,39694
-clothes,pajamas,noun,,pyjama,2522
-clothes,swimsuit,noun,,swimsuit,2270
-clothes,raincoat,noun,,raincoat,4927
-clothes,get dressed,social,,dress,6627
-clothes,put on,social,,dress,6627
-clothes,take off,social,,undress,11233
-clothes,too tight,social,,be too tight,31054
-clothes,too big,social,,big,4658
-clothes,too small,social,,small,4716
-clothes,I'm cold,social,,cold,35557
-clothes,I need a jacket,social,,jacket,4872
-clothes,These are comfortable,social,,comfortable,11248
-clothes,I don't like this,social,,dislike,7179
-activities,hobby,noun,,hobby,-
-activities,walk,noun,,walk,6044
-activities,hike,noun,,hike,6532
-activities,camp,noun,,tent,4756
-activities,fishing,noun,,,11339
-activities,garden,noun,,garden,2974
-activities,cook,noun,,cook,2342
-activities,bake,noun,,bake,5487
-activities,swim,noun,,swim,24903
-activities,bike,noun,,bicycle,6935
-activities,dance,noun,,dance,35747
-activities,sing,noun,,sing,6960
-activities,party,noun,,,7815
-activities,picnic,noun,,picnic,10236
-activities,barbecue,noun,,barbecue,5393
-activities,movie,noun,,film,24797
-activities,concert,noun,,,11584
-activities,karaoke,noun,,microphone,2912
-activities,volunteer,noun,,,25534
-activities,exercise,noun,,exercise,10156
-activities,yoga,noun,,yoga,9098
-activities,walk the dog,noun,,dog,7202
-activities,go out,noun,,go out,2806
-activities,hang out,noun,,friend,25790
-activities,visit friends,noun,,friend,25790
-activities,puzzle,noun,,puzzle,2540
-activities,crafts,noun,,craft,16339
-activities,take pictures,noun,,photograph,7108
-activities,bowling,noun,,bowling,10163
-activities,go to church,noun,,church,3118
-activities,What to do?,social,What do you want to do?,want,5441
-activities,Let's go out,social,,go out,2806
-activities,I'm bored,social,,bored,35531
-activities,I want to stay home,social,,house,6964
-activities,Let's do something,social,,do,11749
-activities,I had fun,social,,fun,24733
-music_tv,music,noun,,,24791
-music_tv,song,noun,,,24791
-music_tv,radio,noun,,,26358
-music_tv,singer,noun,,,4585
-music_tv,band,noun,,band,23811
-music_tv,guitar,noun,,,2417
-music_tv,piano,noun,,,2521
-music_tv,drums,noun,,drum,2578
-music_tv,violin,noun,,,2615
-music_tv,headphones,noun,,headphones,5915
-music_tv,volume,noun,,turn up the volume,6218
-music_tv,Turn it up,social,,up,5388
-music_tv,Turn it down,social,,down,5355
-music_tv,pause,verb,,pause,38213
-music_tv,TV,noun,,television,25498
-music_tv,movie,noun,,film,24797
-music_tv,show,noun,,television,25498
-music_tv,news,noun,,news,7784
-music_tv,remote,noun,,remote control,11299
-music_tv,channel,noun,,change channel,26730
-music_tv,cartoon,noun,,cartoon,8089
-music_tv,commercial,noun,,advertisement,8275
-music_tv,video,noun,,video,26535
-music_tv,K-pop,noun,,music,11586
-music_tv,I like this song,social,,song,24791
-music_tv,Play it again,social,,again,37163
-music_tv,Change the channel,social,,change channel,26730
-music_tv,What's on?,social,,television,25498
-music_tv,Turn off the TV,social,,television,25498
-music_tv,Turn on the TV,social,,television,25498
-games,game,noun,,,6170
-games,video game,noun,,video game,21945
-games,board game,noun,,board,32580
-games,cards,noun,,card,17208
-games,puzzle,noun,,,2540
-games,chess,noun,,chess,3054
-games,checkers,noun,,draughts,3192
-games,dice,noun,,dice,2731
-games,bingo,noun,,bingo,11191
-games,trivia,noun,,quiz show,8083
-games,charades,noun,,mime,37343
-games,win,verb,,win,7218
-games,Let's play,social,,play,6537
-games,My turn,social,,turn,22190
-games,Your turn,social,,turn,22190
-games,Play again,social,,again,37163
-games,I won,social,,win,7218
-games,I lost,social,,lose,24779
-games,Good game,social,,good,4581
-games,What game?,social,,game,6170
-games,I'm ready,social,,ready,17000
-games,One more time,social,,again,37163
-games,Can I play?,social,,play,6537
-games,I need help,social,,help,32648
-games,It's not fair,social,,unfair,-
-games,Let's take a break,social,,break,3299
-art,paint,noun,,,4870
-art,paintbrush,noun,,brush,2523
-art,paper,noun,,,8349
-art,pencil,noun,,,2440
-art,crayon,noun,,crayons,4951
-art,marker,noun,,felt tip,3246
-art,pen,noun,,,10313
-art,eraser,noun,,rubber,2409
-art,scissors,noun,,,2591
-art,glue,noun,,,2709
-art,tape,noun,,tape,27681
-art,clay,noun,,clay,5908
-art,canvas,noun,,canvas,36139
-art,sketchbook,noun,,notebook,7142
-art,coloring book,noun,,colour,7075
-art,stickers,noun,,sticker,35425
-art,beads,noun,,bead,5356
-art,yarn,noun,,wool,2948
-art,knit,noun,,knit,9040
-art,sew,noun,,sew,2722
-art,needle,noun,,needle,2639
-art,thread,noun,,thread,2978
-art,I made this,social,,make,11749
-art,Look at my picture,social,,picture,2360
-art,I want to paint,social,,paint,2348
-art,I need more paper,social,,paper,8349
-sports,sports,noun,,sport,7010
-sports,soccer,noun,,football,35256
-sports,basketball,noun,,,10166
-sports,baseball,noun,,,8660
-sports,football,noun,,american football,39851
-sports,tennis,noun,,,10158
-sports,golf,noun,,,10160
-sports,volleyball,noun,,,10167
-sports,swimming,noun,,swim,24903
-sports,running,noun,,run,6465
-sports,walking,noun,,walk,6044
-sports,bowling,noun,,,10163
-sports,boxing,noun,,boxing,8981
-sports,hockey,noun,,hockey,10161
-sports,badminton,noun,,badminton,4969
-sports,ping pong,noun,,table tennis,10164
-sports,taekwondo,noun,,karate,21955
-sports,yoga,noun,,,9098
-sports,gymnastics,noun,,gymnast,3106
-sports,cycling,noun,,bicycle,9698
-sports,hiking,noun,,hike,6532
-sports,skiing,noun,,ski,8348
-sports,bicycle,noun,,,6935
-sports,ball,noun,,,3241
-sports,bat,noun,,bat,8501
-sports,net,noun,,net,2548
-sports,goal,noun,,goal,2535
-sports,team,noun,,,15264
-sports,Go team!,social,,team,39903
-sports,Good job,social,,good,6046
-sports,Let's play,social,,play,6537
-sports,Watch the game,social,I want to watch the game.,watch,6626
-learning,school,noun,,,32446
-learning,class,noun,,classroom,9815
-learning,student,noun,,,5899
-learning,homework,noun,,homework,11228
-learning,test,noun,,test,38462
-learning,book,noun,,,25191
-learning,notebook,noun,,,7142
-learning,pencil,noun,,,2440
-learning,pen,noun,,,10313
-learning,paper,noun,,,8349
-learning,backpack,noun,,rucksack,2475
-learning,desk,noun,,school desk,11302
-learning,lesson,noun,,lesson,40029
-learning,math,noun,,mathematics,32554
-learning,reading,noun,,read,7141
-learning,writing,noun,,write,2380
-learning,science,noun,,science,32542
-learning,history,noun,,history,32634
-learning,computer,noun,,,7190
-learning,library,noun,,,6063
-learning,grade,noun,,mark,-
-learning,study,verb,,study,6495
-learning,learn,verb,,,37810
-learning,college,noun,,university,15537
-learning,day program,noun,,school,32446
-learning,I have a question,social,,question,7217
-learning,I need help,social,,help,32648
-learning,I finished,social,,finish,28429
-learning,I'm working,social,,work,6624
-learning,I'm studying,social,,study,6495
-learning,I don't understand,social,,understand,11697
-learning,Please show me,social,,show,16823
-learning,Can you explain?,social,,explain,8579
-learning,Can I take a break?,social,,break,3299
-learning,I'm done,social,,finish,28429
-learning,I have a job,social,,job,16087
-learning,My job coach,social,,teacher,2457
-learning,I like my job,social,,job,16087
-jobs,doctor,noun,,,2467
-jobs,nurse,noun,,,6050
-jobs,teacher,noun,,,2457
-jobs,police officer,noun,,police,37367
-jobs,firefighter,noun,,firefighter,6066
-jobs,chef,noun,,chef,30526
-jobs,waiter,noun,,,11198
-jobs,cashier,noun,,cashier,3001
-jobs,janitor,noun,,cleaner,3238
-jobs,driver,noun,,,3019
-jobs,mechanic,noun,,mechanic,2921
-jobs,farmer,noun,,,2982
-jobs,construction worker,noun,,builder,2642
-jobs,electrician,noun,,electrician,2740
-jobs,plumber,noun,,plumber,3321
-jobs,carpenter,noun,,carpenter,2687
-jobs,barber,noun,,barber chair,35897
-jobs,hairdresser,noun,,,6588
-jobs,artist,noun,,painter,2834
-jobs,musician,noun,,musician,2890
-jobs,writer,noun,,writer,8565
-jobs,lawyer,noun,,lawyer,2636
-jobs,judge,noun,,judge,2957
-jobs,soldier,noun,,soldier,2797
-jobs,pilot,noun,,pilot,3370
-jobs,dentist,noun,,,2733
-jobs,scientist,noun,,scientist,8076
-jobs,engineer,noun,,engineer,2968
-jobs,programmer,noun,,computer,7190
-jobs,manager,noun,,manager,16041
-jobs,accountant,noun,,account,-
-jobs,I want a job,social,,job,16087
-jobs,I'm looking for work,social,,job,16087
-jobs,I like my work,social,,work,6624
-shopping,money,noun,,,4630
-shopping,cash,noun,,money,4630
-shopping,credit card,noun,,credit card,4751
-shopping,debit card,noun,,credit card,4751
-shopping,coins,noun,,coin,-
-shopping,dollar,noun,,dollar,5091
-shopping,cents,noun,,coin,-
-shopping,change,noun,,coin,-
-shopping,price,noun,,price,9874
-shopping,cost,noun,,price,9874
-shopping,expensive,adjective,,,4589
-shopping,cheap,adjective,,,4574
-shopping,sale,noun,,sale,39979
-shopping,discount,noun,,discount,5093
-shopping,coupon,noun,,voucher,-
-shopping,receipt,noun,,receipt,9184
-shopping,bag,noun,,bag,23849
-shopping,cart,noun,,trolley,5948
-shopping,basket,noun,,basket,3012
-shopping,cashier,noun,,,3001
-shopping,checkout,noun,,check,-
-shopping,store,noun,,shop,35695
-shopping,buy,verb,,,6457
-shopping,pay,verb,,,9014
-shopping,sell,verb,,,6652
-shopping,How much is it?,social,,price,9874
-shopping,I'd like to buy this,social,,buy,6457
-shopping,I need a bag,social,,bag,23849
-shopping,Can I pay by card?,social,,credit card,4751
-shopping,I'm just looking,social,,look,6564
-shopping,Keep the change,social,,coin,-
-shopping,Where is the checkout?,social,,check,-
-shopping,Do you have my size?,social,Do you have this in my size?,size,9923
-shopping,I want to return this,social,,return,6630
-shopping,It's too expensive,social,,expensive,4589
-shopping,Not enough money,social,I don't have enough money.,money,4630
-shopping,Help me find it,social,Can you help me find it?,help,6947
-shopping,I need a receipt,social,,receipt,9184
-travel,car,noun,,,2339
-travel,bus,noun,,,2262
-travel,train,noun,,,2603
-travel,subway,noun,,underground,2472
-travel,airplane,noun,,aeroplane,2264
-travel,taxi,noun,,,2580
-travel,ride share,noun,,taxi,2580
-travel,bicycle,noun,,,6935
-travel,motorcycle,noun,,,7166
-travel,truck,noun,,lorry,6956
-travel,boat,noun,,,6932
-travel,ship,noun,,,21421
-travel,van,noun,,,21878
-travel,paratransit van,noun,,van,21878
-travel,ticket,noun,,,29208
-travel,passport,noun,,,6171
-travel,ID card,noun,,identity card,5987
-travel,map,noun,,,5505
-travel,GPS,noun,,map,5505
-travel,road,noun,,,2302
-travel,highway,noun,,road,2302
-travel,traffic,noun,,traffic,2567
-travel,turn left,social,,left,9203
-travel,turn right,social,,right,9202
-travel,Are we there yet?,social,,arrive,16807
-travel,Where are we going?,social,,go,8142
-travel,How long will it take?,social,,time,28599
-travel,I feel carsick,social,,sick,7040
-travel,I need a ride,social,,car,2339
-travel,Please pick me up,social,,car,2339
-travel,"Stop here, please",social,,stop,7196
-travel,I'm lost,social,,lost,36295
-travel,Which bus is it?,social,,bus,2262
-travel,Where is the bus stop?,social,,bus stop,2499
-travel,I want to go home,social,,house,6964
-travel,Buckle up,social,,seat belt,5962
-animals,dog,noun,,,7202
-animals,cat,noun,,,7114
-animals,bird,noun,,,2490
-animals,fish,noun,,,2520
-animals,horse,noun,,,2294
-animals,cow,noun,,,2609
-animals,pig,noun,,,24972
-animals,sheep,noun,,,2489
-animals,chicken,noun,,,2403
-animals,duck,noun,,,28479
-animals,rabbit,noun,,,2351
-animals,mouse,noun,,,2546
-animals,turtle,noun,,tortoise,26503
-animals,frog,noun,,,28473
-animals,snake,noun,,,2568
-animals,lion,noun,,,25187
-animals,tiger,noun,,,2590
-animals,bear,noun,,,2488
-animals,elephant,noun,,,2372
-animals,monkey,noun,,,2477
-animals,giraffe,noun,,,2437
-animals,zebra,noun,,,2324
-animals,deer,noun,,,3263
-animals,wolf,noun,,,5892
-animals,fox,noun,,,2623
-animals,squirrel,noun,,,25815
-animals,owl,noun,,,2671
-animals,eagle,noun,,,2638
-animals,butterfly,noun,,,26200
-animals,bee,noun,,,24823
-animals,ant,noun,,,2425
-animals,spider,noun,,,2254
-animals,I like dogs,social,,dog,7202
-animals,Can I pet it?,social,,pet,35471
-animals,It's cute,social,,cute,11194
-animals,It's scary,social,,be afraid,39668
-nature,sun,noun,,,2798
-nature,moon,noun,,,2933
-nature,star,noun,,,2752
-nature,sky,noun,,,38270
-nature,cloud,noun,,,2883
-nature,rain,noun,,,3123
-nature,snow,noun,,,3135
-nature,wind,noun,,,23731
-nature,storm,noun,,stormy,2814
-nature,thunder,noun,,thunder,11389
-nature,lightning,noun,,lightning,34545
-nature,fog,noun,,,35049
-nature,rainbow,noun,,,2986
-nature,weather,noun,,,7223
-nature,temperature,noun,,temperature,34898
-nature,tree,noun,,,3057
-nature,flower,noun,,,7104
-nature,grass,noun,,,3113
-nature,leaf,noun,,,5077
-nature,plant,noun,,,3143
-nature,garden,noun,,,2974
-nature,forest,noun,,,2666
-nature,mountain,noun,,,2909
-nature,river,noun,,,2811
-nature,lake,noun,,,6022
-nature,ocean,noun,,sea,2925
-nature,beach,noun,,,30518
-nature,sand,noun,,,4565
-nature,rock,noun,,,6594
-nature,hill,noun,,,38728
-nature,It's raining,social,,rain,7148
-nature,It's hot,social,,hot,2300
-nature,It's cold,social,,cold,35557
-nature,It's windy,social,,wind,23731
-nature,It's sunny,social,,sun,2798
-nature,Take an umbrella,social,,umbrella,2500
-nature,It's a nice day,social,,sun,2798
-nature,Is it going to rain?,social,,rain,7148
-numbers,0,noun,zero,zero,2626
-numbers,1,noun,one,one,2627
-numbers,2,noun,two,two,2628
-numbers,3,noun,three,three,2629
-numbers,4,noun,four,four,2630
-numbers,5,noun,five,five,2631
-numbers,6,noun,six,six,2632
-numbers,7,noun,seven,seven,2633
-numbers,8,noun,eight,eight,2634
-numbers,9,noun,nine,nine,2635
-numbers,10,noun,ten,ten,7025
-numbers,11,noun,eleven,eleven,29260
-numbers,12,noun,twelve,twelve,29262
-numbers,13,noun,thirteen,thirteen,29264
-numbers,14,noun,fourteen,fourteen,29266
-numbers,15,noun,fifteen,fifteen,29268
-numbers,16,noun,sixteen,sixteen,29270
-numbers,17,noun,seventeen,seventeen,29272
-numbers,18,noun,eighteen,eighteen,29274
-numbers,19,noun,nineteen,nineteen,29276
-numbers,20,noun,twenty,twenty,29550
-numbers,30,noun,thirty,thirty,29298
-numbers,40,noun,forty,forty,29320
-numbers,50,noun,fifty,fifty,29342
-numbers,60,noun,sixty,sixty,29364
-numbers,70,noun,seventy,seventy,29388
-numbers,80,noun,eighty,eighty,29410
-numbers,90,noun,ninety,ninety,29430
-numbers,100,noun,one hundred,hundred,29256
-numbers,"1,000",noun,one thousand,one thousand,29258
-numbers,first,adjective,,first,32129
-numbers,second,adjective,,second,15539
-numbers,third,adjective,,third,15543
-numbers,half,noun,,half,19570
-numbers,quarter,noun,,quarter,5436
-numbers,plus,noun,,plus sign,3220
-numbers,minus,noun,,,-
-numbers,times,noun,,multiply,37318
-numbers,divided by,noun,,divide,27069
-numbers,equals,noun,,equal,4667
-numbers,add,verb,,,8026
-numbers,subtract,verb,,,5841
-numbers,count,verb,,,2714
-numbers,number,noun,,number,34771
-numbers,less,adjective,,,5512
-numbers,many,adjective,,,7168
-numbers,few,adjective,,,7209
-numbers,none,pronoun,,,11314
-numbers,pair,noun,,pair,32324
-numbers,dozen,noun,,twelve,29262
-numbers,double,noun,,double,16345
-numbers,total,noun,,total,-
-numbers,percent,noun,,percent,5093
-numbers,more,adjective,,,5508
-numbers,how many?,question,,many,7168
-colors,red,adjective,,,2808
-colors,orange,adjective,,,2888
-colors,yellow,adjective,,,2648
-colors,green,adjective,,,4887
-colors,blue,adjective,,,4869
-colors,purple,adjective,,,2907
-colors,pink,adjective,,,2807
-colors,brown,adjective,,,2923
-colors,black,adjective,,,2886
-colors,white,adjective,,,8043
-colors,gray,adjective,,grey,3340
-colors,gold,adjective,,,6161
-colors,silver,adjective,,,2827
-colors,beige,adjective,,brown,9093
-colors,navy,adjective,,blue,4869
-colors,light,adjective,,light,4679
-colors,dark,adjective,,dark,4710
-colors,bright,adjective,,brightness,8619
-colors,colorful,adjective,,colours,5968
-colors,circle,noun,,,4603
-colors,square,noun,,,4616
-colors,triangle,noun,,,2604
-colors,rectangle,noun,,,4731
-colors,oval,noun,,,4711
-colors,star,noun,,,4644
-colors,heart,noun,,,4613
-colors,diamond,noun,,rhombus,4734
-colors,cross,noun,,,3220
-colors,line,noun,,,7102
-colors,sphere,noun,,ball,3241
-colors,cube,noun,,cube,8308
-colors,arrow,noun,,,5471
-colors,stripes,noun,,stripe,4684
-colors,dots,noun,,spot,-
-colors,plaid,noun,,tartan,-
-colors,checkered,adjective,,chequered,35129
-colors,solid,adjective,,plain,-
-colors,my favorite color,social,,colour,7075
-technology,cell phone,noun,,mobile phone,25269
-technology,computer,noun,,,7190
-technology,laptop,noun,,laptop,7214
-technology,tablet,noun,,tablet,28099
-technology,keyboard,noun,,keyboard,2793
-technology,mouse,noun,,computer mouse,2820
-technology,screen,noun,,screen,2910
-technology,internet,noun,,,37366
-technology,Wi-Fi,noun,,wifi,35503
-technology,email,noun,,email,5432
-technology,text message,noun,,send a whatsapp message,37867
-technology,app,noun,,application,-
-technology,website,noun,,internet,37366
-technology,password,noun,,password,27691
-technology,charger,noun,,charger,27651
-technology,battery,noun,,battery,8320
-technology,headphones,noun,,,5915
-technology,camera,noun,,,24925
-technology,video call,noun,,video,8537
-technology,printer,noun,,printer,26138
-technology,speaker,noun,,speaker,8336
-technology,remote,noun,,remote control,11299
-technology,turn on,verb,,switch on,21818
-technology,turn off,verb,,switch off,27518
-technology,volume,noun,,,38216
-technology,settings,noun,,setting,9172
-technology,Please charge it,social,,charger,27651
-technology,It's not working,social,,broken,32388
-technology,The battery is low,social,,battery,8320
-technology,Can I use your phone?,social,,telephone,26479
-technology,Call my family,social,,telephone,26479
-technology,Take a picture,social,,camera,24925
-technology,Send a message,social,,send a whatsapp message,37867
-technology,Is the Wi-Fi on?,social,,wifi,35503
-technology,I need the password,social,,password,27691
-technology,Turn up the volume,social,,turn up the volume,6218
-technology,my AAC device,noun,my communication device,,-
-holidays,birthday,noun,,,37363
-holidays,party,noun,,,7099
-holidays,wedding,noun,,wedding,24887
-holidays,funeral,noun,,funeral,3195
-holidays,graduation,noun,,graduation,38043
-holidays,Christmas,noun,,,3134
-holidays,Easter,noun,,easter egg,32478
-holidays,Thanksgiving,noun,,turkey,2509
-holidays,Halloween,noun,,halloween,6951
-holidays,New Year,noun,,new year,5071
-holidays,Fourth of July,noun,,fireworks,5474
-holidays,Valentine's Day,noun,,st. valentine's day,19541
-holidays,Memorial Day,noun,,flag,5918
-holidays,Labor Day,noun,,work,6624
-holidays,Mother's Day,noun,,mother,31148
-holidays,Father's Day,noun,,father,2497
-holidays,Lunar New Year,noun,,new year,5071
-holidays,Chuseok,noun,,moon,2933
-holidays,Hanukkah,noun,,candle,6242
-holidays,Ramadan,noun,,moon,2933
-holidays,Eid,noun,,moon,2933
-holidays,Diwali,noun,,light,8619
-holidays,holiday,noun,,holidays,39446
-holidays,gift,noun,,present,25381
-holidays,card,noun,,card,17208
-holidays,Happy holidays,social,,holidays,7099
-holidays,Merry Christmas,social,,christmas,3134
-holidays,Happy New Year,social,,new year,5071
-holidays,Happy Thanksgiving,social,,turkey,2509
-holidays,Happy birthday,social,,birthday,37363
-holidays,I voted,social,,vote,6631
-holidays,I want to vote,social,,vote,6631
-safety,Stop. Don't touch me,social,,stop,7196
-safety,Stop that,social,,stop,7196
-safety,Leave me alone,social,,alone,10213
-safety,Don't do that,social,,no,5526
-safety,I don't want to,social,,no,5526
-safety,I said no,social,,no,5526
-safety,I want to choose,social,,choose,11694
-safety,It's my choice,social,,choose,11694
-safety,I need privacy,social,,private,22637
-safety,Please knock first,social,,knock,4687
-safety,I want to go home,social,,house,6964
-safety,Someone hurt me,social,,hurt,30620
-safety,Someone touched me,social,,touch,3293
-safety,I feel unsafe,social,,danger,25315
-safety,I'm scared,social,,be afraid,39668
-safety,I need help now,social,,help,32648
-safety,Call 911,social,,emergency phone,37501
-safety,Call my caregiver,social,,telephone,26479
-safety,Call my family,social,,telephone,26479
-safety,Get a doctor,social,,doctor,2467
-safety,Get the police,social,,police,37367
-safety,Fire!,social,,fire,4654
-safety,I'm lost,social,,lost,36295
-safety,I'm hurt,social,,hurt,30620
-safety,I can't breathe,social,,breathe,34409
-safety,I'm choking,social,,choke,11167
-safety,I fell,social,,fall,6067
-safety,I'm having a seizure,social,,seizure,-
-safety,I need my medicine,social,,medicine,8163
-safety,I'm allergic,social,,allergy,5372
-safety,I want to tell someone,social,,talk,6517
-safety,I need someone I trust,social,,trust,36694
-safety,Please believe me,social,,believe,-
-safety,That's private,social,,private,22637
-safety,Ask me first,social,,ask,9840
-safety,Don't yell at me,social,,shout,6552
-safety,Don't hit me,social,,hit,8999
-safety,My money is missing,social,,money,4630
-safety,I don't like that,social,,dislike,7179
-safety,I need an advocate,social,,help,32648
-safety,danger,noun,,,25315
-safety,poison,noun,,poison,8248
-safety,smoke,noun,,smoke,6529
-safety,electricity,noun,,electricity,24798
-safety,sharp,adjective,,sharp,5362
-safety,I need an interpreter,social,I need a sign language interpreter.,,24619
+page,word,type,say,search,arasaac,korean,korean_say
+chat,Good morning,social,,morning,25704,좋은 아침이에요,
+chat,Good afternoon,social,,afternoon,7268,안녕하세요,
+chat,Good evening,social,,evening,38567,좋은 저녁이에요,
+chat,See you later,social,,goodbye,6028,나중에 봐요,
+chat,Good night,social,,night,7181,안녕히 주무세요,
+chat,How are you?,social,,hello,6522,어떻게 지내세요?,
+chat,I'm fine,social,,happy,35533,잘 지내요,
+chat,Not so good,social,,sad,35545,별로 안 좋아요,
+chat,Thank you,social,,thanks,8129,감사합니다,
+chat,You're welcome,social,,thanks,8129,천만에요,
+chat,Excuse me,social,,sorry,11625,실례합니다,
+chat,I don't know,social,,know,16885,모르겠어요,
+chat,I understand,social,,understand,11697,알겠어요,
+chat,I don't understand,social,,understand,7180,이해가 안 돼요,
+chat,"Wait, I'm not finished",social,,wait,16697,아직 안 끝났어요,"잠깐만요, 아직 안 끝났어요"
+chat,Not what I meant,social,That's not what I meant.,no,5526,제 말은 그게 아니에요,
+chat,Ask me yes or no,social,Please ask me yes or no.,question,7217,네/아니요로 물어봐요,"네, 아니요로 물어봐 주세요"
+chat,I use this to talk,social,,communicate,27685,저는 이걸로 말해요,
+chat,Please be patient,social,,wait,16697,조금만 기다려 주세요,
+chat,Please say it again,social,,repeat,37163,다시 말해 주세요,
+chat,Please go slower,social,,slow,4676,천천히 해 주세요,
+chat,I need more time,social,,time,28599,시간이 더 필요해요,
+chat,Can you help me?,social,,help,32648,도와주시겠어요?,
+chat,Please come here,social,,come,13356,이리 와 주세요,
+chat,Nice to meet you,social,,meet again,39520,만나서 반가워요,
+chat,What's your name?,social,,name,27357,이름이 뭐예요?,
+chat,I agree,social,,agree,37861,저도 그렇게 생각해요,
+chat,I disagree,social,,disagree with,16002,저는 생각이 달라요,
+chat,I think so,social,,think,8661,그런 것 같아요,
+chat,That's funny,social,,laugh,13354,웃겨요,
+chat,That's great,social,,happy,35533,정말 잘됐네요,
+chat,That's too bad,social,,sad,35545,안타깝네요,
+chat,I like it,social,,like,7124,마음에 들어요,
+chat,I don't like it,social,,dislike,7179,마음에 안 들어요,
+chat,I love you,social,,love,6600,사랑해요,
+chat,I miss you,social,,miss,36909,보고 싶어요,
+chat,Happy birthday,social,,birthday,37363,생일 축하해요,
+chat,Let's go,social,,go,8142,같이 가요,
+chat,Let's talk,social,,talk,6517,같이 이야기해요,
+chat,Tell me more,social,,talk,6517,더 말해 주세요,
+chat,What's up?,social,,hello,6522,무슨 일이에요?,
+chat,What happened?,social,,question,7217,어떻게 된 거예요?,
+chat,How was your day?,social,,day,26799,오늘 하루 어땠어요?,
+chat,What do you think?,social,,think,8661,어떻게 생각하세요?,
+chat,I have a question,social,,question,7217,질문이 있어요,
+chat,I have an idea,social,,have an idea,6019,좋은 생각이 있어요,
+chat,I'm listening,social,,listen,6572,듣고 있어요,
+chat,Look at this,social,,look,6564,이것 좀 보세요,
+chat,Never mind,social,,no,5526,"아니에요, 괜찮아요",
+chat,Of course,social,,yes,5584,물론이죠,
+chat,I'll be right back,social,,return,6630,금방 올게요,
+chat,Call me,social,,telephone,26479,전화해 주세요,
+chat,Text me,social,,send a whatsapp message,37867,문자 주세요,
+chat,Have a nice day,social,,day,26799,좋은 하루 보내세요,
+chat,Take care,social,,care,-,잘 지내세요,
+chat,Me too,social,,also,-,저도요,
+chat,I'm busy,social,,busy,-,바빠요,
+chat,I'm ready,social,,ready,17000,준비됐어요,
+chat,"Be quiet, please",social,,quiet,38050,조용히 해 주세요,
+chat,Can I tell you?,social,Can I tell you something?,talk,6517,말해도 돼요?,할 말이 있는데 들어 주실래요?
+chat,Hello,social,,,6009,안녕하세요,
+chat,Goodbye,social,,,5896,안녕히 가세요,
+chat,Please,social,,,8194,부탁해요,
+chat,Sorry,social,,,38361,죄송해요,
+chat,Maybe,social,,,11696,아마도요,
+chat,I'm not sure,social,,,11696,잘 모르겠어요,
+chat,I changed my mind,social,,,11199,마음이 바뀌었어요,
+chat,I made a mistake,social,,,-,제가 실수했어요,
+chat,This one,other,This one.,,7095,이거요,
+chat,That one,other,That one.,,6906,저거요,
+chat,"Yes, you can",social,,,5584,"네, 돼요",
+chat,"No, you can't",social,,,5526,"아니요, 안 돼요",
+chat,I can't hear you,social,,,5912,잘 안 들려요,
+chat,I can't see well,social,,,3329,잘 안 보여요,
+people,I,pronoun,,,6632,저,
+people,me,pronoun,,,6632,저를,
+people,my,pronoun,,,12264,제,
+people,mine,pronoun,,,12266,제 거,
+people,you,pronoun,,,6625,당신,
+people,your,pronoun,,,12281,당신의,
+people,yours,pronoun,,,12281,당신 거,
+people,we,pronoun,,,7183,우리,
+people,us,pronoun,,,7185,우리를,
+people,our,pronoun,,,12268,우리의,
+people,they,pronoun,,,7032,그 사람들,
+people,them,pronoun,,,7032,그 사람들을,
+people,their,pronoun,,,-,그 사람들의,
+people,he,pronoun,,,6480,그 남자,
+people,his,pronoun,,,12272,그 남자의,
+people,she,pronoun,,,7028,그 여자,
+people,her,pronoun,,,12272,그 여자의,
+people,myself,pronoun,,,-,제 자신,
+people,someone,pronoun,,,37779,누군가,
+people,everyone,pronoun,,,36081,모두,
+people,nobody,pronoun,,,11314,아무도,
+people,mom,noun,,mother,31148,엄마,
+people,dad,noun,,father,2497,아빠,
+people,parents,noun,,,35059,부모님,
+people,sister,noun,,,2422,여자 형제,
+people,brother,noun,,,2423,남자 형제,
+people,grandmother,noun,,,23710,할머니,
+people,grandfather,noun,,,23718,할아버지,
+people,aunt,noun,,,30271,이모,
+people,uncle,noun,,,30255,삼촌,
+people,cousin,noun,,,30340,사촌,
+people,son,noun,,,9887,아들,
+people,daughter,noun,,,9885,딸,
+people,wife,noun,,,8110,아내,
+people,husband,noun,,,8111,남편,
+people,partner,noun,,,10344,배우자,
+people,boyfriend,noun,,,38939,남자 친구,
+people,girlfriend,noun,,,38937,여자 친구,
+people,family,noun,,,2392,가족,
+people,baby,noun,,,6060,아기,
+people,niece,noun,,,30305,여자 조카,
+people,nephew,noun,,,30288,남자 조카,
+people,friend,noun,,,25790,친구,
+people,best friend,noun,,friend,25790,가장 친한 친구,
+people,neighbor,noun,,,37228,이웃,
+people,roommate,noun,,,-,룸메이트,
+people,boss,noun,,,16039,상사,
+people,coworker,noun,,colleague,-,직장 동료,
+people,classmate,noun,,,39421,반 친구,
+people,teacher,noun,,,2457,선생님,
+people,caregiver,noun,,carer,14662,돌보미,
+people,support worker,noun,,assistant,38378,활동지원사,
+people,job coach,noun,,teacher,2457,직업 코치,
+people,case manager,noun,,social worker,5103,사례 관리자,
+people,social worker,noun,,,5103,사회복지사,
+feelings,happy,adjective,,,35533,행복해요,
+feelings,sad,adjective,,,35545,슬퍼요,
+feelings,angry,adjective,,,35539,화나요,
+feelings,scared,adjective,,afraid,39248,무서워요,
+feelings,tired,adjective,,,35537,피곤해요,
+feelings,excited,adjective,,,39090,신나요,
+feelings,nervous,adjective,,,38929,긴장돼요,
+feelings,worried,adjective,,,26985,걱정돼요,
+feelings,lonely,adjective,,,7253,외로워요,
+feelings,bored,adjective,,,35531,심심해요,
+feelings,proud,adjective,,,31408,자랑스러워요,
+feelings,embarrassed,adjective,,,6922,창피해요,
+feelings,frustrated,adjective,,,21820,답답해요,
+feelings,confused,adjective,,,2352,헷갈려요,
+feelings,surprised,adjective,,,35529,놀랐어요,
+feelings,calm,adjective,,,37828,차분해요,
+feelings,relaxed,adjective,,relax,3299,편안해요,
+feelings,upset,adjective,,,3239,속상해요,
+feelings,jealous,adjective,,,30630,질투 나요,
+feelings,shy,adjective,,,8707,부끄러워요,
+feelings,safe,adjective,,,-,안전해요,
+feelings,hurt,adjective,,,30620,상처받았어요,
+feelings,disappointed,adjective,,,11959,실망했어요,
+feelings,grateful,adjective,,thank,38783,고마워요,
+feelings,hopeful,adjective,,hope,32564,기대돼요,
+feelings,stressed,adjective,,,30391,스트레스받아요,
+feelings,overwhelmed,adjective,,,-,너무 벅차요,
+feelings,annoyed,adjective,,,35539,짜증 나요,
+feelings,comfortable,adjective,,,11248,편해요,
+feelings,uncomfortable,adjective,,,32528,불편해요,
+feelings,sleepy,adjective,,sleep,6479,졸려요,
+feelings,hungry,adjective,,,4962,배고파요,
+feelings,thirsty,adjective,,,4963,목말라요,
+feelings,full,adjective,,,26176,배불러요,
+feelings,in love,adjective,,love,6600,사랑에 빠졌어요,
+feelings,silly,adjective,,,24733,장난치고 싶어요,
+feelings,okay,adjective,,ok,31410,괜찮아요,
+feelings,better,adjective,,,11470,나아졌어요,
+feelings,worse,adjective,,,-,더 나빠졌어요,
+feelings,Break please,social,"I need a break, please.",break,6604,쉬고 싶어요,좀 쉬고 싶어요
+feelings,I need space,social,,alone,10213,공간이 필요해요,혼자만의 공간이 필요해요
+feelings,I need a hug,social,,hug,4550,안아 주세요,
+feelings,I want to be alone,social,,alone,10213,혼자 있고 싶어요,
+feelings,I feel better,social,,happy,35533,기분이 나아졌어요,
+feelings,I feel worse,social,,sick,7040,기분이 나빠졌어요,기분이 더 안 좋아졌어요
+feelings,I'm okay,social,,ok,31410,저는 괜찮아요,
+feelings,I'm not okay,social,,sad,35545,저 안 괜찮아요,
+feelings,I'm so happy,social,,happy,35533,너무 행복해요,
+health,pain,noun,,,2367,아픔,
+health,headache,noun,,headache,28651,머리 아파요,
+health,stomachache,noun,,stomach ache,28766,배 아파요,
+health,toothache,noun,,,10263,이가 아파요,
+health,backache,noun,,back pain,7775,허리 아파요,
+health,sore throat,noun,,sore throat,28761,목 아파요,
+health,cough,noun,,,35585,기침,
+health,fever,noun,,,32530,열,
+health,cold,noun,I have a cold.,cold,26384,감기,감기에 걸렸어요
+health,flu,noun,,flu,5479,독감,
+health,allergy,noun,,allergy,5372,알레르기,
+health,nausea,noun,,vomit,7155,메스꺼워요,
+health,vomit,noun,,,2777,토해요,
+health,diarrhea,noun,,diarrhoea,7023,설사,
+health,constipation,noun,,constipation,7097,변비,
+health,dizzy,adjective,,,2464,어지러워요,
+health,rash,noun,,rash,5578,발진,
+health,itchy,adjective,,,11356,가려워요,
+health,swollen,adjective,,,-,부었어요,
+health,bleeding,noun,,bleed,39616,피가 나요,
+health,bruise,noun,,,8170,멍,
+health,cramps,noun,,pain,2367,쥐가 나요,
+health,period,noun,,menstruation,32490,생리,
+health,pad,noun,,sanitary towel,3018,생리대,
+health,tampon,noun,,tampon,6619,탐폰,
+health,seizure,noun,,seizure,31432,발작,
+health,infection,noun,,,35345,감염,
+health,cut,noun,,wound,5484,베였어요,
+health,burn,noun,,burn,10266,데었어요,
+health,sick,adjective,,,7040,아파요,
+health,injury,noun,,wound,38748,부상,
+health,medicine,noun,,,8163,약,
+health,pill,noun,,tablet,34565,알약,
+health,shot,noun,,injection,5601,주사,
+health,vitamins,noun,,vitamin,36504,비타민,
+health,inhaler,noun,,inhaler,6017,흡입기,
+health,bandage,noun,,plaster,5457,반창고,
+health,cream,noun,,cream,3376,연고,
+health,prescription,noun,,prescription,38606,처방전,
+health,pharmacy,noun,,,6497,약국,
+health,doctor,noun,,,2467,의사,
+health,nurse,noun,,,6050,간호사,
+health,dentist,noun,,,2733,치과 의사,
+health,hospital,noun,,,6523,병원,
+health,clinic,noun,,hospital,6523,의원,
+health,ambulance,noun,,,6899,구급차,
+health,appointment,noun,,appointment,16165,예약,
+health,I need a doctor,social,,doctor,2467,의사가 필요해요,
+health,I feel sick,social,,sick,7040,몸이 안 좋아요,
+health,Where does it hurt?,social,,pain,2367,어디가 아파요?,
+health,It hurts here,social,,pain,2367,여기가 아파요,
+health,I need my medicine,social,,medicine,8163,약이 필요해요,
+health,I need the restroom,social,,toilet,5921,화장실 가고 싶어요,
+health,I'm allergic to this,social,,allergy,5372,이거 알레르기예요,저는 이거 알레르기가 있어요
+health,I need to lie down,social,,bed,25900,눕고 싶어요,
+health,I need water,social,,water,4768,물이 필요해요,
+health,wheelchair,noun,,,6212,휠체어,
+health,walker,noun,,,5902,보행기,
+health,cane,noun,,walking stick,39130,지팡이,
+health,crutches,noun,,,6154,목발,
+health,glasses,noun,,,3329,안경,
+health,hearing aid,noun,,,5912,보청기,
+health,sore,adjective,,,30620,욱신거려요,
+health,I'm in pain,social,,,2367,저 많이 아파요,
+health,I had an accident,social,,,-,사고가 났어요,
+health,Medicine time?,social,Is it time for my medicine?,,8163,약 먹을 시간이에요?,
+body,head,noun,,,2673,머리,
+body,hair,noun,,,2851,머리카락,
+body,face,noun,,,2684,얼굴,
+body,eye,noun,,,6573,눈,
+body,ear,noun,,,2871,귀,
+body,nose,noun,,,2887,코,
+body,mouth,noun,,,2663,입,
+body,tooth,noun,,tooth,10267,이,
+body,tongue,noun,,,2944,혀,
+body,lips,noun,,lip,-,입술,
+body,neck,noun,,,2727,목,
+body,shoulder,noun,,,2977,어깨,
+body,arm,noun,,,2669,팔,
+body,elbow,noun,,,2707,팔꿈치,
+body,wrist,noun,,,2904,손목,
+body,hand,noun,,,2928,손,
+body,finger,noun,,,3298,손가락,
+body,thumb,noun,,,7799,엄지손가락,
+body,chest,noun,,,2853,가슴,
+body,back,noun,,,2748,등,
+body,stomach,noun,,,3309,배,
+body,belly button,noun,,navel,-,배꼽,
+body,hip,noun,,,3000,골반,
+body,leg,noun,,,8666,다리,
+body,knee,noun,,,2810,무릎,
+body,ankle,noun,,,3405,발목,
+body,foot,noun,,,25327,발,
+body,toe,noun,,,-,발가락,
+body,skin,noun,,,2840,피부,
+body,bone,noun,,,2972,뼈,
+body,heart,noun,,,4613,심장,
+body,lungs,noun,,lung,8365,폐,
+body,brain,noun,,,2696,뇌,
+body,throat,noun,,,3332,목구멍,
+body,breasts,noun,,breast,2853,유방,
+body,penis,noun,,penis,3362,음경,
+body,vagina,noun,,vagina,3410,질,
+body,testicles,noun,,testicle,-,고환,
+body,buttocks,noun,,buttock,26030,엉덩이,
+body,anus,noun,,anus,39783,항문,
+body,private parts,noun,,private,39684,소중한 부위,
+body,chin,noun,,,2991,턱,
+body,cheek,noun,,,2919,볼,
+body,forehead,noun,,,3326,이마,
+body,eyebrow,noun,,,3011,눈썹,
+body,beard,noun,,,2657,수염,
+food,food,noun,,,4610,음식,
+food,breakfast,noun,,,4626,아침밥,
+food,lunch,noun,,,4611,점심밥,
+food,dinner,noun,,,4592,저녁밥,
+food,snack,noun,,,29090,간식,
+food,dessert,noun,,,7216,후식,
+food,bread,noun,,,2494,빵,
+food,rice,noun,,,6911,밥,
+food,noodles,noun,,,8584,국수,
+food,pasta,noun,,,8652,파스타,
+food,cereal,noun,,,34749,시리얼,
+food,egg,noun,,,2427,달걀,
+food,cheese,noun,,,2541,치즈,
+food,butter,noun,,,2461,버터,
+food,meat,noun,,,2316,고기,
+food,chicken,noun,,,4952,닭고기,
+food,beef,noun,,,25630,소고기,
+food,pork,noun,,,25622,돼지고기,
+food,fish,noun,,,2520,생선,
+food,shrimp,noun,,,8350,새우,
+food,bacon,noun,,,2994,베이컨,
+food,sausage,noun,,,6647,소시지,
+food,ham,noun,,,2433,햄,
+food,soup,noun,,,2573,수프,
+food,salad,noun,,,2377,샐러드,
+food,sandwich,noun,,,2281,샌드위치,
+food,pizza,noun,,,2527,피자,
+food,hamburger,noun,,,2419,햄버거,
+food,hot dog,noun,,sausage,7201,핫도그,
+food,fries,noun,,chips,8653,감자튀김,
+food,tacos,noun,,sandwich,39698,타코,
+food,burrito,noun,,sandwich,10219,부리토,
+food,sushi,noun,,,38993,초밥,
+food,tofu,noun,,soy,38557,두부,
+food,beans,noun,,bean,3294,콩,
+food,nuts,noun,,nut,20105,견과류,
+food,peanut butter,noun,,peanut,8338,땅콩버터,
+food,jelly,noun,,jam,2470,잼,
+food,honey,noun,,,2911,꿀,
+food,sugar,noun,,,25560,설탕,
+food,salt,noun,,,25576,소금,
+food,I'm hungry,social,,hungry,4962,배고파요,
+food,sweet,adjective,,,4636,달아요,
+food,sour,adjective,,,-,셔요,
+food,spicy,adjective,,,4719,매워요,
+food,delicious,adjective,,,32340,맛있어요,
+fruit,apple,noun,,,2462,사과,
+fruit,banana,noun,,,2530,바나나,
+fruit,orange,noun,,,2483,오렌지,
+fruit,grapes,noun,,grape,3247,포도,
+fruit,strawberry,noun,,,2400,딸기,
+fruit,blueberry,noun,,berry,36488,블루베리,
+fruit,raspberry,noun,,,36540,라즈베리,
+fruit,watermelon,noun,,,2557,수박,
+fruit,melon,noun,,,2469,멜론,
+fruit,peach,noun,,,2468,복숭아,
+fruit,pear,noun,,,2561,서양배,
+fruit,plum,noun,,,8305,자두,
+fruit,cherry,noun,,,8303,체리,
+fruit,pineapple,noun,,,2525,파인애플,
+fruit,mango,noun,,,16813,망고,
+fruit,lemon,noun,,,3022,레몬,
+fruit,lime,noun,,,15453,라임,
+fruit,kiwi,noun,,,2955,키위,
+fruit,grapefruit,noun,,,13352,자몽,
+fruit,coconut,noun,,,10224,코코넛,
+fruit,avocado,noun,,,8009,아보카도,
+fruit,pomegranate,noun,,,37869,석류,
+fruit,apricot,noun,,,2983,살구,
+fruit,fig,noun,,,2979,무화과,
+fruit,persimmon,noun,,fruit,13074,감,
+fruit,Asian pear,noun,,pear,2561,배,
+fruit,tangerine,noun,,mandarin,11298,귤,
+fruit,dates,noun,,date fruit,11227,대추야자,
+vegetables,potato,noun,,,2503,감자,
+vegetables,tomato,noun,,,2594,토마토,
+vegetables,carrot,noun,,,2619,당근,
+vegetables,onion,noun,,,2323,양파,
+vegetables,garlic,noun,,,2641,마늘,
+vegetables,lettuce,noun,,,2446,상추,
+vegetables,cabbage,noun,,,2708,양배추,
+vegetables,broccoli,noun,,,23853,브로콜리,
+vegetables,corn,noun,,,4879,옥수수,
+vegetables,peas,noun,,pea,23847,완두콩,
+vegetables,green beans,noun,,bean,8354,껍질콩,
+vegetables,spinach,noun,,,8311,시금치,
+vegetables,cucumber,noun,,,2847,오이,
+vegetables,celery,noun,,,8492,셀러리,
+vegetables,bell pepper,noun,,pepper,2838,피망,
+vegetables,mushroom,noun,,,10220,버섯,
+vegetables,pumpkin,noun,,,2679,호박,
+vegetables,sweet potato,noun,,potato,36354,고구마,
+vegetables,radish,noun,,,8678,무,
+vegetables,zucchini,noun,,courgette,2678,애호박,
+vegetables,eggplant,noun,,aubergine,2660,가지,
+vegetables,cauliflower,noun,,,23953,콜리플라워,
+vegetables,asparagus,noun,,,2384,아스파라거스,
+vegetables,beets,noun,,beetroot,26370,비트,
+vegetables,bean sprouts,noun,,sprout,17183,콩나물,
+vegetables,seaweed,noun,,,6040,미역,
+vegetables,kale,noun,,cabbage,2708,케일,
+vegetables,ginger,noun,,,37252,생강,
+meals,breakfast,noun,,,4626,아침밥,
+meals,lunch,noun,,,4611,점심밥,
+meals,dinner,noun,,,4592,저녁밥,
+meals,brunch,noun,,breakfast,4626,브런치,
+meals,snack,noun,,,32486,간식,
+meals,dessert,noun,,,7216,후식,
+meals,menu,noun,,menu,32514,메뉴,
+meals,plate,noun,,,16857,접시,
+meals,bowl,noun,,,3257,그릇,
+meals,fork,noun,,,2588,포크,
+meals,knife,noun,,,4931,나이프,
+meals,spoon,noun,,,2362,숟가락,
+meals,chopsticks,noun,,chopstick,36564,젓가락,
+meals,napkin,noun,,,36303,냅킨,
+meals,straw,noun,,,6164,빨대,
+meals,table,noun,,,3129,식탁,
+meals,waiter,noun,,waiter,6072,종업원,
+meals,I'm hungry,social,,hungry,4962,배고파요,
+meals,I'm full,social,,full,26176,배불러요,
+meals,"More, please",social,,more,5508,더 주세요,
+meals,"No more, thank you",social,,no,5526,이제 됐어요,"이제 됐어요, 감사합니다"
+meals,I'm allergic,social,,allergy,5372,알레르기가 있어요,
+meals,Can I have the check?,social,,bill,38971,계산서 주세요,
+meals,Can I order?,social,,order,25062,주문해도 돼요?,
+meals,"To go, please",social,,take away,36107,포장해 주세요,
+meals,Pass the salt,social,,salt,25576,소금 좀 주세요,
+meals,I'd like water,social,,water,4768,물 주세요,
+meals,What's good here?,social,,menu,32514,여기 뭐가 맛있어요?,
+meals,Table for two,social,,table,3129,두 명이에요,
+meals,It's too hot,social,,hot,2300,너무 뜨거워요,
+meals,It's delicious,social,,delicious,32340,맛있어요,
+meals,I don't like it,social,,dislike,7179,입맛에 안 맞아요,
+meals,I want something else,social,,different,4628,다른 거 주세요,
+meals,"No spicy, please",social,,spicy,4719,안 맵게 해 주세요,
+korean_food,kimchi,noun,,cabbage,2708,김치,
+korean_food,bibimbap,noun,,rice,39387,비빔밥,
+korean_food,bulgogi,noun,,meat,2316,불고기,
+korean_food,galbi,noun,,meat,2316,갈비,
+korean_food,japchae,noun,,noodles,25486,잡채,
+korean_food,tteokbokki,noun,,rice,16827,떡볶이,
+korean_food,kimbap,noun,,sushi,38993,김밥,
+korean_food,samgyeopsal,noun,,bacon,2994,삼겹살,
+korean_food,sundubu jjigae,noun,,soup,2573,순두부찌개,
+korean_food,kimchi jjigae,noun,,soup,2573,김치찌개,
+korean_food,doenjang jjigae,noun,,soup,2573,된장찌개,
+korean_food,samgyetang,noun,,soup,16049,삼계탕,
+korean_food,seolleongtang,noun,,soup,16043,설렁탕,
+korean_food,gamjatang,noun,,soup,2573,감자탕,
+korean_food,naengmyeon,noun,,noodles,8584,냉면,
+korean_food,ramyeon,noun,,noodles,8584,라면,
+korean_food,jajangmyeon,noun,,noodles,8584,짜장면,
+korean_food,kalguksu,noun,,noodles,38994,칼국수,
+korean_food,mandu,noun,,dumpling,37003,만두,
+korean_food,pajeon,noun,,pancakes,37849,파전,
+korean_food,hotteok,noun,,pancakes,37849,호떡,
+korean_food,banchan,noun,,salad,2377,반찬,
+korean_food,kongnamul,noun,,sprout,17183,콩나물,
+korean_food,kkakdugi,noun,,radish,8678,깍두기,
+korean_food,gyeran jjim,noun,,egg,2427,계란찜,
+korean_food,dakgalbi,noun,,chicken,2533,닭갈비,
+korean_food,Korean fried chicken,noun,,chicken,24817,치킨,
+korean_food,bossam,noun,,pork,25622,보쌈,
+korean_food,Korean BBQ,noun,,meat,2316,고기구이,
+korean_food,gochujang,noun,,sauce,35735,고추장,
+korean_food,doenjang,noun,,sauce,35735,된장,
+korean_food,ssamjang,noun,,sauce,35735,쌈장,
+korean_food,gim,noun,,seaweed,6040,김,
+korean_food,miyeok guk,noun,,seaweed,38007,미역국,
+korean_food,tteok,noun,,cake,2502,떡,
+korean_food,bingsu,noun,,ice cream,38470,빙수,
+snacks,cookie,noun,,,3331,쿠키,
+snacks,cake,noun,,,2502,케이크,
+snacks,candy,noun,,,2686,사탕,
+snacks,chocolate,noun,,,25940,초콜릿,
+snacks,ice cream,noun,,,2420,아이스크림,
+snacks,chips,noun,,crisps,2505,감자칩,
+snacks,popcorn,noun,,,5534,팝콘,
+snacks,pretzel,noun,,,39058,프레첼,
+snacks,crackers,noun,,biscuit,8312,크래커,
+snacks,cupcake,noun,,cake,8623,컵케이크,
+snacks,donut,noun,,doughnut,8212,도넛,
+snacks,pie,noun,,,16651,파이,
+snacks,brownie,noun,,cake,38503,브라우니,
+snacks,cheesecake,noun,,cake,38499,치즈케이크,
+snacks,gum,noun,,chewing gum,8724,껌,
+snacks,granola bar,noun,,cereal,35899,그래놀라바,
+snacks,pudding,noun,,dessert,37102,푸딩,
+snacks,gummies,noun,,sweets,7118,젤리,
+snacks,candy bar,noun,,chocolate,25940,초코바,
+snacks,pastry,noun,,pastry,32476,페이스트리,
+snacks,muffin,noun,,cake,27903,머핀,
+snacks,bagel,noun,,bread,2494,베이글,
+snacks,croissant,noun,,pastry,32476,크루아상,
+snacks,cotton candy,noun,,sweets,2686,솜사탕,
+snacks,marshmallow,noun,,sweets,2686,마시멜로,
+snacks,fruit snacks,noun,,sweets,28339,과일 젤리,
+snacks,trail mix,noun,,nut,20105,견과류 믹스,
+snacks,rice cake,noun,,cake,2502,떡,
+snacks,I want something sweet,social,,sweet,2686,단 거 먹고 싶어요,
+snacks,Just a little,social,,little,4716,조금만 주세요,
+drinks,water,noun,,,32464,물,
+drinks,milk,noun,,,2445,우유,
+drinks,juice,noun,,,11461,주스,
+drinks,coffee,noun,,,24479,커피,
+drinks,tea,noun,,,29802,차,
+drinks,soda,noun,,soft drink,4732,탄산음료,
+drinks,hot chocolate,noun,,chocolate,6448,핫초코,
+drinks,lemonade,noun,,lemon,3022,레모네이드,
+drinks,orange juice,noun,,orange,2483,오렌지주스,
+drinks,apple juice,noun,,apple,2462,사과주스,
+drinks,sparkling water,noun,,water,38420,탄산수,
+drinks,iced tea,noun,,tea,37734,아이스티,
+drinks,iced coffee,noun,,coffee,24479,아이스커피,
+drinks,latte,noun,,coffee,24479,라테,
+drinks,smoothie,noun,,milkshake,8503,스무디,
+drinks,milkshake,noun,,,8503,밀크셰이크,
+drinks,beer,noun,,,2330,맥주,
+drinks,wine,noun,,,2614,와인,
+drinks,energy drink,noun,,drink,4575,에너지 음료,
+drinks,sports drink,noun,,drink,4575,이온 음료,
+drinks,protein shake,noun,,milkshake,8503,단백질 셰이크,
+drinks,hot water,noun,,water,32464,뜨거운 물,
+drinks,ice,noun,,ice,7128,얼음,
+drinks,cup,noun,,,2582,컵,
+drinks,bottle,noun,,,2288,병,
+drinks,straw,noun,,,6164,빨대,
+drinks,decaf,noun,,coffee,24479,디카페인,
+drinks,creamer,noun,,milk,2445,커피 크림,
+drinks,I'm thirsty,social,,thirsty,4963,목말라요,
+drinks,"More, please",social,,more,5508,더 주세요,
+actions,need,verb,,,37160,필요해요,
+actions,have,verb,,,7271,있어요,
+actions,know,verb,,,16885,알아요,
+actions,think,verb,,,8661,생각해요,
+actions,walk,verb,,,6044,걸어요,
+actions,run,verb,,,6465,뛰어요,
+actions,sit,verb,,,6611,앉아요,
+actions,stand,verb,,,13370,일어서요,
+actions,sleep,verb,,,6479,자요,
+actions,wake up,verb,,,8989,일어나요,
+actions,wait,verb,,,16697,기다려요,
+actions,give,verb,,,28431,줘요,
+actions,take,verb,,,10148,가져가요,
+actions,bring,verb,,,7280,가져와요,
+actions,buy,verb,,,6457,사요,
+actions,pay,verb,,,9014,돈 내요,
+actions,find,verb,,,24773,찾아요,
+actions,lose,verb,,,24779,잃어버렸어요,
+actions,learn,verb,,,37810,배워요,
+actions,read,verb,,,7141,읽어요,
+actions,write,verb,,,2380,써요,
+actions,draw,verb,,,8088,그려요,
+actions,listen,verb,,,6572,들어요,
+actions,hear,verb,,,6572,들려요,
+actions,see,verb,,,6564,보여요,
+actions,watch,verb,,,8718,봐요,
+actions,talk,verb,,,6517,이야기해요,
+actions,tell,verb,,,9693,말해 줘요,
+actions,ask,verb,,,9840,물어봐요,
+actions,answer,verb,,,9031,대답해요,
+actions,call,verb,,telephone,4691,전화해요,
+actions,text,verb,,message,37867,문자 보내요,
+actions,show,verb,,,16823,보여 줘요,
+actions,meet,verb,,meeting,8207,만나요,
+actions,visit,verb,,,27125,방문해요,
+actions,love,verb,,,6600,사랑해요,
+actions,hate,verb,,,38936,싫어해요,
+actions,hug,verb,,,4550,안아요,
+actions,wave,verb,,,6522,손 흔들어요,
+actions,point,verb,,,6612,가리켜요,
+actions,push,verb,,,6485,밀어요,
+actions,pull,verb,,pull down,11751,당겨요,
+actions,carry,verb,,,6553,들고 가요,
+actions,lift,verb,,,36073,들어 올려요,
+actions,drop,verb,,,5447,떨어뜨려요,
+actions,throw,verb,,,6543,던져요,
+actions,catch,verb,,,39647,잡아요,
+actions,kick,verb,,,5961,차요,
+actions,cut,verb,,,5975,잘라요,
+actions,close,verb,,,24976,닫아요,
+actions,lock,verb,,,3261,잠가요,
+actions,unlock,verb,,,11161,잠금 풀어요,
+actions,start,verb,,,40025,시작해요,
+actions,finish,verb,,,28429,끝내요,
+actions,try,verb,,,26144,해 봐요,
+actions,use,verb,,,15485,사용해요,
+actions,share,verb,,,38900,나눠요,
+actions,hold,verb,,,38011,잡고 있어요,
+actions,touch,verb,,,3293,만져요,
+actions,move,verb,,,27371,옮겨요,
+actions,wash,verb,,,8977,씻어요,
+actions,brush,verb,,,5425,닦아요,
+actions,clean,verb,,,3351,청소해요,
+actions,cook,verb,,,2342,요리해요,
+actions,bake,verb,,,5487,구워요,
+actions,mix,verb,,,5515,섞어요,
+actions,understand,verb,,,11697,이해해요,
+actions,remember,verb,,,37369,기억해요,
+actions,forget,verb,,,26258,잊어버려요,
+actions,choose,verb,,,11694,골라요,
+actions,leave,verb,,,2806,떠나요,
+actions,send,verb,,,27359,보내요,
+actions,wear,verb,,,6627,입어요,
+actions,rest,verb,,,3299,쉬어요,
+describe,big,adjective,,,4658,커요,
+describe,small,adjective,,,4716,작아요,
+describe,tall,adjective,,,25782,키가 커요,
+describe,short,adjective,,,25839,짧아요,
+describe,long,adjective,,,26162,길어요,
+describe,thin,adjective,,,10200,얇아요,
+describe,heavy,adjective,,,27025,무거워요,
+describe,light,adjective,,light,4679,가벼워요,
+describe,hot,adjective,,,2300,뜨거워요,
+describe,cold,adjective,,,4652,차가워요,
+describe,warm,adjective,,,8521,따뜻해요,
+describe,cool,adjective,,,27735,시원해요,
+describe,wet,adjective,,,25253,젖었어요,
+describe,dry,adjective,,,4741,건조해요,
+describe,clean,adjective,,,26172,깨끗해요,
+describe,dirty,adjective,,,4750,더러워요,
+describe,new,adjective,,,4705,새거예요,
+describe,old,adjective,,,4770,오래됐어요,
+describe,young,adjective,,,4673,젊어요,
+describe,good,adjective,,,4581,좋아요,
+describe,bad,adjective,,,5504,나빠요,
+describe,better,adjective,,,11470,더 좋아요,
+describe,worse,adjective,,,-,더 나빠요,
+describe,right,adjective,,,9202,맞아요,
+describe,wrong,adjective,,,22198,틀렸어요,
+describe,easy,adjective,,,4645,쉬워요,
+describe,hard,adjective,,difficult,4629,어려워요,
+describe,fast,adjective,,,37850,빨라요,
+describe,slow,adjective,,,4676,느려요,
+describe,loud,adjective,,,-,시끄러워요,
+describe,quiet,adjective,,,38050,조용해요,
+describe,soft,adjective,,,4578,부드러워요,
+describe,firm,adjective,,hard,4637,단단해요,
+describe,full,adjective,,,26176,가득 찼어요,
+describe,empty,adjective,,,26527,비었어요,
+describe,closed,adjective,,,4596,닫혔어요,
+describe,beautiful,adjective,,,11194,아름다워요,
+describe,ugly,adjective,,,26090,못생겼어요,
+describe,nice,adjective,,,8484,멋져요,
+describe,mean,adjective,,unkind,-,못됐어요,
+describe,kind,adjective,,,33994,친절해요,
+describe,funny,adjective,,,24733,웃겨요,
+describe,strange,adjective,,,9853,이상해요,
+describe,important,adjective,,,11471,중요해요,
+describe,special,adjective,,,-,특별해요,
+describe,dangerous,adjective,,danger,25315,위험해요,
+describe,expensive,adjective,,,4589,비싸요,
+describe,cheap,adjective,,,4574,싸요,
+describe,free,adjective,,,11474,공짜예요,
+describe,busy,adjective,,,-,바빠요,
+describe,ready,adjective,,,17000,준비됐어요,
+describe,late,adjective,,,37780,늦었어요,
+describe,early,adjective,,,-,일러요,
+describe,sharp,adjective,,,5362,날카로워요,
+describe,smooth,adjective,,,4685,매끄러워요,
+describe,rough,adjective,,,4568,거칠어요,
+describe,sticky,adjective,,,25307,끈적거려요,
+describe,shiny,adjective,,,-,반짝거려요,
+describe,broken,adjective,,,32388,고장 났어요,
+describe,strong,adjective,,,25121,힘이 세요,
+describe,weak,adjective,,,25044,약해요,
+describe,healthy,adjective,,,12293,건강해요,
+describe,very,adverb,,,25708,아주,
+describe,too,adverb,,,39188,너무,
+describe,enough,adverb,,,28429,충분해요,
+describe,a little,adverb,,,5546,조금,
+describe,a lot,adverb,,,5521,많이,
+describe,another,adjective,,,17054,하나 더,
+describe,favorite,adjective,,,30012,가장 좋아하는,
+describe,with,preposition,,,7064,같이,
+describe,without,preposition,,,7813,없이,
+describe,but,other,,,11377,하지만,
+describe,because,other,,,11348,왜냐하면,
+places,home,noun,,house,6964,집,
+places,house,noun,,,6964,주택,
+places,apartment,noun,,flat,38665,아파트,
+places,school,noun,,,32446,학교,
+places,work,noun,,work,6624,직장,
+places,office,noun,,,36089,사무실,
+places,store,noun,,shop,35695,가게,
+places,grocery store,noun,,supermarket,3389,식료품점,
+places,supermarket,noun,,,3389,마트,
+places,mall,noun,,shopping centre,11211,쇼핑몰,
+places,restaurant,noun,,,32408,식당,
+places,cafe,noun,,cafe,28889,카페,
+places,park,noun,,,30609,공원,
+places,library,noun,,,6063,도서관,
+places,hospital,noun,,,6523,병원,
+places,clinic,noun,,hospital,6523,의원,
+places,pharmacy,noun,,,6497,약국,
+places,bank,noun,,,3062,은행,
+places,post office,noun,,,36233,우체국,
+places,church,noun,,,3118,교회,
+places,temple,noun,,temple,8231,절,
+places,mosque,noun,,,24177,이슬람 사원,
+places,gym,noun,,gym,24785,헬스장,
+places,pool,noun,,swimming pool,30516,수영장,
+places,beach,noun,,,30518,해변,
+places,movie theater,noun,,cinema,30387,영화관,
+places,museum,noun,,,32406,박물관,
+places,zoo,noun,,,4773,동물원,
+places,airport,noun,,,6031,공항,
+places,bus stop,noun,,,2499,버스 정류장,
+places,train station,noun,,station,29905,기차역,
+places,gas station,noun,,petrol station,32404,주유소,
+places,parking lot,noun,,car park,24755,주차장,
+places,street,noun,,street,2299,거리,
+places,city,noun,,,2704,도시,
+places,town,noun,,,2823,마을,
+places,neighborhood,noun,,street,2299,동네,
+places,restroom,noun,,toilet,5921,화장실,
+places,elevator,noun,,lift,2260,엘리베이터,
+places,stairs,noun,,stair,2379,계단,
+places,entrance,noun,,entrance,37334,입구,
+places,exit,noun,,exit,37332,출구,
+places,day program,noun,,school,32446,주간 보호 센터,
+places,group home,noun,,house,6964,그룹홈,
+places,community center,noun,,centre,36247,커뮤니티 센터,
+places,barber shop,noun,,barber chair,35897,이발소,
+places,inside,preposition,,,5439,안,
+places,outside,preposition,,,5475,밖,
+places,near,preposition,,,5367,가까워요,
+places,far,preposition,,,30385,멀어요,
+house,kitchen,noun,,,10752,부엌,
+house,bathroom,noun,,,6929,욕실,
+house,bedroom,noun,,,5988,침실,
+house,living room,noun,,sitting room,6211,거실,
+house,dining room,noun,,,5970,다이닝룸,
+house,garage,noun,,,16975,차고,
+house,yard,noun,,garden,2974,마당,
+house,porch,noun,,porch,37045,현관,
+house,door,noun,,,3244,문,
+house,window,noun,,,2611,창문,
+house,wall,noun,,,2860,벽,
+house,floor,noun,,,2575,바닥,
+house,ceiling,noun,,,2583,천장,
+house,roof,noun,,,2584,지붕,
+house,stairs,noun,,stair,2379,계단,
+house,hallway,noun,,corridor,16315,복도,
+house,closet,noun,,wardrobe,2258,벽장,
+house,basement,noun,,cellar,27608,지하실,
+house,balcony,noun,,,8254,발코니,
+house,key,noun,,,8153,열쇠,
+house,doorbell,noun,,bell,5949,초인종,
+house,mailbox,noun,,letterbox,2293,우편함,
+house,front door,noun,,door,3244,현관문,
+house,back door,noun,,door,3244,뒷문,
+house,couch,noun,,sofa,25479,소파,
+house,chair,noun,,,3155,의자,
+house,table,noun,,,3129,탁자,
+house,lamp,noun,,,4936,램프,
+house,Turn on the light,social,,light,8619,불 켜 주세요,
+house,Turn off the light,social,,light,8619,불 꺼 주세요,
+house,Open the window,social,,window,2611,창문 열어 주세요,
+house,Close the door,social,,door,3244,문 닫아 주세요,
+house,It's too hot in here,social,,hot,28655,여기 너무 더워요,
+house,It's too cold in here,social,,cold,35557,여기 너무 추워요,
+kitchen,refrigerator,noun,,,3272,냉장고,
+kitchen,freezer,noun,,freezer,39938,냉동실,
+kitchen,stove,noun,,cooker,2341,가스레인지,
+kitchen,oven,noun,,,2426,오븐,
+kitchen,microwave,noun,,,2473,전자레인지,
+kitchen,sink,noun,,,2399,싱크대,
+kitchen,dishwasher,noun,,,2444,식기세척기,
+kitchen,faucet,noun,,tap,2414,수도꼭지,
+kitchen,counter,noun,,worktop,24025,조리대,
+kitchen,cabinet,noun,,cupboard,23753,찬장,
+kitchen,drawer,noun,,,6070,서랍,
+kitchen,pot,noun,,saucepan,3231,냄비,
+kitchen,pan,noun,,frying pan,2558,프라이팬,
+kitchen,kettle,noun,,,39004,주전자,
+kitchen,toaster,noun,,,2598,토스터,
+kitchen,blender,noun,,,17175,믹서기,
+kitchen,rice cooker,noun,,pressure cooker,9087,밥솥,
+kitchen,coffee maker,noun,,coffee,24479,커피 메이커,
+kitchen,plate,noun,,,16857,접시,
+kitchen,bowl,noun,,,3257,그릇,
+kitchen,cup,noun,,,2582,컵,
+kitchen,mug,noun,,,9091,머그잔,
+kitchen,glass,noun,,,2610,유리컵,
+kitchen,fork,noun,,,2588,포크,
+kitchen,knife,noun,,,4931,칼,
+kitchen,spoon,noun,,,2362,숟가락,
+kitchen,chopsticks,noun,,chopstick,36564,젓가락,
+kitchen,spatula,noun,,spatula,8572,뒤집개,
+kitchen,ladle,noun,,ladle,2320,국자,
+kitchen,cutting board,noun,,chopping board,9090,도마,
+kitchen,can opener,noun,,tin opener,17338,깡통 따개,
+kitchen,tongs,noun,,tongs,9088,집게,
+kitchen,measuring cup,noun,,jug,2435,계량컵,
+kitchen,I'm cooking,social,,cook,2342,요리하고 있어요,
+kitchen,Dinner is ready,social,,dinner,4592,저녁 다 됐어요,
+kitchen,Can you help me cook?,social,,cook,2342,요리 도와주세요,요리 도와주시겠어요?
+kitchen,I'll wash the dishes,social,,wash,30969,제가 설거지할게요,
+kitchen,"It's hot, be careful",social,,hot,26716,"뜨거워요, 조심!","뜨거워요, 조심하세요"
+bathroom,toilet,noun,,,5921,변기,
+bathroom,shower,noun,,,2370,샤워기,
+bathroom,bathtub,noun,,bath,32142,욕조,
+bathroom,sink,noun,,sink,2399,세면대,
+bathroom,towel,noun,,,2593,수건,
+bathroom,soap,noun,,,8094,비누,
+bathroom,shampoo,noun,,shampoo,2699,샴푸,
+bathroom,conditioner,noun,,shampoo,2699,린스,
+bathroom,toothbrush,noun,,,38813,칫솔,
+bathroom,toothpaste,noun,,,2858,치약,
+bathroom,floss,noun,,dental floss,9144,치실,
+bathroom,mouthwash,noun,,mouthwash,8561,가글,
+bathroom,toilet paper,noun,,toilet paper,2862,화장지,
+bathroom,tissue,noun,,,8647,티슈,
+bathroom,comb,noun,,,2852,빗,
+bathroom,hairbrush,noun,,brush,2695,머리빗,
+bathroom,razor,noun,,razor,2726,면도기,
+bathroom,shaving cream,noun,,shave,32691,면도 크림,
+bathroom,deodorant,noun,,deodorant,2735,데오도란트,
+bathroom,lotion,noun,,cream,8515,로션,
+bathroom,mirror,noun,,,8573,거울,
+bathroom,Use the restroom,social,I need to use the restroom.,toilet,5921,화장실 가고 싶어요,
+bathroom,Help in bathroom,social,I need help in the bathroom.,toilet,5921,화장실에서 도와주세요,
+bathroom,Please give me privacy,social,,private,22637,혼자 있게 해 주세요,
+bathroom,I need to be changed,social,,change,37360,갈아 주세요,
+bathroom,I need a pad,social,,sanitary towel,3018,생리대가 필요해요,
+bathroom,I'm finished,social,,finish,28429,다 했어요,
+bathroom,Please knock first,social,,knock,4687,먼저 노크해 주세요,
+bathroom,The water is too hot,social,,hot,2300,물이 너무 뜨거워요,
+bathroom,The water is too cold,social,,cold,4652,물이 너무 차가워요,
+bedroom,bed,noun,,,25900,침대,
+bedroom,pillow,noun,,,2250,베개,
+bedroom,blanket,noun,,blanket,2459,담요,
+bedroom,sheet,noun,,sheet,8367,침대 시트,
+bedroom,mattress,noun,,,8078,매트리스,
+bedroom,pajamas,noun,,pyjama,2522,잠옷,
+bedroom,nightstand,noun,,bedside table,3295,협탁,
+bedroom,lamp,noun,,,4936,램프,
+bedroom,alarm clock,noun,,alarm clock,5560,알람 시계,
+bedroom,closet,noun,,wardrobe,2258,옷장,
+bedroom,dresser,noun,,chest of drawers,16281,서랍장,
+bedroom,hanger,noun,,hanger,2846,옷걸이,
+bedroom,slippers,noun,,slipper,8333,슬리퍼,
+bedroom,robe,noun,,dressing gown,36499,가운,
+bedroom,curtains,noun,,curtain,8344,커튼,
+bedroom,nightlight,noun,,light,8619,수면등,
+bedroom,comforter,noun,,duvet,16297,이불,
+bedroom,I'm tired,social,,tired,35537,피곤해요,
+bedroom,I can't sleep,social,,sleep,6479,잠이 안 와요,
+bedroom,Turn off the light,social,,light,8619,불 꺼 주세요,
+bedroom,Good night,social,,night,7181,안녕히 주무세요,
+bedroom,I want to rest,social,,rest,16643,쉬고 싶어요,
+bedroom,Time for bed,social,,bed,25900,잘 시간이에요,
+bedroom,I had a bad dream,social,,nightmare,24272,나쁜 꿈을 꿨어요,
+bedroom,I need another blanket,social,,blanket,2459,담요 더 필요해요,담요가 하나 더 필요해요
+bedroom,I'm cold,social,,cold,35557,추워요,
+cleaning,broom,noun,,,2693,빗자루,
+cleaning,mop,noun,,,2908,대걸레,
+cleaning,vacuum cleaner,noun,,vacuum cleaner,3227,청소기,
+cleaning,dustpan,noun,,dustpan,2818,쓰레받기,
+cleaning,bucket,noun,,,2725,양동이,
+cleaning,sponge,noun,,sponge,2749,스펀지,
+cleaning,cloth,noun,,cloth,34862,걸레,
+cleaning,trash bag,noun,,bin bag,6065,쓰레기봉투,
+cleaning,laundry,noun,,laundry,29841,빨래,
+cleaning,detergent,noun,,detergent,7021,세제,
+cleaning,bleach,noun,,bleach,2997,표백제,
+cleaning,spray,noun,,spray,8204,스프레이,
+cleaning,rubber gloves,noun,,glove,8353,고무장갑,
+cleaning,duster,noun,,feather duster,2825,먼지떨이,
+cleaning,washing machine,noun,,,2442,세탁기,
+cleaning,dryer,noun,,dryer,26431,건조기,
+cleaning,iron,noun,,iron,2528,다리미,
+cleaning,hammer,noun,,,2922,망치,
+cleaning,screwdriver,noun,,,2736,드라이버,
+cleaning,wrench,noun,,spanner,2938,렌치,
+cleaning,pliers,noun,,pliers,2644,펜치,
+cleaning,saw,noun,,saw,5586,톱,
+cleaning,drill,noun,,drill,3392,드릴,
+cleaning,nail,noun,,nail,8306,못,
+cleaning,screw,noun,,screw,2788,나사,
+cleaning,tape,noun,,tape,27681,테이프,
+cleaning,glue,noun,,,2709,풀,
+cleaning,scissors,noun,,,2591,가위,
+cleaning,ladder,noun,,step ladder,2743,사다리,
+cleaning,flashlight,noun,,torch,6138,손전등,
+time,now,adverb,,,32747,지금,
+time,today,adverb,,,7131,오늘,
+time,tomorrow,adverb,,,7152,내일,
+time,yesterday,adverb,,,6926,어제,
+time,morning,noun,,,25704,아침,
+time,afternoon,noun,,,7268,오후,
+time,evening,noun,,good evening,38567,저녁,
+time,night,noun,,,7181,밤,
+time,noon,noun,,afternoon,4611,정오,
+time,midnight,noun,,,-,자정,
+time,day,noun,,,26799,하루,
+time,week,noun,,,37372,일주일,
+time,month,noun,,,7161,달,
+time,year,noun,,,6903,년,
+time,hour,noun,,,7129,시간,
+time,minute,noun,,,37374,분,
+time,second,noun,,second,-,초,
+time,Monday,noun,,,37730,월요일,
+time,Tuesday,noun,,,37729,화요일,
+time,Wednesday,noun,,,37728,수요일,
+time,Thursday,noun,,,37727,목요일,
+time,Friday,noun,,,37726,금요일,
+time,Saturday,noun,,,37725,토요일,
+time,Sunday,noun,,,37723,일요일,
+time,January,noun,,,6488,1월,
+time,February,noun,,,6498,2월,
+time,March,noun,,,6558,3월,
+time,April,noun,,,6024,4월,
+time,May,noun,,,6559,5월,
+time,June,noun,,,6539,6월,
+time,July,noun,,,6538,7월,
+time,August,noun,,,6034,8월,
+time,September,noun,,,6613,9월,
+time,October,noun,,,6571,10월,
+time,November,noun,,,6570,11월,
+time,December,noun,,,6476,12월,
+time,early,adverb,,,-,일찍,
+time,late,adverb,,,37780,늦게,
+time,soon,adverb,,,-,곧,
+time,What time is it?,social,,clock,5561,몇 시예요?,
+time,How long?,social,,long,26162,얼마나 걸려요?,
+time,Right now,social,,now,32747,지금 바로,
+time,Next week,social,,week,37372,다음 주,
+time,Last week,social,,week,37372,지난주,
+time,A long time,social,,long,39716,오랫동안,
+time,What day is it?,social,,calendar,32488,무슨 요일이에요?,
+time,Is it time?,social,,clock,5561,시간 됐어요?,
+time,Just a minute,social,,minute,37374,잠깐만요,
+time,It's late,social,,late,37780,늦었어요,
+time,It's early,social,,early,-,아직 일러요,
+time,again,adverb,,,37163,다시,
+time,always,adverb,,,17322,항상,
+time,never,adverb,,,5527,전혀,
+time,later,adverb,,,13080,나중에,
+time,before,preposition,,,7044,전에,
+time,after,preposition,,,7818,후에,
+clothes,shirt,noun,,,13640,셔츠,
+clothes,T-shirt,noun,,t-shirt,2309,티셔츠,
+clothes,pants,noun,,trousers,2565,바지,
+clothes,jeans,noun,,jeans,24222,청바지,
+clothes,shorts,noun,,short,13638,반바지,
+clothes,dress,noun,,,2613,원피스,
+clothes,skirt,noun,,,2391,치마,
+clothes,sweater,noun,,jumper,2436,스웨터,
+clothes,hoodie,noun,,sweatshirt,8701,후드티,
+clothes,jacket,noun,,,4872,재킷,
+clothes,coat,noun,,,2242,코트,
+clothes,vest,noun,,waistcoat,2698,조끼,
+clothes,underwear,noun,,underpants,2303,속옷,
+clothes,bra,noun,,bra,2576,브래지어,
+clothes,socks,noun,,sock,8339,양말,
+clothes,shoes,noun,,shoe,32922,신발,
+clothes,sneakers,noun,,trainer,2621,운동화,
+clothes,boots,noun,,boot,8299,부츠,
+clothes,sandals,noun,,sandal,8368,샌들,
+clothes,slippers,noun,,slipper,8333,슬리퍼,
+clothes,hat,noun,,,2572,모자,
+clothes,cap,noun,,cap,2412,야구 모자,
+clothes,gloves,noun,,glove,8353,장갑,
+clothes,scarf,noun,,,2290,목도리,
+clothes,belt,noun,,,2336,벨트,
+clothes,tie,noun,,tie,4614,넥타이,
+clothes,suit,noun,,suit,39694,정장,
+clothes,pajamas,noun,,pyjama,2522,잠옷,
+clothes,swimsuit,noun,,swimsuit,2270,수영복,
+clothes,raincoat,noun,,raincoat,4927,비옷,
+clothes,get dressed,social,,dress,6627,옷 입어요,
+clothes,put on,social,,dress,6627,입어요,
+clothes,take off,social,,undress,11233,벗어요,
+clothes,too tight,social,,be too tight,31054,너무 꽉 껴요,
+clothes,too big,social,,big,4658,너무 커요,
+clothes,too small,social,,small,4716,너무 작아요,
+clothes,I'm cold,social,,cold,35557,추워요,
+clothes,I need a jacket,social,,jacket,4872,재킷이 필요해요,
+clothes,These are comfortable,social,,comfortable,11248,이거 편해요,
+clothes,I don't like this,social,,dislike,7179,마음에 안 들어요,이건 마음에 안 들어요
+activities,hobby,noun,,hobby,-,취미,
+activities,walk,noun,,walk,6044,산책해요,
+activities,hike,noun,,hike,6532,등산해요,
+activities,camp,noun,,tent,4756,캠핑해요,
+activities,fishing,noun,,,11339,낚시,
+activities,garden,noun,,garden,2974,정원 가꿔요,
+activities,cook,noun,,cook,2342,요리해요,
+activities,bake,noun,,bake,5487,빵 구워요,
+activities,swim,noun,,swim,24903,수영해요,
+activities,bike,noun,,bicycle,6935,자전거 타요,
+activities,dance,noun,,dance,35747,춤춰요,
+activities,sing,noun,,sing,6960,노래해요,
+activities,party,noun,,,7815,파티,
+activities,picnic,noun,,picnic,10236,소풍,
+activities,barbecue,noun,,barbecue,5393,바비큐,
+activities,movie,noun,,film,24797,영화,
+activities,concert,noun,,,11584,콘서트,
+activities,karaoke,noun,,microphone,2912,노래방,
+activities,volunteer,noun,,,25534,자원봉사해요,
+activities,exercise,noun,,exercise,10156,운동해요,
+activities,yoga,noun,,yoga,9098,요가,
+activities,walk the dog,noun,,dog,7202,강아지 산책시켜요,
+activities,go out,noun,,go out,2806,외출해요,
+activities,hang out,noun,,friend,25790,같이 놀아요,
+activities,visit friends,noun,,friend,25790,친구 집에 가요,
+activities,puzzle,noun,,puzzle,2540,퍼즐,
+activities,crafts,noun,,craft,16339,만들기,
+activities,take pictures,noun,,photograph,7108,사진 찍어요,
+activities,bowling,noun,,bowling,10163,볼링,
+activities,go to church,noun,,church,3118,교회 가요,
+activities,What to do?,social,What do you want to do?,want,5441,뭐 할까요?,뭐 하고 싶으세요?
+activities,Let's go out,social,,go out,2806,같이 나가요,
+activities,I'm bored,social,,bored,35531,심심해요,
+activities,I want to stay home,social,,house,6964,집에 있고 싶어요,
+activities,Let's do something,social,,do,11749,우리 뭐 좀 해요,
+activities,I had fun,social,,fun,24733,재미있었어요,
+music_tv,music,noun,,,24791,음악,
+music_tv,song,noun,,,24791,노래,
+music_tv,radio,noun,,,26358,라디오,
+music_tv,singer,noun,,,4585,가수,
+music_tv,band,noun,,band,23811,밴드,
+music_tv,guitar,noun,,,2417,기타,
+music_tv,piano,noun,,,2521,피아노,
+music_tv,drums,noun,,drum,2578,드럼,
+music_tv,violin,noun,,,2615,바이올린,
+music_tv,headphones,noun,,headphones,5915,헤드폰,
+music_tv,volume,noun,,turn up the volume,6218,소리 크기,
+music_tv,Turn it up,social,,up,5388,소리 키워 주세요,
+music_tv,Turn it down,social,,down,5355,소리 줄여 주세요,
+music_tv,pause,verb,,pause,38213,잠깐 멈춰요,
+music_tv,TV,noun,,television,25498,텔레비전,
+music_tv,movie,noun,,film,24797,영화,
+music_tv,show,noun,,television,25498,방송,
+music_tv,news,noun,,news,7784,뉴스,
+music_tv,remote,noun,,remote control,11299,리모컨,
+music_tv,channel,noun,,change channel,26730,채널,
+music_tv,cartoon,noun,,cartoon,8089,만화,
+music_tv,commercial,noun,,advertisement,8275,광고,
+music_tv,video,noun,,video,26535,동영상,
+music_tv,K-pop,noun,,music,11586,케이팝,
+music_tv,I like this song,social,,song,24791,이 노래 좋아요,
+music_tv,Play it again,social,,again,37163,다시 틀어 주세요,
+music_tv,Change the channel,social,,change channel,26730,채널 바꿔 주세요,
+music_tv,What's on?,social,,television,25498,TV에서 뭐 해요?,텔레비전에서 뭐 해요?
+music_tv,Turn off the TV,social,,television,25498,TV 꺼 주세요,텔레비전 꺼 주세요
+music_tv,Turn on the TV,social,,television,25498,TV 켜 주세요,텔레비전 켜 주세요
+games,game,noun,,,6170,게임,
+games,video game,noun,,video game,21945,비디오 게임,
+games,board game,noun,,board,32580,보드게임,
+games,cards,noun,,card,17208,카드,
+games,puzzle,noun,,,2540,퍼즐,
+games,chess,noun,,chess,3054,체스,
+games,checkers,noun,,draughts,3192,체커,
+games,dice,noun,,dice,2731,주사위,
+games,bingo,noun,,bingo,11191,빙고,
+games,trivia,noun,,quiz show,8083,퀴즈,
+games,charades,noun,,mime,37343,몸으로 말해요,
+games,win,verb,,win,7218,이겨요,
+games,Let's play,social,,play,6537,같이 해요,
+games,My turn,social,,turn,22190,제 차례예요,
+games,Your turn,social,,turn,22190,당신 차례예요,
+games,Play again,social,,again,37163,한 번 더 해요,
+games,I won,social,,win,7218,제가 이겼어요,
+games,I lost,social,,lose,24779,제가 졌어요,
+games,Good game,social,,good,4581,재미있었어요,재미있는 게임이었어요
+games,What game?,social,,game,6170,무슨 게임 할까요?,
+games,I'm ready,social,,ready,17000,준비됐어요,
+games,One more time,social,,again,37163,한 번 더요,
+games,Can I play?,social,,play,6537,저도 해도 돼요?,
+games,I need help,social,,help,32648,도와주세요,
+games,It's not fair,social,,unfair,-,불공평해요,
+games,Let's take a break,social,,break,3299,좀 쉬었다 해요,
+art,paint,noun,,,4870,물감,
+art,paintbrush,noun,,brush,2523,붓,
+art,paper,noun,,,8349,종이,
+art,pencil,noun,,,2440,연필,
+art,crayon,noun,,crayons,4951,크레용,
+art,marker,noun,,felt tip,3246,마커,
+art,pen,noun,,,10313,펜,
+art,eraser,noun,,rubber,2409,지우개,
+art,scissors,noun,,,2591,가위,
+art,glue,noun,,,2709,풀,
+art,tape,noun,,tape,27681,테이프,
+art,clay,noun,,clay,5908,찰흙,
+art,canvas,noun,,canvas,36139,캔버스,
+art,sketchbook,noun,,notebook,7142,스케치북,
+art,coloring book,noun,,colour,7075,컬러링북,
+art,stickers,noun,,sticker,35425,스티커,
+art,beads,noun,,bead,5356,구슬,
+art,yarn,noun,,wool,2948,털실,
+art,knit,noun,,knit,9040,뜨개질해요,
+art,sew,noun,,sew,2722,바느질해요,
+art,needle,noun,,needle,2639,바늘,
+art,thread,noun,,thread,2978,실,
+art,I made this,social,,make,11749,제가 만들었어요,
+art,Look at my picture,social,,picture,2360,제 그림 보세요,
+art,I want to paint,social,,paint,2348,그림 그리고 싶어요,
+art,I need more paper,social,,paper,8349,종이가 더 필요해요,
+sports,sports,noun,,sport,7010,스포츠,
+sports,soccer,noun,,football,35256,축구,
+sports,basketball,noun,,,10166,농구,
+sports,baseball,noun,,,8660,야구,
+sports,football,noun,,american football,39851,미식축구,
+sports,tennis,noun,,,10158,테니스,
+sports,golf,noun,,,10160,골프,
+sports,volleyball,noun,,,10167,배구,
+sports,swimming,noun,,swim,24903,수영,
+sports,running,noun,,run,6465,달리기,
+sports,walking,noun,,walk,6044,걷기,
+sports,bowling,noun,,,10163,볼링,
+sports,boxing,noun,,boxing,8981,권투,
+sports,hockey,noun,,hockey,10161,하키,
+sports,badminton,noun,,badminton,4969,배드민턴,
+sports,ping pong,noun,,table tennis,10164,탁구,
+sports,taekwondo,noun,,karate,21955,태권도,
+sports,yoga,noun,,,9098,요가,
+sports,gymnastics,noun,,gymnast,3106,체조,
+sports,cycling,noun,,bicycle,9698,자전거 타기,
+sports,hiking,noun,,hike,6532,등산,
+sports,skiing,noun,,ski,8348,스키,
+sports,bicycle,noun,,,6935,자전거,
+sports,ball,noun,,,3241,공,
+sports,bat,noun,,bat,8501,방망이,
+sports,net,noun,,net,2548,네트,
+sports,goal,noun,,goal,2535,골,
+sports,team,noun,,,15264,팀,
+sports,Go team!,social,,team,39903,우리 팀 파이팅!,
+sports,Good job,social,,good,6046,잘했어요,
+sports,Let's play,social,,play,6537,같이 해요,
+sports,Watch the game,social,I want to watch the game.,watch,6626,경기 봐요,경기 보고 싶어요
+learning,school,noun,,,32446,학교,
+learning,class,noun,,classroom,9815,수업,
+learning,student,noun,,,5899,학생,
+learning,homework,noun,,homework,11228,숙제,
+learning,test,noun,,test,38462,시험,
+learning,book,noun,,,25191,책,
+learning,notebook,noun,,,7142,공책,
+learning,pencil,noun,,,2440,연필,
+learning,pen,noun,,,10313,펜,
+learning,paper,noun,,,8349,종이,
+learning,backpack,noun,,rucksack,2475,가방,
+learning,desk,noun,,school desk,11302,책상,
+learning,lesson,noun,,lesson,40029,레슨,
+learning,math,noun,,mathematics,32554,수학,
+learning,reading,noun,,read,7141,읽기,
+learning,writing,noun,,write,2380,쓰기,
+learning,science,noun,,science,32542,과학,
+learning,history,noun,,history,32634,역사,
+learning,computer,noun,,,7190,컴퓨터,
+learning,library,noun,,,6063,도서관,
+learning,grade,noun,,mark,-,성적,
+learning,study,verb,,study,6495,공부해요,
+learning,learn,verb,,,37810,배워요,
+learning,college,noun,,university,15537,대학교,
+learning,day program,noun,,school,32446,주간 보호 센터,
+learning,I have a question,social,,question,7217,질문이 있어요,
+learning,I need help,social,,help,32648,도와주세요,
+learning,I finished,social,,finish,28429,다 했어요,
+learning,I'm working,social,,work,6624,일하고 있어요,
+learning,I'm studying,social,,study,6495,공부하고 있어요,
+learning,I don't understand,social,,understand,11697,이해가 안 돼요,
+learning,Please show me,social,,show,16823,보여 주세요,
+learning,Can you explain?,social,,explain,8579,설명해 주시겠어요?,
+learning,Can I take a break?,social,,break,3299,쉬어도 돼요?,
+learning,I'm done,social,,finish,28429,끝났어요,
+learning,I have a job,social,,job,16087,저는 직장이 있어요,
+learning,My job coach,social,,teacher,2457,제 직업 코치,
+learning,I like my job,social,,job,16087,제 일이 좋아요,
+jobs,doctor,noun,,,2467,의사,
+jobs,nurse,noun,,,6050,간호사,
+jobs,teacher,noun,,,2457,선생님,
+jobs,police officer,noun,,police,37367,경찰관,
+jobs,firefighter,noun,,firefighter,6066,소방관,
+jobs,chef,noun,,chef,30526,요리사,
+jobs,waiter,noun,,,11198,종업원,
+jobs,cashier,noun,,cashier,3001,계산원,
+jobs,janitor,noun,,cleaner,3238,청소원,
+jobs,driver,noun,,,3019,운전기사,
+jobs,mechanic,noun,,mechanic,2921,정비사,
+jobs,farmer,noun,,,2982,농부,
+jobs,construction worker,noun,,builder,2642,건설 근로자,
+jobs,electrician,noun,,electrician,2740,전기 기사,
+jobs,plumber,noun,,plumber,3321,배관공,
+jobs,carpenter,noun,,carpenter,2687,목수,
+jobs,barber,noun,,barber chair,35897,이발사,
+jobs,hairdresser,noun,,,6588,미용사,
+jobs,artist,noun,,painter,2834,화가,
+jobs,musician,noun,,musician,2890,음악가,
+jobs,writer,noun,,writer,8565,작가,
+jobs,lawyer,noun,,lawyer,2636,변호사,
+jobs,judge,noun,,judge,2957,판사,
+jobs,soldier,noun,,soldier,2797,군인,
+jobs,pilot,noun,,pilot,3370,조종사,
+jobs,dentist,noun,,,2733,치과 의사,
+jobs,scientist,noun,,scientist,8076,과학자,
+jobs,engineer,noun,,engineer,2968,엔지니어,
+jobs,programmer,noun,,computer,7190,프로그래머,
+jobs,manager,noun,,manager,16041,매니저,
+jobs,accountant,noun,,account,-,회계사,
+jobs,I want a job,social,,job,16087,일하고 싶어요,
+jobs,I'm looking for work,social,,job,16087,일자리 찾아요,일자리를 찾고 있어요
+jobs,I like my work,social,,work,6624,제 일이 좋아요,
+shopping,money,noun,,,4630,돈,
+shopping,cash,noun,,money,4630,현금,
+shopping,credit card,noun,,credit card,4751,신용카드,
+shopping,debit card,noun,,credit card,4751,체크카드,
+shopping,coins,noun,,coin,-,동전,
+shopping,dollar,noun,,dollar,5091,달러,
+shopping,cents,noun,,coin,-,센트,
+shopping,change,noun,,coin,-,거스름돈,
+shopping,price,noun,,price,9874,가격,
+shopping,cost,noun,,price,9874,비용,
+shopping,expensive,adjective,,,4589,비싸요,
+shopping,cheap,adjective,,,4574,싸요,
+shopping,sale,noun,,sale,39979,세일,
+shopping,discount,noun,,discount,5093,할인,
+shopping,coupon,noun,,voucher,-,쿠폰,
+shopping,receipt,noun,,receipt,9184,영수증,
+shopping,bag,noun,,bag,23849,봉투,
+shopping,cart,noun,,trolley,5948,카트,
+shopping,basket,noun,,basket,3012,바구니,
+shopping,cashier,noun,,,3001,계산원,
+shopping,checkout,noun,,check,-,계산대,
+shopping,store,noun,,shop,35695,가게,
+shopping,buy,verb,,,6457,사요,
+shopping,pay,verb,,,9014,돈 내요,
+shopping,sell,verb,,,6652,팔아요,
+shopping,How much is it?,social,,price,9874,얼마예요?,
+shopping,I'd like to buy this,social,,buy,6457,이거 살게요,
+shopping,I need a bag,social,,bag,23849,봉투가 필요해요,
+shopping,Can I pay by card?,social,,credit card,4751,카드 돼요?,카드로 계산해도 돼요?
+shopping,I'm just looking,social,,look,6564,그냥 구경해요,그냥 구경하는 거예요
+shopping,Keep the change,social,,coin,-,잔돈은 괜찮아요,
+shopping,Where is the checkout?,social,,check,-,계산대가 어디예요?,
+shopping,Do you have my size?,social,Do you have this in my size?,size,9923,제 사이즈 있어요?,
+shopping,I want to return this,social,,return,6630,환불하고 싶어요,이거 환불하고 싶어요
+shopping,It's too expensive,social,,expensive,4589,너무 비싸요,
+shopping,Not enough money,social,I don't have enough money.,money,4630,돈이 모자라요,
+shopping,Help me find it,social,Can you help me find it?,help,6947,찾는 거 도와주세요,찾는 것 좀 도와주세요
+shopping,I need a receipt,social,,receipt,9184,영수증 주세요,
+travel,car,noun,,,2339,자동차,
+travel,bus,noun,,,2262,버스,
+travel,train,noun,,,2603,기차,
+travel,subway,noun,,underground,2472,지하철,
+travel,airplane,noun,,aeroplane,2264,비행기,
+travel,taxi,noun,,,2580,택시,
+travel,ride share,noun,,taxi,2580,차량 호출,
+travel,bicycle,noun,,,6935,자전거,
+travel,motorcycle,noun,,,7166,오토바이,
+travel,truck,noun,,lorry,6956,트럭,
+travel,boat,noun,,,6932,보트,
+travel,ship,noun,,,21421,배,
+travel,van,noun,,,21878,승합차,
+travel,paratransit van,noun,,van,21878,장애인 콜택시,
+travel,ticket,noun,,,29208,표,
+travel,passport,noun,,,6171,여권,
+travel,ID card,noun,,identity card,5987,신분증,
+travel,map,noun,,,5505,지도,
+travel,GPS,noun,,map,5505,내비게이션,
+travel,road,noun,,,2302,도로,
+travel,highway,noun,,road,2302,고속도로,
+travel,traffic,noun,,traffic,2567,교통,
+travel,turn left,social,,left,9203,왼쪽으로 가요,
+travel,turn right,social,,right,9202,오른쪽으로 가요,
+travel,Are we there yet?,social,,arrive,16807,다 왔어요?,
+travel,Where are we going?,social,,go,8142,우리 어디 가요?,
+travel,How long will it take?,social,,time,28599,얼마나 걸려요?,
+travel,I feel carsick,social,,sick,7040,차멀미가 나요,
+travel,I need a ride,social,,car,2339,차로 데려다주세요,
+travel,Please pick me up,social,,car,2339,데리러 와 주세요,
+travel,"Stop here, please",social,,stop,7196,여기서 세워 주세요,
+travel,I'm lost,social,,lost,36295,길을 잃었어요,
+travel,Which bus is it?,social,,bus,2262,어느 버스예요?,
+travel,Where is the bus stop?,social,,bus stop,2499,정류장 어디예요?,버스 정류장이 어디예요?
+travel,I want to go home,social,,house,6964,집에 가고 싶어요,
+travel,Buckle up,social,,seat belt,5962,안전벨트 매세요,
+animals,dog,noun,,,7202,개,
+animals,cat,noun,,,7114,고양이,
+animals,bird,noun,,,2490,새,
+animals,fish,noun,,,2520,물고기,
+animals,horse,noun,,,2294,말,
+animals,cow,noun,,,2609,소,
+animals,pig,noun,,,24972,돼지,
+animals,sheep,noun,,,2489,양,
+animals,chicken,noun,,,2403,닭,
+animals,duck,noun,,,28479,오리,
+animals,rabbit,noun,,,2351,토끼,
+animals,mouse,noun,,,2546,쥐,
+animals,turtle,noun,,tortoise,26503,거북이,
+animals,frog,noun,,,28473,개구리,
+animals,snake,noun,,,2568,뱀,
+animals,lion,noun,,,25187,사자,
+animals,tiger,noun,,,2590,호랑이,
+animals,bear,noun,,,2488,곰,
+animals,elephant,noun,,,2372,코끼리,
+animals,monkey,noun,,,2477,원숭이,
+animals,giraffe,noun,,,2437,기린,
+animals,zebra,noun,,,2324,얼룩말,
+animals,deer,noun,,,3263,사슴,
+animals,wolf,noun,,,5892,늑대,
+animals,fox,noun,,,2623,여우,
+animals,squirrel,noun,,,25815,다람쥐,
+animals,owl,noun,,,2671,부엉이,
+animals,eagle,noun,,,2638,독수리,
+animals,butterfly,noun,,,26200,나비,
+animals,bee,noun,,,24823,벌,
+animals,ant,noun,,,2425,개미,
+animals,spider,noun,,,2254,거미,
+animals,I like dogs,social,,dog,7202,저는 개를 좋아해요,
+animals,Can I pet it?,social,,pet,35471,쓰다듬어도 돼요?,
+animals,It's cute,social,,cute,11194,귀여워요,
+animals,It's scary,social,,be afraid,39668,무서워요,
+nature,sun,noun,,,2798,해,
+nature,moon,noun,,,2933,달,
+nature,star,noun,,,2752,별,
+nature,sky,noun,,,38270,하늘,
+nature,cloud,noun,,,2883,구름,
+nature,rain,noun,,,3123,비,
+nature,snow,noun,,,3135,눈,
+nature,wind,noun,,,23731,바람,
+nature,storm,noun,,stormy,2814,폭풍,
+nature,thunder,noun,,thunder,11389,천둥,
+nature,lightning,noun,,lightning,34545,번개,
+nature,fog,noun,,,35049,안개,
+nature,rainbow,noun,,,2986,무지개,
+nature,weather,noun,,,7223,날씨,
+nature,temperature,noun,,temperature,34898,기온,
+nature,tree,noun,,,3057,나무,
+nature,flower,noun,,,7104,꽃,
+nature,grass,noun,,,3113,풀,
+nature,leaf,noun,,,5077,나뭇잎,
+nature,plant,noun,,,3143,식물,
+nature,garden,noun,,,2974,정원,
+nature,forest,noun,,,2666,숲,
+nature,mountain,noun,,,2909,산,
+nature,river,noun,,,2811,강,
+nature,lake,noun,,,6022,호수,
+nature,ocean,noun,,sea,2925,바다,
+nature,beach,noun,,,30518,해변,
+nature,sand,noun,,,4565,모래,
+nature,rock,noun,,,6594,바위,
+nature,hill,noun,,,38728,언덕,
+nature,It's raining,social,,rain,7148,비가 와요,
+nature,It's hot,social,,hot,2300,더워요,
+nature,It's cold,social,,cold,35557,추워요,
+nature,It's windy,social,,wind,23731,바람이 불어요,
+nature,It's sunny,social,,sun,2798,날씨가 맑아요,
+nature,Take an umbrella,social,,umbrella,2500,우산 가져가세요,
+nature,It's a nice day,social,,sun,2798,날씨가 좋아요,
+nature,Is it going to rain?,social,,rain,7148,비가 올까요?,
+numbers,0,noun,zero,zero,2626,,영
+numbers,1,noun,one,one,2627,,일
+numbers,2,noun,two,two,2628,,이
+numbers,3,noun,three,three,2629,,삼
+numbers,4,noun,four,four,2630,,사
+numbers,5,noun,five,five,2631,,오
+numbers,6,noun,six,six,2632,,육
+numbers,7,noun,seven,seven,2633,,칠
+numbers,8,noun,eight,eight,2634,,팔
+numbers,9,noun,nine,nine,2635,,구
+numbers,10,noun,ten,ten,7025,,십
+numbers,11,noun,eleven,eleven,29260,,십일
+numbers,12,noun,twelve,twelve,29262,,십이
+numbers,13,noun,thirteen,thirteen,29264,,십삼
+numbers,14,noun,fourteen,fourteen,29266,,십사
+numbers,15,noun,fifteen,fifteen,29268,,십오
+numbers,16,noun,sixteen,sixteen,29270,,십육
+numbers,17,noun,seventeen,seventeen,29272,,십칠
+numbers,18,noun,eighteen,eighteen,29274,,십팔
+numbers,19,noun,nineteen,nineteen,29276,,십구
+numbers,20,noun,twenty,twenty,29550,,이십
+numbers,30,noun,thirty,thirty,29298,,삼십
+numbers,40,noun,forty,forty,29320,,사십
+numbers,50,noun,fifty,fifty,29342,,오십
+numbers,60,noun,sixty,sixty,29364,,육십
+numbers,70,noun,seventy,seventy,29388,,칠십
+numbers,80,noun,eighty,eighty,29410,,팔십
+numbers,90,noun,ninety,ninety,29430,,구십
+numbers,100,noun,one hundred,hundred,29256,,백
+numbers,"1,000",noun,one thousand,one thousand,29258,,천
+numbers,first,adjective,,first,32129,첫 번째,
+numbers,second,adjective,,second,15539,두 번째,
+numbers,third,adjective,,third,15543,세 번째,
+numbers,half,noun,,half,19570,반,
+numbers,quarter,noun,,quarter,5436,사분의 일,
+numbers,plus,noun,,plus sign,3220,더하기,
+numbers,minus,noun,,,-,빼기,
+numbers,times,noun,,multiply,37318,곱하기,
+numbers,divided by,noun,,divide,27069,나누기,
+numbers,equals,noun,,equal,4667,같아요,
+numbers,add,verb,,,8026,더해요,
+numbers,subtract,verb,,,5841,빼요,
+numbers,count,verb,,,2714,세어 봐요,
+numbers,number,noun,,number,34771,숫자,
+numbers,less,adjective,,,5512,더 적게,
+numbers,many,adjective,,,7168,많아요,
+numbers,few,adjective,,,7209,적어요,
+numbers,none,pronoun,,,11314,하나도 없어요,
+numbers,pair,noun,,pair,32324,한 쌍,
+numbers,dozen,noun,,twelve,29262,열두 개,
+numbers,double,noun,,double,16345,두 배,
+numbers,total,noun,,total,-,합계,
+numbers,percent,noun,,percent,5093,퍼센트,
+numbers,more,adjective,,,5508,더,
+numbers,how many?,question,,many,7168,몇 개예요?,
+colors,red,adjective,,,2808,빨간색,
+colors,orange,adjective,,,2888,주황색,
+colors,yellow,adjective,,,2648,노란색,
+colors,green,adjective,,,4887,초록색,
+colors,blue,adjective,,,4869,파란색,
+colors,purple,adjective,,,2907,보라색,
+colors,pink,adjective,,,2807,분홍색,
+colors,brown,adjective,,,2923,갈색,
+colors,black,adjective,,,2886,검은색,
+colors,white,adjective,,,8043,흰색,
+colors,gray,adjective,,grey,3340,회색,
+colors,gold,adjective,,,6161,금색,
+colors,silver,adjective,,,2827,은색,
+colors,beige,adjective,,brown,9093,베이지색,
+colors,navy,adjective,,blue,4869,남색,
+colors,light,adjective,,light,4679,연한 색,
+colors,dark,adjective,,dark,4710,진한 색,
+colors,bright,adjective,,brightness,8619,밝아요,
+colors,colorful,adjective,,colours,5968,알록달록해요,
+colors,circle,noun,,,4603,동그라미,
+colors,square,noun,,,4616,정사각형,
+colors,triangle,noun,,,2604,삼각형,
+colors,rectangle,noun,,,4731,직사각형,
+colors,oval,noun,,,4711,타원형,
+colors,star,noun,,,4644,별,
+colors,heart,noun,,,4613,하트,
+colors,diamond,noun,,rhombus,4734,마름모,
+colors,cross,noun,,,3220,십자가,
+colors,line,noun,,,7102,선,
+colors,sphere,noun,,ball,3241,공 모양,
+colors,cube,noun,,cube,8308,정육면체,
+colors,arrow,noun,,,5471,화살표,
+colors,stripes,noun,,stripe,4684,줄무늬,
+colors,dots,noun,,spot,-,물방울무늬,
+colors,plaid,noun,,tartan,-,체크무늬,
+colors,checkered,adjective,,chequered,35129,바둑판무늬,
+colors,solid,adjective,,plain,-,민무늬,
+colors,my favorite color,social,,colour,7075,좋아하는 색,제가 제일 좋아하는 색
+technology,cell phone,noun,,mobile phone,25269,휴대폰,
+technology,computer,noun,,,7190,컴퓨터,
+technology,laptop,noun,,laptop,7214,노트북,
+technology,tablet,noun,,tablet,28099,태블릿,
+technology,keyboard,noun,,keyboard,2793,키보드,
+technology,mouse,noun,,computer mouse,2820,마우스,
+technology,screen,noun,,screen,2910,화면,
+technology,internet,noun,,,37366,인터넷,
+technology,Wi-Fi,noun,,wifi,35503,와이파이,
+technology,email,noun,,email,5432,이메일,
+technology,text message,noun,,send a whatsapp message,37867,문자 메시지,
+technology,app,noun,,application,-,앱,
+technology,website,noun,,internet,37366,웹사이트,
+technology,password,noun,,password,27691,비밀번호,
+technology,charger,noun,,charger,27651,충전기,
+technology,battery,noun,,battery,8320,배터리,
+technology,headphones,noun,,,5915,헤드폰,
+technology,camera,noun,,,24925,카메라,
+technology,video call,noun,,video,8537,영상 통화,
+technology,printer,noun,,printer,26138,프린터,
+technology,speaker,noun,,speaker,8336,스피커,
+technology,remote,noun,,remote control,11299,리모컨,
+technology,turn on,verb,,switch on,21818,켜요,
+technology,turn off,verb,,switch off,27518,꺼요,
+technology,volume,noun,,,38216,소리 크기,
+technology,settings,noun,,setting,9172,설정,
+technology,Please charge it,social,,charger,27651,충전해 주세요,
+technology,It's not working,social,,broken,32388,작동이 안 돼요,
+technology,The battery is low,social,,battery,8320,배터리 없어요,배터리가 얼마 없어요
+technology,Can I use your phone?,social,,telephone,26479,전화 좀 써도 돼요?,
+technology,Call my family,social,,telephone,26479,가족에게 전화,우리 가족에게 전화해 주세요
+technology,Take a picture,social,,camera,24925,사진 찍어 주세요,
+technology,Send a message,social,,send a whatsapp message,37867,메시지 보내 주세요,
+technology,Is the Wi-Fi on?,social,,wifi,35503,와이파이 켜졌어요?,와이파이 켜져 있어요?
+technology,I need the password,social,,password,27691,비밀번호 필요해요,비밀번호가 필요해요
+technology,Turn up the volume,social,,turn up the volume,6218,소리 키워 주세요,
+technology,my AAC device,noun,my communication device,,-,제 의사소통 기기,
+holidays,birthday,noun,,,37363,생일,
+holidays,party,noun,,,7099,파티,
+holidays,wedding,noun,,wedding,24887,결혼식,
+holidays,funeral,noun,,funeral,3195,장례식,
+holidays,graduation,noun,,graduation,38043,졸업식,
+holidays,Christmas,noun,,,3134,크리스마스,
+holidays,Easter,noun,,easter egg,32478,부활절,
+holidays,Thanksgiving,noun,,turkey,2509,추수감사절,
+holidays,Halloween,noun,,halloween,6951,핼러윈,
+holidays,New Year,noun,,new year,5071,새해,
+holidays,Fourth of July,noun,,fireworks,5474,미국 독립 기념일,
+holidays,Valentine's Day,noun,,st. valentine's day,19541,밸런타인데이,
+holidays,Memorial Day,noun,,flag,5918,미국 현충일,
+holidays,Labor Day,noun,,work,6624,미국 노동절,
+holidays,Mother's Day,noun,,mother,31148,어머니날,
+holidays,Father's Day,noun,,father,2497,아버지날,
+holidays,Lunar New Year,noun,,new year,5071,설날,
+holidays,Chuseok,noun,,moon,2933,추석,
+holidays,Hanukkah,noun,,candle,6242,하누카,
+holidays,Ramadan,noun,,moon,2933,라마단,
+holidays,Eid,noun,,moon,2933,이드,
+holidays,Diwali,noun,,light,8619,디왈리,
+holidays,holiday,noun,,holidays,39446,공휴일,
+holidays,gift,noun,,present,25381,선물,
+holidays,card,noun,,card,17208,카드,
+holidays,Happy holidays,social,,holidays,7099,즐거운 연휴 보내세요,
+holidays,Merry Christmas,social,,christmas,3134,메리 크리스마스,
+holidays,Happy New Year,social,,new year,5071,새해 복 많이 받으세요,
+holidays,Happy Thanksgiving,social,,turkey,2509,즐거운 추수감사절,즐거운 추수감사절 보내세요
+holidays,Happy birthday,social,,birthday,37363,생일 축하해요,
+holidays,I voted,social,,vote,6631,투표했어요,
+holidays,I want to vote,social,,vote,6631,투표하고 싶어요,
+safety,Stop. Don't touch me,social,,stop,7196,만지지 마세요,그만하세요. 만지지 마세요
+safety,Stop that,social,,stop,7196,그만하세요,
+safety,Leave me alone,social,,alone,10213,저를 내버려 두세요,
+safety,Don't do that,social,,no,5526,그러지 마세요,
+safety,I don't want to,social,,no,5526,하기 싫어요,
+safety,I said no,social,,no,5526,싫다고 했잖아요,
+safety,I want to choose,social,,choose,11694,제가 고르고 싶어요,
+safety,It's my choice,social,,choose,11694,제가 정할 일이에요,
+safety,I need privacy,social,,private,22637,혼자 있게 해 주세요,
+safety,Please knock first,social,,knock,4687,먼저 노크해 주세요,
+safety,I want to go home,social,,house,6964,집에 가고 싶어요,
+safety,Someone hurt me,social,,hurt,30620,누가 다치게 했어요,누가 저를 다치게 했어요
+safety,Someone touched me,social,,touch,3293,누가 저를 만졌어요,
+safety,I feel unsafe,social,,danger,25315,안전하지 않아요,안전하지 않은 느낌이에요
+safety,I'm scared,social,,be afraid,39668,무서워요,
+safety,I need help now,social,,help,32648,지금 당장 도와주세요,
+safety,Call 911,social,,emergency phone,37501,911 전화,구일일에 전화해 주세요
+safety,Call my caregiver,social,,telephone,26479,돌보미에게 전화,제 돌보미에게 전화해 주세요
+safety,Call my family,social,,telephone,26479,가족에게 전화,우리 가족에게 전화해 주세요
+safety,Get a doctor,social,,doctor,2467,의사를 불러 주세요,
+safety,Get the police,social,,police,37367,경찰을 불러 주세요,
+safety,Fire!,social,,fire,4654,불이야!,
+safety,I'm lost,social,,lost,36295,길을 잃었어요,
+safety,I'm hurt,social,,hurt,30620,다쳤어요,
+safety,I can't breathe,social,,breathe,34409,숨을 못 쉬겠어요,
+safety,I'm choking,social,,choke,11167,목에 뭐가 걸렸어요,
+safety,I fell,social,,fall,6067,넘어졌어요,
+safety,I'm having a seizure,social,,seizure,-,발작이 왔어요,
+safety,I need my medicine,social,,medicine,8163,제 약이 필요해요,
+safety,I'm allergic,social,,allergy,5372,알레르기가 있어요,
+safety,I want to tell someone,social,,talk,6517,말하고 싶어요,누군가에게 말하고 싶어요
+safety,I need someone I trust,social,,trust,36694,믿을 사람 필요해요,믿을 수 있는 사람이 필요해요
+safety,Please believe me,social,,believe,-,제 말을 믿어 주세요,
+safety,That's private,social,,private,22637,개인적인 일이에요,그건 개인적인 일이에요
+safety,Ask me first,social,,ask,9840,먼저 물어보세요,저한테 먼저 물어보세요
+safety,Don't yell at me,social,,shout,6552,소리 지르지 마세요,
+safety,Don't hit me,social,,hit,8999,때리지 마세요,
+safety,My money is missing,social,,money,4630,제 돈이 없어졌어요,
+safety,I don't like that,social,,dislike,7179,그거 싫어요,
+safety,I need an advocate,social,,help,32648,권리 도우미 필요해요,제 권리를 지켜 줄 사람이 필요해요
+safety,danger,noun,,,25315,위험,
+safety,poison,noun,,poison,8248,독,
+safety,smoke,noun,,smoke,6529,연기,
+safety,electricity,noun,,electricity,24798,전기,
+safety,sharp,adjective,,sharp,5362,날카로워요,
+safety,I need an interpreter,social,I need a sign language interpreter.,,24619,통역사가 필요해요,수어 통역사가 필요해요
