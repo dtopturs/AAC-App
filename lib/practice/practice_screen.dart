@@ -30,14 +30,17 @@ class PracticeProgressScreen extends StatelessWidget {
     }
   }
 
-  Future<void> _add(BuildContext context) async {
+  /// Changes [old], or adds a new prompt if it is null.
+  Future<void> _edit(BuildContext context, [PracticePrompt? old]) async {
     final prompt = await showDialog<PracticePrompt>(
       context: context,
-      builder: (_) => _PromptDialog(index: index),
+      builder: (_) => _PromptDialog(index: index, prompt: old),
     );
-    if (prompt != null && context.mounted) {
-      await _save(context, log.addPrompt(prompt));
-    }
+    if (prompt == null || !context.mounted) return;
+    await _save(
+      context,
+      old == null ? log.addPrompt(prompt) : log.changePrompt(old, prompt),
+    );
   }
 
   @override
@@ -46,7 +49,7 @@ class PracticeProgressScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Practice')),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _add(context),
+        onPressed: () => _edit(context),
         icon: const Icon(Icons.add_rounded),
         label: const Text('Add a prompt'),
       ),
@@ -67,6 +70,7 @@ class PracticeProgressScreen extends StatelessWidget {
                     ),
                   for (final prompt in log.ownPrompts)
                     ListTile(
+                      onTap: () => _edit(context, prompt),
                       title: Text(prompt.text),
                       subtitle: Text(
                         prompt.answers.isEmpty
@@ -152,16 +156,21 @@ class _Quiet extends StatelessWidget {
 class _PromptDialog extends StatefulWidget {
   final WordIndex index;
 
-  const _PromptDialog({required this.index});
+  /// Null for a new prompt.
+  final PracticePrompt? prompt;
+
+  const _PromptDialog({required this.index, this.prompt});
 
   @override
   State<_PromptDialog> createState() => _PromptDialogState();
 }
 
 class _PromptDialogState extends State<_PromptDialog> {
-  final _question = TextEditingController();
-  final _answers = TextEditingController();
-  final _reply = TextEditingController();
+  late final _question = TextEditingController(text: widget.prompt?.text);
+  late final _answers = TextEditingController(
+    text: widget.prompt?.answers.map((answer) => answer.join(' ')).join(', '),
+  );
+  late final _reply = TextEditingController(text: widget.prompt?.reply);
   String? _questionError;
   String? _answerError;
 
@@ -234,7 +243,7 @@ class _PromptDialogState extends State<_PromptDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       scrollable: true,
-      title: const Text('Add a prompt'),
+      title: Text(widget.prompt == null ? 'Add a prompt' : 'Change prompt'),
       content: SizedBox(
         width: 460,
         child: Column(
@@ -270,7 +279,10 @@ class _PromptDialogState extends State<_PromptDialog> {
           onPressed: () => Navigator.pop(context),
           child: const Text('Cancel'),
         ),
-        FilledButton(onPressed: _save, child: const Text('Add')),
+        FilledButton(
+          onPressed: _save,
+          child: Text(widget.prompt == null ? 'Add' : 'Save'),
+        ),
       ],
     );
   }

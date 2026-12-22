@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'models/aac_models.dart';
+import 'models/starter_phrases.dart';
 import 'practice/practice_log.dart';
 import 'screens/talk_screen.dart';
 import 'services/alert_service.dart';
@@ -18,6 +19,7 @@ import 'services/file_board_store.dart';
 import 'services/media_library.dart';
 import 'services/speech_service.dart';
 import 'services/talker.dart';
+import 'services/word_index.dart';
 import 'services/word_predictor.dart';
 import 'services/vocabulary_format.dart';
 import 'state/message_controller.dart';
@@ -42,7 +44,7 @@ Future<void> main() async {
   final practice = PracticeLog();
   await Future.wait([
     settings.load(),
-    phrases.load(),
+    phrases.load(starters: starterPhrases(WordIndex(saved ?? starter))),
     predictor.load(),
     practice.load(),
   ]);

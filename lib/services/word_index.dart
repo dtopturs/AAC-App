@@ -1,4 +1,5 @@
 import '../models/aac_models.dart';
+import '../models/board_editing.dart';
 
 /// Where a button is, and how to get to it from the home page.
 class WordPlace {
@@ -74,6 +75,47 @@ class WordIndex {
 
   /// The nearest place of exactly this word.
   WordPlace? placeOfWord(String word) => _byWord[word.trim().toLowerCase()];
+
+  static final _punctuation = RegExp(r'[.,!?;:]+$');
+
+  /// Splits a text into buttons, trying longer labels such as "all done" first.
+  /// Words that are on no board become buttons without a picture.
+  List<AACButton> wordsIn(String text) {
+    final words = text.trim().split(RegExp(r'\s+'));
+    final found = <AACButton>[];
+    for (var start = 0; start < words.length;) {
+      if (words[start].isEmpty) break;
+      var end = words.length;
+      AACButton? button;
+      while (button == null && end > start) {
+        button = _buttonSaying(words.sublist(start, end).join(' '));
+        if (button == null) end--;
+      }
+      if (button == null) {
+        button = AACButton(
+          id: newId('word'),
+          label: LocalizedText(words[start]),
+        );
+        end = start + 1;
+      }
+      found.add(button);
+      start = end;
+    }
+    return found;
+  }
+
+  /// The button for exactly [text], which may end in punctuation. Null if there
+  /// is none, or if it says something else than its label.
+  AACButton? _buttonSaying(String text) {
+    final word = text.replaceFirst(_punctuation, '');
+    final button = (placeOfWord(text) ?? placeOfWord(word))?.button;
+    if (button == null) return null;
+    final said = button.spoken.en.toLowerCase();
+    if (said != text.toLowerCase() && said != word.toLowerCase()) return null;
+    // A typed "i" becomes "I". Otherwise it stays as it was written.
+    if (button.spoken.en == text || text == 'i') return button;
+    return button.copyWith(label: LocalizedText(text, ko: button.label.ko));
+  }
 
   /// Best matches first: the exact word, then words starting with [text], then
   /// phrases with a word that starts with it.

@@ -57,23 +57,41 @@ class PracticeLog extends ChangeNotifier {
 
   Future<void> load() async {
     await _store.load((json) {
-      final map = json as Map<String, dynamic>;
-      final rounds = [
-        for (final round in map['rounds'] as List<dynamic>)
-          PracticeRound.fromJson(round as Map<String, dynamic>),
-      ];
-      final own = [
-        for (final prompt in map['own'] as List<dynamic>)
-          PracticePrompt.fromJson(prompt as Map<String, dynamic>),
-      ];
-      final needsWork = (map['needsWork'] as Map<String, dynamic>)
-          .cast<String, int>();
-      // Only once all of it could be read.
-      _rounds = rounds;
-      _own = own;
-      _needsWork = {...needsWork};
+      _read(json as Map<String, dynamic>);
       return true;
     });
+  }
+
+  void _read(Map<String, dynamic> map) {
+    final rounds = [
+      for (final round in map['rounds'] as List<dynamic>)
+        PracticeRound.fromJson(round as Map<String, dynamic>),
+    ];
+    final own = [
+      for (final prompt in map['own'] as List<dynamic>)
+        PracticePrompt.fromJson(prompt as Map<String, dynamic>),
+    ];
+    final needsWork = {
+      for (final MapEntry(:key, :value)
+          in (map['needsWork'] as Map<String, dynamic>).entries)
+        key: value as int,
+    };
+    // Only once all of it could be read.
+    _rounds = rounds;
+    _own = own;
+    _needsWork = needsWork;
+  }
+
+  Map<String, dynamic> toJson() => {
+    'rounds': [for (final round in _rounds) round.toJson()],
+    'own': [for (final prompt in _own) prompt.toJson()],
+    'needsWork': _needsWork,
+  };
+
+  /// Takes over the practice from a backup, in the form [toJson] gives.
+  Future<void> replaceAll(Map<String, dynamic> json) async {
+    _read(json);
+    await _save();
   }
 
   Future<void> add(PracticeSession session, {DateTime? now}) {
@@ -103,6 +121,13 @@ class PracticeLog extends ChangeNotifier {
     return _save();
   }
 
+  Future<void> changePrompt(PracticePrompt old, PracticePrompt changed) {
+    _own = [
+      for (final prompt in _own) identical(prompt, old) ? changed : prompt,
+    ];
+    return _save();
+  }
+
   Future<void> removePrompt(PracticePrompt prompt) {
     _own = [
       for (final other in _own)
@@ -113,10 +138,6 @@ class PracticeLog extends ChangeNotifier {
 
   Future<void> _save() {
     notifyListeners();
-    return _store.save({
-      'rounds': [for (final round in _rounds) round.toJson()],
-      'own': [for (final prompt in _own) prompt.toJson()],
-      'needsWork': _needsWork,
-    });
+    return _store.save(toJson());
   }
 }

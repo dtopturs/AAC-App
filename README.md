@@ -17,10 +17,12 @@ extra pictures.
 - **Search:** finds a word and rings each button on the way to it.
 - **Practice:** short rounds with no timers, points or wrong answers. Hints get
   gradually more helpful. Helpers can add their own prompts and see progress.
-- **Phrases and alert:** saved messages, and a loud chime to get attention.
+- **Phrases and alert:** ready-made and saved messages, sorted into groups, and a
+  loud chime to get attention.
 - **Make it yours:** change, add, move or hide buttons and folders, with photos
   or recorded voices. Every change can be undone.
-- **Backups:** one file with everything, plus automatic earlier versions.
+- **Backups:** one file with everything except the passcode, plus automatic
+  earlier versions of boards and phrases.
 
 Press and hold **Settings** to open it.
 
@@ -78,7 +80,10 @@ starter words there, use **Settings → Reset all boards**.
 ## Privacy
 
 Boards, phrases, photos, recordings, learned words and practice progress stay on
-the device. The internet is only used to fetch a picture someone chooses.
+the device. The internet is used to fetch a picture someone chooses. If a helper
+picks a voice marked "online", everything it says is also sent to the company
+that makes the voice, usually Google. The normal voices work on the device.
+
 Backups hold personal information, so keep them somewhere private.
 
 ## Pictures

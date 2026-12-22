@@ -70,15 +70,26 @@ class WordPredictor {
     : _store = store ?? JsonStore('aac_predictions');
 
   Future<void> load() async {
-    _learned =
-        await _store.load(
-          (json) => {
-            for (final MapEntry(:key, :value)
-                in (json as Map<String, dynamic>).entries)
-              key: (value as Map<String, dynamic>).cast<String, int>(),
-          },
-        ) ??
-        _learned;
+    _learned = await _store.load(_parse) ?? _learned;
+  }
+
+  static Map<String, Map<String, int>> _parse(Object? json) => {
+    for (final MapEntry(:key, :value) in (json as Map<String, dynamic>).entries)
+      key: {
+        for (final MapEntry(key: word, value: times)
+            in (value as Map<String, dynamic>).entries)
+          word: times as int,
+      },
+  };
+
+  Map<String, dynamic> toJson() => {
+    for (final MapEntry(:key, :value) in _learned.entries) key: {...value},
+  };
+
+  /// Takes over what a backup had learned, in the form [toJson] gives.
+  Future<void> replaceAll(Map<String, dynamic> json) {
+    _learned = _parse(json);
+    return _store.save(_learned);
   }
 
   /// Remembers the order of the words in a message that was spoken.

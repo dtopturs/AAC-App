@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 import '../models/settings.dart';
+import 'sentence.dart';
 
 enum SpeechResult {
   spoken,
@@ -23,6 +24,12 @@ enum SpeechResult {
 class SpeechService {
   static const _patience = Duration(seconds: 5);
 
+  /// How long a short word may take to end before the next one cuts it off.
+  static const _wordEnd = Duration(milliseconds: 900);
+
+  /// Longer than this is a message, not a word.
+  static const _wordLength = 20;
+
   final FlutterTts _tts = FlutterTts();
 
   /// Asked before every message, so changes apply right away.
@@ -40,9 +47,17 @@ class SpeechService {
   /// Completes when the newest message has been said to its end.
   Completer<void>? _saying;
 
+  /// What can be heard now, and completes when it ends. Null if it is silent.
+  Completer<void>? _sound;
+  String _soundText = '';
+
   SpeechService([this._settings = Settings.new]) {
-    _tts.setStartHandler(() => _report(true));
+    _tts.setStartHandler(() {
+      _sound ??= Completer<void>();
+      _report(true);
+    });
     _tts.setCompletionHandler(() {
+      _endSound();
       final saying = _saying;
       if (saying != null && !saying.isCompleted) saying.complete();
     });
@@ -50,18 +65,29 @@ class SpeechService {
       // Browsers report being interrupted by the next message as an error.
       if (error == 'canceled' || error == 'interrupted') return;
       debugPrint('Speech error: $error');
+      _endSound();
       _report(false);
     });
   }
 
-  /// Replaces whatever is being said.
+  /// Replaces whatever is being said. A short word is first said to its end.
   Future<SpeechResult> speak(String text) async {
     final turn = ++_turn;
     _abandon();
+    await _letWordEnd();
+    if (turn != _turn) return SpeechResult.replaced;
     final attempt = _Attempt(turn);
     final first = await _try(text, attempt);
     if (turn != _turn) return SpeechResult.replaced;
     if (first) return attempt.result;
+
+    // An online voice may only be missing its connection.
+    if (_settings().voice?.isOnline ?? false) {
+      attempt.offline = true;
+      final offline = await _try(text, attempt);
+      if (turn != _turn) return SpeechResult.replaced;
+      if (offline) return attempt.result;
+    }
 
     // The engine answers but nothing is heard: it may have crashed, and it
     // stays broken until it is started again. If it isn't answering at all it
@@ -92,11 +118,26 @@ class SpeechService {
   Future<void> stop() async {
     _turn++;
     _abandon();
+    _endSound();
     try {
       await _tts.stop();
     } catch (e) {
       debugPrint('Stopping speech failed: $e');
     }
+  }
+
+  /// Cutting a word off in the middle is heard as a click, so a word that is
+  /// nearly over gets to finish. Only the newest word waiting is then said.
+  Future<void> _letWordEnd() async {
+    final sound = _sound;
+    if (sound == null || _soundText.length > _wordLength) return;
+    await sound.future.timeout(_wordEnd, onTimeout: () {});
+  }
+
+  void _endSound() {
+    final sound = _sound;
+    _sound = null;
+    if (sound != null && !sound.isCompleted) sound.complete();
   }
 
   /// Returns whether the sound began.
@@ -117,7 +158,7 @@ class SpeechService {
     attempt.engineAnswered = true;
     final settings = _settings();
     final voice = settings.voice;
-    if (voice != null) {
+    if (voice != null && !(attempt.offline && voice.isOnline)) {
       // If the voice was removed, the usual English one stays in use.
       await _tts.setVoice({'name': voice.name, 'locale': voice.locale});
     }
@@ -126,6 +167,7 @@ class SpeechService {
     await _tts.setPitch(settings.pitch);
     if (attempt.turn != _turn) return false;
     await _tts.stop();
+    _endSound();
     // Browsers finish stopping a moment later, and the plugin ignores new text
     // until then.
     if (kIsWeb) await Future<void>.delayed(const Duration(milliseconds: 80));
@@ -133,7 +175,8 @@ class SpeechService {
 
     final starting = _starting = Completer<bool>();
     _saying = Completer<void>();
-    final answer = await _tts.speak(text);
+    _soundText = text;
+    final answer = await _tts.speak(asSentence(text));
     // Browsers don't reliably say when sound starts, only when it fails.
     if (kIsWeb) return true;
     return answer == 0 ? false : starting.future;
@@ -153,7 +196,8 @@ class SpeechService {
     if (starting != null && !starting.isCompleted) starting.complete(started);
   }
 
-  /// The English voices that work without internet, in a steady order.
+  /// The English voices that can be used now, in a steady order. Ones that need
+  /// internet come last.
   Future<List<VoiceChoice>> englishVoices() async {
     try {
       final found = await _tts.getVoices.timeout(_patience);
@@ -161,13 +205,19 @@ class SpeechService {
         for (final voice in found as List<dynamic>? ?? const [])
           if (voice case {'name': final String name, 'locale': final String at}
               when at.toLowerCase().startsWith('en') &&
-                  voice['network_required'] != '1' &&
+                  (voice['network_required'] != '1' ||
+                      name.endsWith('-network')) &&
                   !'${voice['features']}'.contains('notInstalled'))
             VoiceChoice(name, at),
       ];
-      return voices.toSet().toList()..sort(
-        (a, b) => '${a.locale} ${a.name}'.compareTo('${b.locale} ${b.name}'),
-      );
+      // Android lists the usual voice of each country twice.
+      bool isRepeated(VoiceChoice voice) =>
+          voice.name.endsWith('-language') &&
+          voices.any((v) => v.locale == voice.locale && v.name != voice.name);
+      String order(VoiceChoice voice) =>
+          '${voice.isOnline ? 1 : 0} ${voice.locale} ${voice.name}';
+      return voices.toSet().where((voice) => !isRepeated(voice)).toList()
+        ..sort((a, b) => order(a).compareTo(order(b)));
     } catch (e) {
       debugPrint('Listing voices failed: $e');
       return const [];
@@ -179,6 +229,9 @@ class _Attempt {
   final int turn;
   bool engineAnswered = false;
   bool hasEnglish = true;
+
+  /// Whether to leave out a voice that needs internet.
+  bool offline = false;
 
   _Attempt(this.turn);
 

@@ -10,6 +10,10 @@ class VoiceChoice {
 
   const VoiceChoice(this.name, this.locale);
 
+  /// Whether what it says is sent over the internet. Google's voices end in
+  /// "-network" or "-local", and otherwise share their names.
+  bool get isOnline => name.endsWith('-network');
+
   @override
   bool operator ==(Object other) =>
       other is VoiceChoice && other.name == name && other.locale == locale;
@@ -56,6 +60,9 @@ class Settings {
   final VoiceChoice? voice;
 
   /// 1 is the voice's normal speed and pitch.
+  ///
+  /// The voice stretches finished sound to slow it down, and reshapes it to
+  /// change its pitch, so other values sound less natural.
   final double speed;
   final double pitch;
 
@@ -79,7 +86,7 @@ class Settings {
 
   const Settings({
     this.voice,
-    this.speed = 0.7,
+    this.speed = 1,
     this.pitch = 1,
     this.speakEachWord = true,
     this.newMessageAfterSpeaking = false,
@@ -98,10 +105,7 @@ class Settings {
     final locale = json['voiceLocale'] as String?;
     return Settings(
       voice: name == null || locale == null ? null : VoiceChoice(name, locale),
-      speed: ((json['speed'] as num?)?.toDouble() ?? defaults.speed).clamp(
-        minSpeed,
-        maxSpeed,
-      ),
+      speed: _speedFrom(json),
       pitch: ((json['pitch'] as num?)?.toDouble() ?? defaults.pitch).clamp(
         minPitch,
         maxPitch,
@@ -126,7 +130,15 @@ class Settings {
     );
   }
 
+  static double _speedFrom(Map<String, dynamic> json) {
+    final speed = (json['speed'] as num?)?.toDouble() ?? const Settings().speed;
+    // 0.7 was the app's own choice at first, and made voices sound robotic.
+    if (speed == 0.7 && json['voiceVersion'] == null) return 1;
+    return speed.clamp(minSpeed, maxSpeed);
+  }
+
   Map<String, dynamic> toJson() => {
+    'voiceVersion': 2,
     if (voice != null) 'voiceName': voice!.name,
     if (voice != null) 'voiceLocale': voice!.locale,
     'speed': speed,

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_application_1/models/aac_models.dart';
+import 'package:flutter_application_1/models/starter_phrases.dart';
 import 'package:flutter_application_1/services/vocabulary_format.dart';
 import 'package:flutter_application_1/services/word_index.dart';
 import 'package:flutter_application_1/services/word_predictor.dart';
@@ -37,6 +38,29 @@ void main() {
       expect(kimchi.pageIds, ['home', 'food', 'korean_food']);
       expect(kimchi.nextStep('animals'), isNull);
       expect(kimchi.nextStep('home'), 'home/folder-food');
+    });
+
+    test('splits a text into buttons without losing any of it', () {
+      final buttons = index.wordsIn('I want kimchi and sushi rolls, please!');
+      expect(
+        buttons.map((button) => button.spoken.en).join(' '),
+        'I want kimchi and sushi rolls, please!',
+      );
+      expect(buttons[2].picture, index.placeOfWord('kimchi')!.button.picture);
+      expect(index.wordsIn('Want i').map((b) => b.label.en), ['Want', 'I']);
+      expect(index.wordsIn('  '), isEmpty);
+      expect(index.wordsIn('all done').single.label.en, 'all done');
+    });
+
+    test('gives most starter phrases pictures', () {
+      final phrases = starterPhrases(index);
+      expect(phrases.map((p) => p.group).toSet(), hasLength(3));
+      final bare = [
+        for (final phrase in phrases)
+          if (phrase.buttons.every((button) => button.picture == null))
+            phrase.textIn('en'),
+      ];
+      expect(bare, isEmpty);
     });
 
     test('uses a core word where it already is', () {

@@ -19,11 +19,19 @@ class BackupContents {
   /// Downloaded ARASAAC pictures, by file name.
   final Map<String, Uint8List> symbols;
 
+  /// Null in backups from before these were included, and in earlier versions.
+  final Map<String, dynamic>? settings;
+  final Map<String, dynamic>? practice;
+  final Map<String, dynamic>? learned;
+
   const BackupContents({
     required this.vocabulary,
     required this.phrases,
     this.media = const {},
     this.symbols = const {},
+    this.settings,
+    this.practice,
+    this.learned,
   });
 
   static const _version = 1;
@@ -40,6 +48,9 @@ class BackupContents {
             'version': _version,
             'vocabulary': vocabulary.toJson(),
             'phrases': [for (final phrase in phrases) phrase.toJson()],
+            'settings': ?settings,
+            'practice': ?practice,
+            'learned': ?learned,
           }),
         ),
       );
@@ -80,6 +91,9 @@ class BackupContents {
         ],
         media: _filesIn(archive, 'media/'),
         symbols: _filesIn(archive, 'symbols/'),
+        settings: json['settings'] as Map<String, dynamic>?,
+        practice: json['practice'] as Map<String, dynamic>?,
+        learned: json['learned'] as Map<String, dynamic>?,
       );
     } on FormatException {
       rethrow;

@@ -29,11 +29,21 @@ void main() {
       phrases: const [phrase],
       media: {'photo-1.jpg': photo},
       symbols: {'123.png': photo},
+      settings: const {'speed': 1.2},
+      practice: const {'own': <Object>[]},
+      learned: const {
+        'i': {'want': 3},
+      },
     ).toBytes();
 
     final contents = BackupContents.fromBytes(bytes);
     expect(text(contents.vocabulary), text(starter));
     expect(contents.phrases.single.textIn('en'), 'hi');
+    expect(contents.settings, {'speed': 1.2});
+    expect(contents.practice, {'own': <Object>[]});
+    expect(contents.learned, {
+      'i': {'want': 3},
+    });
 
     final library = MediaLibrary(root: root, included: const {});
     await library.addFiles(contents.media, contents.symbols);

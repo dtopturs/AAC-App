@@ -45,6 +45,9 @@ void main() {
   late PracticeLog practice;
   var speechWorks = true;
 
+  /// Whether the voice reports the end of words at once.
+  var wordsEnd = true;
+
   setUp(() {
     SharedPreferencesAsyncPlatform.instance =
         InMemorySharedPreferencesAsync.empty();
@@ -54,9 +57,11 @@ void main() {
     for (final call in speechCalls)
       if (call.method ==
           'speak') // Android gets a map, other systems just the text.
-        call.arguments is Map
-            ? call.arguments['text'] as String
-            : call.arguments as String,
+        // The full stop that voices need is left out here.
+        (call.arguments is Map
+                ? call.arguments['text'] as String
+                : call.arguments as String)
+            .replaceFirst(RegExp(r'\.$'), ''),
   ];
 
   Future<void> openApp(
@@ -75,6 +80,7 @@ void main() {
     store = MemoryBoardStore()..saved = saved;
     speechCalls = [];
     speechWorks = true;
+    wordsEnd = true;
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       const MethodChannel('flutter_tts'),
       (call) async {
@@ -82,6 +88,7 @@ void main() {
         if (call.method == 'speak') {
           if (!speechWorks) return 0;
           unawaited(sendSpeechEvent('speak.onStart'));
+          if (wordsEnd) unawaited(sendSpeechEvent('speak.onComplete'));
         }
         return 1;
       },
@@ -323,15 +330,20 @@ void main() {
     await reopened.load();
     expect(reopened.phrases.single.textIn('en'), 'want more');
 
-    await tester.tap(find.text('Delete phrases'));
+    Future<void> askToDelete() async {
+      await tester.tap(find.text('want more'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Delete'));
+      await tester.pumpAndSettle();
+    }
+
+    await tester.tap(find.text('Edit phrases'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('want more'));
-    await tester.pumpAndSettle();
+    await askToDelete();
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(phrases.phrases, hasLength(1));
-    await tester.tap(find.text('want more'));
-    await tester.pumpAndSettle();
+    await askToDelete();
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
     expect(phrases.phrases, isEmpty);
@@ -341,22 +353,73 @@ void main() {
     expect(gridButtons, findsNWidgets(60));
   });
 
-  testWidgets('deleting the last phrase does not endanger the next one', (
+  testWidgets('phrases can be written, changed, grouped and put in order', (
     tester,
   ) async {
     await openApp(tester);
-    const button = AACButton(id: 'x', label: LocalizedText('hi'));
-    await phrases.add([button]);
-    await tester.tap(gridButton('want'));
+    Finder field(String label) => find.widgetWithText(TextField, label);
+    List<String> shown() => [
+      for (final phrase in phrases.phrases) phrase.textIn('en'),
+    ];
+    await phrases.add([
+      const AACButton(id: 'x', label: LocalizedText('hi'), audioFile: 'hi.m4a'),
+    ]);
     await tester.tap(barButton('Phrases'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Delete phrases'));
-    await phrases.remove(phrases.phrases.single);
+    await tester.tap(find.text('Edit phrases'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Save this message'));
+    await tester.tap(find.text('New phrase'));
     await tester.pumpAndSettle();
-    expect(find.text('Delete phrases'), findsOneWidget);
-    expect(find.text('Done'), findsNothing);
+    await tester.enterText(field('What it says'), 'I want sushi!');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Listen'));
+    await tester.pumpAndSettle();
+    expect(spoken(), ['I want sushi!']);
+    await tester.enterText(field('Group'), 'Restaurant');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(shown(), ['hi', 'I want sushi!']);
+    // Words on the boards bring their pictures.
+    expect(phrases.phrases.last.buttons.map((b) => b.label.en), [
+      'I',
+      'want',
+      'sushi!',
+    ]);
+    expect(phrases.phrases.last.buttons[1].picture, isNotNull);
+
+    await tester.tap(find.byTooltip('Move later').first);
+    await tester.pumpAndSettle();
+    expect(shown(), ['I want sushi!', 'hi']);
+
+    // Changing only the group keeps the recording.
+    await tester.tap(find.text('hi'));
+    await tester.pumpAndSettle();
+    await tester.enterText(field('Group'), 'Greetings');
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(phrases.phrases.last.buttons.single.audioFile, 'hi.m4a');
+
+    await tester.tap(find.text('Done'));
+    await tester.tap(find.text('Restaurant'));
+    await tester.pumpAndSettle();
+    expect(find.text('hi'), findsNothing);
+    expect(find.text('I want sushi!'), findsOneWidget);
+
+    final reopened = PhrasesController();
+    await reopened.load();
+    expect(reopened.groups, ['Restaurant', 'Greetings']);
+  });
+
+  testWidgets('tapping the message says it', (tester) async {
+    await openApp(tester, withSettings: const Settings(speakEachWord: false));
+    await tester.tap(gridButton('want'));
+    await tester.tap(gridButton('more'));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(of: find.byType(MessageBar), matching: find.text('more')),
+    );
+    await tester.pumpAndSettle();
+    expect(spoken(), ['want more']);
   });
 
   testWidgets('a message that could not be spoken is not replaced', (
@@ -545,7 +608,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Speak'));
     await tester.pumpAndSettle();
-    expect(spoken(), ['I need a break.']);
+    expect(spoken(), ['I need a break']);
     expect(store.saved!.homePage.buttonAt(6, 0)!.label.en, 'Break');
 
     await startEditing(tester);
@@ -856,6 +919,7 @@ void main() {
     await tester.tap(practiceButton('Hint'));
     await tester.tap(practiceButton('Hint'));
     await tester.pumpAndSettle();
+    wordsEnd = false;
     await tester.tap(
       find.descendant(
         of: find.byWidgetPredicate((w) => w is Highlight && w.on),
@@ -1051,7 +1115,13 @@ void main() {
     await openApp(tester, saved: small, earlier: FakeEarlierVersions());
     final source = tester.state(find.byType(TalkScreen)) as BackupSource;
     const phrase = Phrase([AACButton(id: 'a', label: LocalizedText('hi'))]);
-    final backup = BackupContents(vocabulary: starter, phrases: const [phrase]);
+    final locked = Settings(passcode: Passcode('4821'));
+    await settings.update(locked);
+    final backup = BackupContents(
+      vocabulary: starter,
+      phrases: const [phrase],
+      settings: const Settings(bigWords: true).toJson(),
+    );
 
     store.failing = true;
     await expectLater(
@@ -1061,10 +1131,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(gridButtons, findsNWidgets(20));
     expect(phrases.phrases, isEmpty);
+    expect(settings.value.bigWords, isFalse);
 
     store.failing = false;
     await source.restore(backup);
     await tester.pumpAndSettle();
+    expect(settings.value.bigWords, isTrue);
+    expect(settings.value.passcode!.matches('4821'), isTrue);
     expect(media.timesAdded, 2);
     expect(gridButtons, findsNWidgets(60));
     expect(phrases.phrases, hasLength(1));

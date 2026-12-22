@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_application_1/models/aac_models.dart';
+import 'package:flutter_application_1/models/phrase.dart';
 import 'package:flutter_application_1/models/settings.dart';
 import 'package:flutter_application_1/state/phrases_controller.dart';
 import 'package:flutter_application_1/state/settings_controller.dart';
@@ -50,6 +51,13 @@ void main() {
     expect(Settings.fromJson({'speed': 99}).speed, Settings.maxSpeed);
   });
 
+  test('the old robotic speed is replaced once, unless it is chosen', () {
+    expect(Settings.fromJson({'speed': 0.7}).speed, 1);
+    expect(Settings.fromJson({'speed': 0.8}).speed, 0.8);
+    final chosen = const Settings(speed: 0.7).toJson();
+    expect(Settings.fromJson(chosen).speed, 0.7);
+  });
+
   test(
     'damaged settings and phrases are kept, and the app still opens',
     () async {
@@ -68,6 +76,32 @@ void main() {
       expect(await prefs.getString('aac_phrases_damaged'), '{"not": "a list"}');
     },
   );
+
+  test('starter phrases are offered once, and never come back', () async {
+    Phrase phrase(String text, {String group = 'Help'}) =>
+        Phrase([AACButton(id: text, label: LocalizedText(text))], group: group);
+    final starters = [phrase('I need help'), phrase('thank you')];
+    Future<PhrasesController> open() async {
+      final phrases = PhrasesController();
+      await phrases.load(starters: starters);
+      return phrases;
+    }
+
+    List<String> texts(PhrasesController phrases) => [
+      for (final phrase in phrases.phrases) phrase.textIn('en'),
+    ];
+    expect(texts(await open()), ['I need help', 'thank you']);
+
+    // Phrases saved before there were starters come first, and only once.
+    await SharedPreferencesAsync().setString(
+      'aac_phrases',
+      jsonEncode([phrase('Thank you', group: Phrase.mainGroup).toJson()]),
+    );
+    final updated = await open();
+    expect(texts(updated), ['Thank you', 'I need help']);
+    await updated.remove(updated.phrases.last);
+    expect(texts(await open()), ['Thank you']);
+  });
 
   test('the newest of several quick changes is the one kept', () async {
     final settings = SettingsController();

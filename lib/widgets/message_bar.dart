@@ -7,7 +7,8 @@ import 'app_colors.dart';
 import 'control_button.dart';
 import 'highlight.dart';
 
-/// Shows the message being built, with buttons to fix it and say it.
+/// Shows the message being built, with buttons to fix it and say it. Tapping
+/// the message says it too.
 class MessageBar extends StatelessWidget {
   static const height = 92.0;
   static const wordWidth = 84.0;
@@ -51,7 +52,13 @@ class MessageBar extends StatelessWidget {
                     horizontal: 8,
                     vertical: 4,
                   ),
-                  child: message.isEmpty ? _placeholder() : _words(),
+                  child: message.isEmpty
+                      ? _placeholder()
+                      : GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: onSpeak,
+                          child: _words(),
+                        ),
                 ),
               ),
             ),

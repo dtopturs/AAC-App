@@ -45,12 +45,16 @@ class ButtonEditor extends StatefulWidget {
   /// Why the core word switch can't be changed, or null if it can.
   final String? coreWordLocked;
 
+  /// Says the button as it would be saved now.
+  final ValueChanged<AACButton> onListen;
+
   const ButtonEditor({
     super.key,
     required this.button,
     required this.isNew,
     required this.isCoreWord,
     this.coreWordLocked,
+    required this.onListen,
   });
 
   @override
@@ -343,6 +347,14 @@ class _ButtonEditorState extends State<ButtonEditor> {
                   label: const Text('Choose a photo'),
                 ),
               ],
+              if (_isWord)
+                OutlinedButton.icon(
+                  onPressed: _word.isEmpty
+                      ? null
+                      : () => widget.onListen(_result()),
+                  icon: const Icon(Icons.volume_up_rounded),
+                  label: const Text('Listen'),
+                ),
               if (_picture != null)
                 TextButton(
                   onPressed: () => setState(() => _picture = null),

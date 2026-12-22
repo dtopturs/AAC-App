@@ -33,6 +33,7 @@ import '../widgets/keyboard_view.dart';
 import '../widgets/message_bar.dart';
 import '../widgets/notice.dart';
 import '../widgets/passcode_dialog.dart';
+import '../widgets/phrase_dialog.dart';
 import '../widgets/phrases_view.dart';
 import '../widgets/search_view.dart';
 import '../widgets/side_bar.dart';
@@ -303,14 +304,46 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     }
   }
 
-  Future<void> _saving(Future<void> change) async {
+  /// Returns whether it was saved.
+  Future<bool> _saving(Future<void> change) async {
     try {
       await change;
+      return true;
     } catch (e) {
       debugPrint('Saving failed: $e');
       _showNotice('That change could not be saved on this device.');
+      return false;
     }
   }
+
+  /// Changes [phrase], or adds a new one if it is null.
+  Future<void> _editPhrase(Phrase? phrase, String group) async {
+    final phrases = widget.phrases;
+    final edit = await showDialog<PhraseEdit>(
+      context: context,
+      builder: (_) => PhraseDialog(
+        phrase: phrase,
+        group: group,
+        groups: phrases.groups,
+        wordsIn: vocabulary.index.wordsIn,
+        onListen: _listen,
+      ),
+    );
+    switch (edit) {
+      case SavePhraseEdit(phrase: final saved) when phrase == null:
+        await _saving(phrases.add(saved.buttons, group: saved.group));
+      case SavePhraseEdit(phrase: final saved):
+        await _saving(phrases.change(phrase!, saved));
+      case DeletePhraseEdit() when phrase != null:
+        await _deletePhrase(phrase);
+      case DeletePhraseEdit() || null:
+        break;
+    }
+  }
+
+  /// Lets a helper hear something without putting it in the message.
+  Future<void> _listen(List<AACButton> buttons) async =>
+      _reportSpeech(await widget.talker.say(buttons));
 
   Future<void> _deletePhrase(Phrase phrase) async {
     final confirmed = await showDialog<bool>(
@@ -558,6 +591,10 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     phrases: widget.phrases.phrases,
     media: await MediaLibrary.instance.allMedia(),
     symbols: await MediaLibrary.instance.allSymbols(),
+    // A passcode stays with its device.
+    settings: settings.copyWith(passcode: () => null).toJson(),
+    practice: widget.practice.toJson(),
+    learned: widget.predictor.toJson(),
   );
 
   @override
@@ -570,13 +607,32 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     // Files first, so no board ever refers to one that isn't there yet.
     await MediaLibrary.instance.addFiles(contents.media, contents.symbols);
     final phrasesBefore = widget.phrases.phrases;
+    final settingsBefore = settings;
+    final practiceBefore = widget.practice.toJson();
+    final learnedBefore = widget.predictor.toJson();
     try {
       await vocabulary.change(contents.vocabulary);
       await widget.phrases.replaceAll(contents.phrases);
+      // Only whole backups have these. Earlier versions leave them alone.
+      if (contents.settings case final saved?) {
+        await widget.settings.update(
+          Settings.fromJson(saved)
+              .copyWith(passcode: () => settingsBefore.passcode),
+        );
+      }
+      if (contents.practice case final saved?) {
+        await widget.practice.replaceAll(saved);
+      }
+      if (contents.learned case final saved?) {
+        await widget.predictor.replaceAll(saved);
+      }
     } catch (_) {
       // All or nothing: show and keep what was there before.
       await _ignoreErrors(vocabulary.undo());
       await _ignoreErrors(widget.phrases.replaceAll(phrasesBefore));
+      await _ignoreErrors(widget.settings.update(settingsBefore));
+      await _ignoreErrors(widget.practice.replaceAll(practiceBefore));
+      await _ignoreErrors(widget.predictor.replaceAll(learnedBefore));
       rethrow;
     }
     message.clear();
@@ -659,6 +715,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
         builder: (_) => ButtonEditor(
           button: button,
           isNew: existing == null,
+          onListen: (button) => _listen([button]),
           isCoreWord: isCore,
           coreWordLocked: isCore && coreWords.length == 1
               ? 'This is the only core word, so it has to stay.'
@@ -986,8 +1043,14 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
       phrases: widget.phrases,
       message: message,
       onSpeak: _speakPhrase,
-      onSave: () => _saving(widget.phrases.add(message.buttons)),
-      onDelete: _deletePhrase,
+      onSave: (group) async {
+        if (await _saving(widget.phrases.add(message.buttons, group: group))) {
+          _showNotice('Saved in "$group".');
+        }
+      },
+      onEdit: _editPhrase,
+      onMove: (phrase, by, group) =>
+          _saving(widget.phrases.move(phrase, by, group: group)),
     );
   }
 }

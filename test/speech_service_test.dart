@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_application_1/models/settings.dart';
 import 'package:flutter_application_1/screens/settings_screen.dart';
+import 'package:flutter_application_1/services/sentence.dart';
 import 'package:flutter_application_1/services/speech_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -197,7 +198,9 @@ void main() {
     expect(order.indexOf('setLanguage'), lessThan(order.indexOf('setVoice')));
   });
 
-  testWidgets('only offers English voices that work offline', (tester) async {
+  testWidgets('offers English voices, with online ones last and named', (
+    tester,
+  ) async {
     Map<String, String> voice(String name, String at, {String net = '0'}) => {
       'name': name,
       'locale': at,
@@ -212,6 +215,8 @@ void main() {
               voice('en-us-x-a-local', 'en-US'),
               voice('en-us-x-a-network', 'en-US', net: '1'),
               voice('ko-kr-x-a-local', 'ko-KR'),
+              voice('en-US-language', 'en-US'),
+              voice('other-online', 'en-US', net: '1'),
               voice('missing', 'en-GB'),
               voice('Daniel', 'en-GB'),
             ]
@@ -222,6 +227,76 @@ void main() {
       'Daniel (British)',
       'American 1',
       'American 2',
+      'American 1 (online, clearer)',
     ]);
+  });
+
+  withEngine(
+    'a short word is said to its end, and only the newest waits for it',
+    onSpeak: (_) => start(),
+    body: (tester, speech) async {
+      await wait(tester, speech.speak('want'), 1);
+      final skipped = speech.speak('more');
+      final newest = speech.speak('pizza');
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(calls.where((c) => c == 'speak'), hasLength(1));
+      await sendSpeechEvent('speak.onComplete');
+      expect(await wait(tester, newest, 1), SpeechResult.spoken);
+      expect(await wait(tester, skipped, 1), SpeechResult.replaced);
+      expect(calls.where((c) => c == 'speak'), hasLength(2));
+    },
+  );
+
+  withEngine(
+    'a word whose end is never reported only holds up the next one briefly',
+    onSpeak: (_) => start(),
+    body: (tester, speech) async {
+      await wait(tester, speech.speak('want'), 1);
+      expect(await wait(tester, speech.speak('more'), 1), SpeechResult.spoken);
+    },
+  );
+
+  withEngine(
+    'a long message is replaced at once',
+    onSpeak: (_) => start(),
+    body: (tester, speech) async {
+      await wait(tester, speech.speak('I want to go home and sleep now'), 1);
+      final stop = speech.speak('stop');
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(calls.where((c) => c == 'speak'), hasLength(2));
+      expect(await wait(tester, stop, 1), SpeechResult.spoken);
+    },
+  );
+
+  testWidgets('an online voice that fails gives way to one on the device', (
+    tester,
+  ) async {
+    final order = <String>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(_channel, (
+      call,
+    ) async {
+      order.add(call.method);
+      if (call.method != 'speak') return 1;
+      if (order.contains('setVoice') && order.last == 'speak') {
+        final attempts = order.where((c) => c == 'speak').length;
+        return attempts == 1 ? 0 : start();
+      }
+      return 1;
+    });
+    final speech = SpeechService(
+      () => const Settings(voice: VoiceChoice('en-us-x-a-network', 'en-US')),
+    );
+    expect(await wait(tester, speech.speak('a'), 1), SpeechResult.spoken);
+    expect(order.where((c) => c == 'setVoice'), hasLength(1));
+    expect(order, isNot(contains('setEngine')));
+  });
+
+  test('messages end the way people say them', () {
+    expect(asSentence('want'), 'want');
+    expect(asSentence('I want pizza'), 'I want pizza.');
+    expect(asSentence('where is my phone'), 'where is my phone?');
+    expect(asSentence('can you help me'), 'can you help me?');
+    expect(asSentence('do it now'), 'do it now.');
+    expect(asSentence('Good morning!'), 'Good morning!');
   });
 }

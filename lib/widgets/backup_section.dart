@@ -118,8 +118,9 @@ class _BackupSectionState extends State<BackupSection> {
           'The boards and phrases on this device are replaced by this version, '
           'with ${contents.vocabulary.pages.length} pages of words and '
           '${contents.phrases.length} saved '
-          '${contents.phrases.length == 1 ? "phrase" : "phrases"}. What you have now is kept under '
-          '"Earlier versions".',
+          '${contents.phrases.length == 1 ? "phrase" : "phrases"}. The boards and '
+          'phrases you have now are kept under "Earlier versions".'
+          '${contents.settings == null ? "" : " Settings and practice are replaced too."}',
         ),
         actions: [
           TextButton(
@@ -156,8 +157,8 @@ class _BackupSectionState extends State<BackupSection> {
           enabled: !_busy,
           title: const Text('Save a backup'),
           subtitle: const Text(
-            'Makes one file with your boards, phrases, photos and recordings. '
-            'Keep it somewhere safe and private.',
+            'Makes one file with your boards, phrases, photos, recordings, '
+            'settings and practice. Keep it somewhere safe and private.',
           ),
           trailing: const Icon(Icons.save_alt_rounded),
           onTap: _save,

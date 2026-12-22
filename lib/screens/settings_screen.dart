@@ -62,7 +62,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _test() async {
     final messenger = ScaffoldMessenger.of(context);
-    final result = await widget.speech.speak('Hello, this is my voice.');
+    final result = await widget.speech.speak(
+      'Hello, this is my voice. Would you like to talk?',
+    );
     if (result == SpeechResult.failed) {
       messenger.showSnackBar(
         const SnackBar(content: Text('This voice could not be played.')),
@@ -124,6 +126,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       Settings.maxPitch,
                       (value) => _settings.copyWith(pitch: value),
                     ),
+                    if (_settings.speed != 1 || _settings.pitch != 1)
+                      ListTile(
+                        subtitle: const Text(
+                          'Voices sound most natural at 100%.',
+                        ),
+                        trailing: TextButton(
+                          onPressed: () =>
+                              _update(_settings.copyWith(speed: 1, pitch: 1)),
+                          child: const Text('Back to 100%'),
+                        ),
+                      ),
                     ListTile(
                       title: FilledButton.icon(
                         onPressed: _test,
@@ -316,18 +329,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
         final chosen = _settings.voice;
         return ListTile(
           title: const Text('Voice'),
-          subtitle: DropdownButton<VoiceChoice?>(
-            isExpanded: true,
-            value: voices.contains(chosen) ? chosen : null,
-            items: [
-              const DropdownMenuItem(child: Text('Usual voice')),
-              for (final voice in voices)
-                DropdownMenuItem(value: voice, child: Text(names[voice]!)),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              DropdownButton<VoiceChoice?>(
+                isExpanded: true,
+                value: voices.contains(chosen) ? chosen : null,
+                items: [
+                  const DropdownMenuItem(child: Text('Usual voice')),
+                  for (final voice in voices)
+                    DropdownMenuItem(value: voice, child: Text(names[voice]!)),
+                ],
+                onChanged: (voice) async {
+                  await _update(_settings.copyWith(voice: () => voice));
+                  await _test();
+                },
+              ),
+              if (chosen?.isOnline ?? voices.any((voice) => voice.isOnline))
+                const Text(
+                  'Online voices sound clearer, but can take a second or two '
+                  'to start. Everything they say is sent to the company that '
+                  "makes the voice. Without internet, the device's own voice "
+                  'is used.',
+                ),
             ],
-            onChanged: (voice) async {
-              await _update(_settings.copyWith(voice: () => voice));
-              await _test();
-            },
           ),
         );
       },
@@ -385,7 +410,8 @@ Map<VoiceChoice, String> voiceNames(List<VoiceChoice> voices) {
     'ZA': 'South African',
     'CA': 'Canadian',
   };
-  final counts = <String, int>{};
+  // The online and offline versions of a voice get the same number.
+  final speakers = <String, List<String>>{};
   return {
     for (final voice in voices)
       voice: () {
@@ -395,8 +421,11 @@ Map<VoiceChoice, String> voiceNames(List<VoiceChoice> voices) {
         if (!RegExp('^en-|language').hasMatch(voice.name.toLowerCase())) {
           return '${voice.name} ($country)';
         }
-        final number = counts[country] = (counts[country] ?? 0) + 1;
-        return '$country $number';
+        final known = speakers.putIfAbsent(country, () => []);
+        final speaker = voice.name.replaceAll(RegExp(r'-(local|network)$'), '');
+        if (!known.contains(speaker)) known.add(speaker);
+        final number = known.indexOf(speaker) + 1;
+        return '$country $number${voice.isOnline ? ' (online, clearer)' : ''}';
       }(),
   };
 }
