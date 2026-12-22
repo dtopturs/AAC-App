@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../models/aac_models.dart';
 import 'app_colors.dart';
 import 'frame_look.dart';
+import 'localized.dart';
 import 'picture_view.dart';
 
 /// How a button looks: its picture above its word, or just its word.
@@ -29,7 +30,7 @@ class AACTile extends StatelessWidget {
     final content = Padding(
       padding: EdgeInsets.fromLTRB(3, _isFolder ? 7 : 4, 3, 2),
       child: button.picture == null
-          ? Center(child: _label(fontSize * 1.6))
+          ? Center(child: _label(context, fontSize * 1.6))
           : LayoutBuilder(
               builder: (context, constraints) {
                 // Large text settings grow the word, but always leave most of
@@ -42,7 +43,7 @@ class AACTile extends StatelessWidget {
                     Expanded(child: PictureView(button.picture)),
                     SizedBox(
                       height: wanted < most ? wanted : most,
-                      child: _label(fontSize),
+                      child: _label(context, fontSize),
                     ),
                   ],
                 );
@@ -66,12 +67,13 @@ class AACTile extends StatelessWidget {
   }
 
   /// Long labels shrink to fit rather than being cut off.
-  Widget _label(double size) {
+  Widget _label(BuildContext context, double size) {
+    final word = button.label.on(context);
     return FittedBox(
       fit: BoxFit.scaleDown,
       child: Text(
-        _isFolder ? button.label.en.toUpperCase() : button.label.en,
-        semanticsLabel: button.label.en,
+        _isFolder ? word.toUpperCase() : word,
+        semanticsLabel: word,
         maxLines: 1,
         style: TextStyle(
           fontSize: _isFolder ? size * 0.88 : size,

@@ -90,6 +90,13 @@ that makes the voice, usually Google. The normal voices work on the device.
 
 Backups hold personal information, so keep them somewhere private.
 
+## Languages
+
+Settings, under Language, switches the words on the buttons between English and
+Korean. Each button keeps both words, and one without a Korean word stays in
+English. Text with Korean letters is always said by a Korean voice. If the
+device has none, the English word is said instead.
+
 ## Pictures
 
 The pictographic symbols used are the property of the Government of Aragón and

@@ -3,6 +3,8 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 
+import 'aac_models.dart';
+
 /// One of the device's voices.
 class VoiceChoice {
   final String name;
@@ -56,8 +58,12 @@ class Settings {
   static const minPitch = 0.5;
   static const maxPitch = 1.5;
 
-  /// Null means the device's usual English voice.
+  /// The language of the words on the buttons.
+  final AppLanguage language;
+
+  /// The voices for each language. Null means the device's usual one.
   final VoiceChoice? voice;
+  final VoiceChoice? koreanVoice;
 
   /// 1 is the voice's normal speed and pitch.
   ///
@@ -91,7 +97,9 @@ class Settings {
   final Passcode? passcode;
 
   const Settings({
+    this.language = AppLanguage.english,
     this.voice,
+    this.koreanVoice,
     this.speed = 1,
     this.pitch = 1,
     this.speakEachWord = true,
@@ -109,10 +117,16 @@ class Settings {
 
   factory Settings.fromJson(Map<String, dynamic> json) {
     const defaults = Settings();
-    final name = json['voiceName'] as String?;
-    final locale = json['voiceLocale'] as String?;
     return Settings(
-      voice: name == null || locale == null ? null : VoiceChoice(name, locale),
+      language: AppLanguage.values.firstWhere(
+        (language) => language.code == json['language'],
+        orElse: () => defaults.language,
+      ),
+      voice: _voiceFrom(json['voiceName'], json['voiceLocale']),
+      koreanVoice: _voiceFrom(
+        json['koreanVoiceName'],
+        json['koreanVoiceLocale'],
+      ),
       speed: _speedFrom(json),
       pitch: ((json['pitch'] as num?)?.toDouble() ?? defaults.pitch).clamp(
         minPitch,
@@ -140,6 +154,17 @@ class Settings {
     );
   }
 
+  VoiceChoice? voiceFor(AppLanguage language) =>
+      language == AppLanguage.korean ? koreanVoice : voice;
+
+  Settings withVoice(AppLanguage language, VoiceChoice? choice) =>
+      language == AppLanguage.korean
+      ? copyWith(koreanVoice: () => choice)
+      : copyWith(voice: () => choice);
+
+  static VoiceChoice? _voiceFrom(Object? name, Object? locale) =>
+      name is String && locale is String ? VoiceChoice(name, locale) : null;
+
   static double _speedFrom(Map<String, dynamic> json) {
     final speed = (json['speed'] as num?)?.toDouble() ?? const Settings().speed;
     // 0.7 was the app's own choice at first, and made voices sound robotic.
@@ -149,8 +174,11 @@ class Settings {
 
   Map<String, dynamic> toJson() => {
     'voiceVersion': 2,
+    'language': language.code,
     if (voice != null) 'voiceName': voice!.name,
     if (voice != null) 'voiceLocale': voice!.locale,
+    if (koreanVoice != null) 'koreanVoiceName': koreanVoice!.name,
+    if (koreanVoice != null) 'koreanVoiceLocale': koreanVoice!.locale,
     'speed': speed,
     'pitch': pitch,
     'speakEachWord': speakEachWord,
@@ -168,7 +196,9 @@ class Settings {
   };
 
   Settings copyWith({
+    AppLanguage? language,
     VoiceChoice? Function()? voice,
+    VoiceChoice? Function()? koreanVoice,
     double? speed,
     double? pitch,
     bool? speakEachWord,
@@ -184,7 +214,9 @@ class Settings {
     bool? calmPractice,
   }) {
     return Settings(
+      language: language ?? this.language,
       voice: voice == null ? this.voice : voice(),
+      koreanVoice: koreanVoice == null ? this.koreanVoice : koreanVoice(),
       speed: speed ?? this.speed,
       pitch: pitch ?? this.pitch,
       speakEachWord: speakEachWord ?? this.speakEachWord,

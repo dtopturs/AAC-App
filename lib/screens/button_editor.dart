@@ -8,6 +8,7 @@ import '../models/aac_models.dart';
 import '../services/media_library.dart';
 import '../widgets/aac_grid_button.dart';
 import '../widgets/app_colors.dart';
+import '../widgets/localized.dart';
 import '../widgets/recording_field.dart';
 import 'picture_picker.dart';
 
@@ -75,6 +76,9 @@ class _ButtonEditorState extends State<ButtonEditor> {
   };
 
   late final _label = TextEditingController(text: widget.button.label.en);
+  late final _korean = TextEditingController(
+    text: widget.button.label.ko ?? '',
+  );
   late final _speech = TextEditingController(
     text: widget.button.speech?.en ?? '',
   );
@@ -92,7 +96,12 @@ class _ButtonEditorState extends State<ButtonEditor> {
 
   bool get _isFolder => _action == ButtonAction.openFolder;
   bool get _isWord => _action == ButtonAction.speak;
-  String get _word => _label.text.trim();
+
+  /// The Korean word also stands in for a missing English one.
+  String get _word {
+    final word = _label.text.trim();
+    return word.isEmpty ? _korean.text.trim() : word;
+  }
 
   @override
   void initState() {
@@ -103,6 +112,7 @@ class _ButtonEditorState extends State<ButtonEditor> {
   @override
   void dispose() {
     _label.dispose();
+    _korean.dispose();
     _speech.dispose();
     super.dispose();
   }
@@ -111,10 +121,11 @@ class _ButtonEditorState extends State<ButtonEditor> {
 
   AACButton _result() {
     final speech = _speech.text.trim();
+    final korean = _korean.text.trim();
     final old = widget.button;
     return AACButton(
       id: old.id,
-      label: LocalizedText(_word, ko: old.label.ko),
+      label: LocalizedText(_word, ko: korean.isEmpty ? null : korean),
       speech: !_isWord || speech.isEmpty || speech == _word
           ? null
           : LocalizedText(speech, ko: old.speech?.ko),
@@ -127,6 +138,11 @@ class _ButtonEditorState extends State<ButtonEditor> {
       hidden: _hidden,
     );
   }
+
+  /// Kept out of the way of people who only use English.
+  bool get _showKorean =>
+      widget.button.label.ko != null ||
+      Localizations.localeOf(context).languageCode == AppLanguage.korean.code;
 
   void _tell(String text) =>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
@@ -159,7 +175,7 @@ class _ButtonEditorState extends State<ButtonEditor> {
 
   Future<void> _delete() async {
     final confirmed = await _confirm(
-      title: 'Delete "${widget.button.label.en}"?',
+      title: 'Delete "${widget.button.label.on(context)}"?',
       text: _isFolder
           ? 'Everything inside this folder is deleted too. You can take this '
                 'back with Undo.'
@@ -275,6 +291,18 @@ class _ButtonEditorState extends State<ButtonEditor> {
                     ),
                     onChanged: (_) => setState(() {}),
                   ),
+                  if (_showKorean) ...[
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: _korean,
+                      textInputAction: TextInputAction.next,
+                      decoration: const InputDecoration(
+                        labelText: 'In Korean (한국어)',
+                        border: OutlineInputBorder(),
+                      ),
+                      onChanged: (_) => setState(() {}),
+                    ),
+                  ],
                   if (_isWord) ..._wordFields(),
                   const SizedBox(height: 20),
                   _colorChoice(),

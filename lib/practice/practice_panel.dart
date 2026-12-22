@@ -4,10 +4,10 @@ import '../widgets/app_colors.dart';
 import '../widgets/picture_view.dart';
 import 'activities.dart';
 import 'confetti.dart';
+import 'postcard.dart';
 import 'postcard_view.dart';
 import 'practice_controller.dart';
 import 'practice_log.dart';
-import 'postcard.dart';
 import 'practice_views.dart';
 import 'turtle_view.dart';
 

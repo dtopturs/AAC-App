@@ -31,6 +31,7 @@ import '../widgets/flying_tile.dart';
 import '../widgets/frame_look.dart';
 import '../widgets/grid_size_dialog.dart';
 import '../widgets/keyboard_view.dart';
+import '../widgets/localized.dart';
 import '../widgets/message_bar.dart';
 import '../widgets/notice.dart';
 import '../widgets/passcode_dialog.dart';
@@ -83,7 +84,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
   final GlobalKey _messageBarKey = GlobalKey();
   final GlobalKey<NoticeAreaState> _notices = GlobalKey();
   OverlayEntry? _flyingTile;
-  bool _warnedAboutVoice = false;
+  final _voiceWarnings = <SpeechResult>{};
   bool _speechWorks = true;
   _Panel _panel = _Panel.board;
 
@@ -257,10 +258,10 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     _finishTyping();
     final words = message.buttons;
     final result = await widget.talker.say(words);
-    final wasHeard =
-        result == SpeechResult.spoken || result == SpeechResult.noEnglishVoice;
-    if (wasHeard && identical(words, message.buttons)) message.markSpoken();
-    if (wasHeard && settings.learnWords && !_practice.isOn) {
+    if (result.wasHeard && identical(words, message.buttons)) {
+      message.markSpoken();
+    }
+    if (result.wasHeard && settings.learnWords && !_practice.isOn) {
       unawaited(
         widget.predictor
             .learn([for (final word in words) word.label.en])
@@ -291,11 +292,16 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
       case SpeechResult.spoken || SpeechResult.replaced:
         break;
       case SpeechResult.noEnglishVoice:
-        if (_warnedAboutVoice) return;
-        _warnedAboutVoice = true;
+        if (!_voiceWarnings.add(result)) return;
         _showNotice(
           'This device has no English voice, so words may sound wrong. Add one '
           'in its text-to-speech settings.',
+        );
+      case SpeechResult.noKoreanVoice:
+        if (!_voiceWarnings.add(result)) return;
+        _showNotice(
+          'This device has no Korean voice yet. Settings, under Voice, says how '
+          'to add one.',
         );
       case SpeechResult.failed:
         _showNotice(
@@ -358,7 +364,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
       builder: (context) => AlertDialog(
         scrollable: true,
         title: const Text('Delete this phrase?'),
-        content: Text(phrase.textIn('en')),
+        content: Text(phrase.textIn(settings.language.code)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -657,7 +663,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
     final target = await showDialog<String>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: Text('Move "${button.label.en}" to'),
+        title: Text('Move "${button.label.on(context)}" to'),
         children: [
           for (final id in boards.pagesWithin(boards.homePageId))
             if (id != page.id && !insideItself.contains(id))
@@ -666,7 +672,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 6),
                   child: Text(
-                    boards.pages[id]!.name.en,
+                    boards.pages[id]!.name.on(context),
                     style: const TextStyle(fontSize: 17),
                   ),
                 ),
@@ -675,7 +681,7 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
       ),
     );
     if (target == null) return;
-    final name = boards.pages[target]!.name.en;
+    final name = boards.pages[target]!.name.of(settings.language.code);
     final moved = boards.moveToPage(page.id, button.id, target);
     if (moved == null) {
       _showNotice('$name is full. Make its grid bigger first.');
@@ -795,11 +801,11 @@ class _TalkScreenState extends State<TalkScreen> implements BackupSource {
       _Panel.search => 'Search',
       _Panel.practice => 'Practice',
       _Panel.board when guide != null =>
-        'Finding "${guide.button.label.en}": press the button with the ring',
+        'Finding "${guide.button.label.of(settings.language.code)}": press the button with the ring',
       _Panel.board when _practice.isOn && !_practice.usesBoard =>
         _practice.session!.step.place?.title ??
             _practice.session!.step.kind.title,
-      _Panel.board => vocabulary.currentPage.name.en,
+      _Panel.board => vocabulary.currentPage.name.of(settings.language.code),
     };
   }
 

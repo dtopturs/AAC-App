@@ -19,6 +19,8 @@ void main() {
 
   test('every setting survives saving', () {
     const changed = Settings(
+      language: AppLanguage.korean,
+      koreanVoice: VoiceChoice('k', 'ko-KR'),
       voice: VoiceChoice('v', 'en-GB'),
       speed: 1.1,
       pitch: 0.9,
@@ -37,6 +39,9 @@ void main() {
     final loaded = Settings.fromJson(jsonDecode(json) as Map<String, dynamic>);
     expect(jsonEncode(loaded.toJson()), json);
     expect(loaded.copyWith(voice: () => null).voice, isNull);
+    expect(loaded.language, AppLanguage.korean);
+    expect(loaded.voiceFor(AppLanguage.korean)!.name, 'k');
+    expect(loaded.voiceFor(AppLanguage.english)!.name, 'v');
   });
 
   test('a passcode is remembered without storing its digits', () {

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../models/aac_models.dart';
 import '../models/settings.dart';
 import '../services/speech_service.dart';
 import '../services/word_predictor.dart';
@@ -42,7 +43,31 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  late final Future<List<VoiceChoice>> _voices = widget.speech.englishVoices();
+  late Map<AppLanguage, Future<List<VoiceChoice>>> _voices = _findVoices();
+
+  /// A voice may have been added in the device's settings in the meantime.
+  late final _onReturn = AppLifecycleListener(
+    onResume: () => setState(() => _voices = _findVoices()),
+  );
+
+  Map<AppLanguage, Future<List<VoiceChoice>>> _findVoices() => {
+    for (final language in AppLanguage.values)
+      language: widget.speech.voicesFor(language),
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    _onReturn;
+  }
+
+  @override
+  void dispose() {
+    _onReturn.dispose();
+    super.dispose();
+  }
+
+  AppLanguage get _language => _settings.language;
 
   Settings get _settings => widget.settings.value;
 
@@ -63,12 +88,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _test() async {
     final messenger = ScaffoldMessenger.of(context);
     final result = await widget.speech.speak(
-      'Hello, this is my voice. Would you like to talk?',
+      _language == AppLanguage.korean
+          ? '안녕하세요. 제 목소리예요. 같이 이야기할까요?'
+          : 'Hello, this is my voice. Would you like to talk?',
     );
-    if (result == SpeechResult.failed) {
-      messenger.showSnackBar(
-        const SnackBar(content: Text('This voice could not be played.')),
-      );
+    final problem = switch (result) {
+      SpeechResult.failed => 'This voice could not be played.',
+      SpeechResult.noKoreanVoice => 'This device has no Korean voice yet.',
+      _ => null,
+    };
+    if (problem != null) {
+      messenger.showSnackBar(SnackBar(content: Text(problem)));
     }
   }
 
@@ -85,6 +115,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
               builder: (context, _) => ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
+                  const _Heading('Language'),
+                  _Section([_languagePicker()]),
                   const _Heading('Boards'),
                   _Section([
                     ListTile(
@@ -332,17 +364,48 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  Widget _languagePicker() {
+    return ListTile(
+      title: const Text('Words on the buttons'),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 8,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: SegmentedButton<AppLanguage>(
+              segments: [
+                for (final language in AppLanguage.values)
+                  ButtonSegment(value: language, label: Text(language.title)),
+              ],
+              selected: {_language},
+              onSelectionChanged: (language) =>
+                  _update(_settings.copyWith(language: language.single)),
+            ),
+          ),
+          if (_language == AppLanguage.korean)
+            const Text(
+              'Buttons without a Korean word stay in English. To add one, '
+              'change the button under Edit boards.',
+            ),
+        ],
+      ),
+    );
+  }
+
   Widget _voicePicker() {
     return FutureBuilder(
-      future: _voices,
+      future: _voices[_language],
       builder: (context, snapshot) {
-        final voices = snapshot.data ?? const <VoiceChoice>[];
+        final isReady = snapshot.connectionState == ConnectionState.done;
+        final voices = isReady ? snapshot.data! : const <VoiceChoice>[];
         final names = voiceNames(voices);
-        final chosen = _settings.voice;
+        final chosen = _settings.voiceFor(_language);
         return ListTile(
           title: const Text('Voice'),
           subtitle: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            spacing: 8,
             children: [
               DropdownButton<VoiceChoice?>(
                 isExpanded: true,
@@ -353,7 +416,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     DropdownMenuItem(value: voice, child: Text(names[voice]!)),
                 ],
                 onChanged: (voice) async {
-                  await _update(_settings.copyWith(voice: () => voice));
+                  await _update(_settings.withVoice(_language, voice));
                   await _test();
                 },
               ),
@@ -363,6 +426,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   'to start. Everything they say is sent to the company that '
                   "makes the voice. Without internet, the device's own voice "
                   'is used.',
+                ),
+              if (_language == AppLanguage.korean &&
+                  isReady &&
+                  voices.every((voice) => voice.isOnline))
+                const Text(
+                  'No Korean voice is stored on this device yet, so Korean may '
+                  "not work without internet. To add one, open the device's own "
+                  'Settings, search for "Text-to-speech", press the gear next '
+                  'to the speech engine, then "Install voice data", and choose '
+                  'Korean.',
+                  style: TextStyle(fontWeight: FontWeight.w600),
                 ),
             ],
           ),
@@ -421,6 +495,7 @@ Map<VoiceChoice, String> voiceNames(List<VoiceChoice> voices) {
     'IE': 'Irish',
     'ZA': 'South African',
     'CA': 'Canadian',
+    'KR': 'Korean',
   };
   // The online and offline versions of a voice get the same number.
   final speakers = <String, List<String>>{};
@@ -430,7 +505,7 @@ Map<VoiceChoice, String> voiceNames(List<VoiceChoice> voices) {
         final parts = voice.locale.split(RegExp('[-_]'));
         final code = parts.length > 1 ? parts[1].toUpperCase() : '';
         final country = countries[code] ?? (code.isEmpty ? 'English' : code);
-        if (!RegExp('^en-|language').hasMatch(voice.name.toLowerCase())) {
+        if (!RegExp('^(en|ko)-|language').hasMatch(voice.name.toLowerCase())) {
           return '${voice.name} ($country)';
         }
         final known = speakers.putIfAbsent(country, () => []);

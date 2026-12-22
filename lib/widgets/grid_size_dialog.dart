@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/aac_models.dart';
+import 'localized.dart';
 
 typedef GridSize = ({int rows, int columns});
 
@@ -30,7 +31,7 @@ class _GridSizeDialogState extends State<GridSizeDialog> {
 
     return AlertDialog(
       scrollable: true,
-      title: Text('${widget.page.name.en} grid size'),
+      title: Text('${widget.page.name.on(context)} grid size'),
       // Fixed width, with space held for the longest message below, so the
       // buttons don't move under the user's finger when the message changes.
       content: SizedBox(

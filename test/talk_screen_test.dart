@@ -480,6 +480,44 @@ void main() {
     expect(find.textContaining('alert sound could not'), findsOneWidget);
   });
 
+  testWidgets('a button can be given a Korean word, which is shown and said', (
+    tester,
+  ) async {
+    await openApp(tester);
+    await openSettings(tester);
+    await tapSetting(tester, find.text('한국어'));
+    expect(settings.value.language, AppLanguage.korean);
+
+    await tapSetting(tester, find.text('Edit boards'));
+    await tester.tap(find.text('want'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextField, 'In Korean (한국어)'),
+      '주세요',
+    );
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('주세요'), findsOneWidget);
+    expect(find.text('want'), findsNothing);
+    speechCalls.clear();
+    await tester.tap(gridButton('want'));
+    await tester.pumpAndSettle();
+    expect(spoken(), ['주세요']);
+    expect(
+      speechCalls.lastWhere((c) => c.method == 'setLanguage').arguments,
+      'ko-KR',
+    );
+
+    // Going back to English keeps the Korean word for next time.
+    await settings.update(const Settings());
+    await tester.pumpAndSettle();
+    expect(find.text('want'), findsWidgets);
+    expect(find.text('주세요'), findsNothing);
+  });
+
   testWidgets('settings apply at once and are remembered', (tester) async {
     await openApp(tester);
     final before = tester.getRect(find.byType(SideBar)).left;

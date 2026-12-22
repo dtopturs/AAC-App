@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:flutter_application_1/models/aac_models.dart';
 import 'package:flutter_application_1/models/settings.dart';
 import 'package:flutter_application_1/screens/settings_screen.dart';
 import 'package:flutter_application_1/services/sentence.dart';
@@ -222,7 +223,7 @@ void main() {
             ]
           : 1,
     );
-    final voices = await SpeechService().englishVoices();
+    final voices = await SpeechService().voicesFor(AppLanguage.english);
     expect(voiceNames(voices).values, [
       'Daniel (British)',
       'American 1',
@@ -289,6 +290,129 @@ void main() {
     expect(await wait(tester, speech.speak('a'), 1), SpeechResult.spoken);
     expect(order.where((c) => c == 'setVoice'), hasLength(1));
     expect(order, isNot(contains('setEngine')));
+  });
+
+  group('Korean', () {
+    /// Speaks [text] on a device where [hasVoice] says which locales work, and
+    /// returns what was sent to it.
+    Future<(SpeechResult?, List<(String, Object?)>)> say(
+      WidgetTester tester,
+      String text, {
+      Settings settings = const Settings(language: AppLanguage.korean),
+      String? english,
+      bool Function(String locale)? isOffered,
+      bool Function(String locale)? hasVoice,
+    }) async {
+      final sent = <(String, Object?)>[];
+      var locale = '';
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(_channel, (
+        call,
+      ) async {
+        sent.add((call.method, call.arguments));
+        switch (call.method) {
+          case 'getDefaultEngine':
+            return 'engine';
+          case 'setLanguage':
+            final wanted = call.arguments as String;
+            if (!(isOffered?.call(wanted) ?? true)) return 0;
+            locale = wanted;
+          case 'speak' when !(hasVoice?.call(locale) ?? true):
+            unawaited(sendSpeechEvent('speak.onError', 'not installed'));
+          case 'speak':
+            return start();
+        }
+        return 1;
+      });
+      final result = await wait(
+        tester,
+        SpeechService(() => settings).speak(text, english: english),
+        5,
+      );
+      return (result, sent);
+    }
+
+    Object? last(List<(String, Object?)> sent, String method) =>
+        sent.lastWhere((call) => call.$1 == method).$2;
+
+    /// The plugin sends the text alone, or along with other options.
+    String said(List<(String, Object?)> sent) => '${last(sent, 'speak')}';
+
+    testWidgets('uses the Korean voice, and the English one for English', (
+      tester,
+    ) async {
+      const settings = Settings(
+        language: AppLanguage.korean,
+        voice: VoiceChoice('en-voice', 'en-US'),
+        koreanVoice: VoiceChoice('ko-voice', 'ko-KR'),
+      );
+      var (result, sent) = await say(tester, '물 주세요', settings: settings);
+      expect(result, SpeechResult.spoken);
+      expect(last(sent, 'setLanguage'), 'ko-KR');
+      expect(last(sent, 'setVoice'), {'name': 'ko-voice', 'locale': 'ko-KR'});
+
+      (result, sent) = await say(tester, 'pizza', settings: settings);
+      expect(last(sent, 'setLanguage'), 'en-US');
+      expect(last(sent, 'setVoice'), {'name': 'en-voice', 'locale': 'en-US'});
+    });
+
+    testWidgets('says the English word if the device has no Korean', (
+      tester,
+    ) async {
+      final (result, sent) = await say(
+        tester,
+        '물',
+        english: 'water',
+        isOffered: (locale) => locale == 'en-US',
+      );
+      expect(result, SpeechResult.noKoreanVoice);
+      expect(said(sent), contains('water'));
+      expect(sent.where((call) => call.$1 == 'speak'), hasLength(1));
+    });
+
+    testWidgets('says the English word if Korean was never downloaded', (
+      tester,
+    ) async {
+      final (result, sent) = await say(
+        tester,
+        '물',
+        english: 'water',
+        hasVoice: (locale) => locale == 'en-US',
+      );
+      expect(result, SpeechResult.noKoreanVoice);
+      expect(said(sent), contains('water'));
+      expect(last(sent, 'setLanguage'), 'en-US');
+    });
+
+    testWidgets('is a failure if there is nothing else to say', (tester) async {
+      final (result, _) = await say(
+        tester,
+        '물',
+        hasVoice: (locale) => locale == 'en-US',
+      );
+      expect(result, SpeechResult.failed);
+    });
+  });
+
+  test('the voice fits what is written', () {
+    const english = AppLanguage.english;
+    const korean = AppLanguage.korean;
+    expect(languageOf('물', english), korean);
+    expect(languageOf('pizza 먹고 싶어요', english), korean);
+    expect(languageOf('water', korean), english);
+    expect(languageOf('119', korean), korean);
+    expect(languageOf('911', english), english);
+  });
+
+  test('Korean messages end the way people say them', () {
+    expect(asSentence('물'), '물');
+    expect(asSentence('물 주세요'), '물 주세요.');
+    expect(asSentence('화장실 어디예요'), '화장실 어디예요?');
+    expect(asSentence('뭐예요'), '뭐예요?');
+    expect(asSentence('같이 갈까'), '같이 갈까?');
+    expect(asSentence('도와줄 수 있습니까'), '도와줄 수 있습니까?');
+    // "Because my head hurts" and "I have a fever" are not questions.
+    expect(asSentence('머리가 아프니까'), '머리가 아프니까.');
+    expect(asSentence('열이 나요'), '열이 나요.');
   });
 
   test('messages end the way people say them', () {

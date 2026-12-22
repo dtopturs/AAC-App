@@ -12,8 +12,8 @@ import '../state/message_controller.dart';
 import '../state/settings_controller.dart';
 import '../state/vocabulary_controller.dart';
 import 'activities.dart';
-import 'practice_log.dart';
 import 'postcard.dart';
+import 'practice_log.dart';
 import 'practice_session.dart';
 import 'practice_sounds.dart';
 import 'turtle_view.dart';
@@ -174,7 +174,7 @@ class PracticeController extends ChangeNotifier {
 
   /// Finds a voice for the turtle in time for its first words.
   Future<void> prepare() async => _voice = turtleVoice(
-    await talker.speech.englishVoices(),
+    await talker.speech.voicesFor(AppLanguage.english),
     _settings.voice,
   );
 

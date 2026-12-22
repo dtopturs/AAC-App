@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'models/aac_models.dart';
@@ -19,9 +20,9 @@ import 'services/file_board_store.dart';
 import 'services/media_library.dart';
 import 'services/speech_service.dart';
 import 'services/talker.dart';
+import 'services/vocabulary_format.dart';
 import 'services/word_index.dart';
 import 'services/word_predictor.dart';
-import 'services/vocabulary_format.dart';
 import 'state/message_controller.dart';
 import 'state/phrases_controller.dart';
 import 'state/settings_controller.dart';
@@ -163,6 +164,11 @@ class _AACAppState extends State<AACApp> {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'My AAC App',
+      locale: Locale(widget.settings.value.language.code),
+      supportedLocales: [
+        for (final language in AppLanguage.values) Locale(language.code),
+      ],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: buildAppTheme(widget.settings.value),
       home: TalkScreen(
         vocabulary: _vocabulary,

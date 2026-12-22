@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
+import '../models/aac_models.dart';
 import '../models/settings.dart';
 import 'sentence.dart';
 
@@ -12,9 +13,15 @@ enum SpeechResult {
   /// It was spoken, but by a voice for another language.
   noEnglishVoice,
 
+  /// There is no working Korean voice, so it was said in English if possible.
+  noKoreanVoice,
+
   /// Something newer was said, or it was stopped, before its sound began.
   replaced,
-  failed,
+  failed;
+
+  bool get wasHeard =>
+      this == spoken || this == noEnglishVoice || this == noKoreanVoice;
 }
 
 /// Says text aloud with the device's own voice.
@@ -27,13 +34,16 @@ class SpeechService {
   /// How long a short word may take to end before the next one cuts it off.
   static const _wordEnd = Duration(milliseconds: 900);
 
-  /// Longer than this is a message, not a word.
+  /// Longer than this, in English letters, is a message, not a word.
   static const _wordLength = 20;
 
   final FlutterTts _tts = FlutterTts();
 
   /// Asked before every message, so changes apply right away.
   final Settings Function() _settings;
+
+  /// The language of the words on the buttons.
+  AppLanguage get language => _settings().language;
 
   /// Goes up with every message and every stop, so work for an older message
   /// can tell that it is no longer wanted.
@@ -70,26 +80,42 @@ class SpeechService {
   }
 
   /// Replaces whatever is being said. A short word is first said to its end.
-  /// [as] is a voice to use instead of the chosen one, at its natural pitch.
-  Future<SpeechResult> speak(String text, {VoiceChoice? as}) async {
-    final result = await _speak(text, as);
+  /// The voice fits the language of [text]. [as] is a voice to use instead of
+  /// the chosen one, at its natural pitch. [english] is said if [text] is Korean
+  /// and there is no voice for it.
+  Future<SpeechResult> speak(
+    String text, {
+    VoiceChoice? as,
+    String? english,
+  }) async {
+    final result = await _speak(text, as, english);
     // Nobody has to wait for the end of something that isn't heard.
     if (result == SpeechResult.failed) _endMessage();
     return result;
   }
 
-  Future<SpeechResult> _speak(String text, VoiceChoice? as) async {
+  Future<SpeechResult> _speak(
+    String text,
+    VoiceChoice? as,
+    String? english,
+  ) async {
+    final language = languageOf(text, this.language);
+    // Without Korean letters, so an English voice can say it.
+    final canFallBack =
+        language == AppLanguage.korean &&
+        english != null &&
+        languageOf(english, AppLanguage.korean) == AppLanguage.english;
     final turn = ++_turn;
     _abandon();
     await _letWordEnd();
     if (turn != _turn) return SpeechResult.replaced;
-    final attempt = _Attempt(turn, as);
+    final attempt = _Attempt(turn, as, language, canFallBack ? english : null);
     final first = await _try(text, attempt);
     if (turn != _turn) return SpeechResult.replaced;
     if (first) return attempt.result;
 
     // An online voice may only be missing its connection.
-    if ((as ?? _settings().voice)?.isOnline ?? false) {
+    if ((as ?? _settings().voiceFor(language))?.isOnline ?? false) {
       attempt.offline = true;
       final offline = await _try(text, attempt);
       if (turn != _turn) return SpeechResult.replaced;
@@ -112,13 +138,24 @@ class SpeechService {
     if (turn != _turn) return SpeechResult.replaced;
     final second = await _try(text, attempt);
     if (turn != _turn) return SpeechResult.replaced;
-    return second ? attempt.result : SpeechResult.failed;
+    if (second) return attempt.result;
+
+    // Android can offer a language whose voice was never downloaded. Being heard
+    // in English is better than not being heard.
+    if (!canFallBack || attempt.isMissing) return SpeechResult.failed;
+    attempt.isMissing = true;
+    final inEnglish = await _try(text, attempt);
+    if (turn != _turn) return SpeechResult.replaced;
+    return inEnglish ? attempt.result : SpeechResult.failed;
   }
 
   /// Waits until [text], the message just spoken, has been said to its end.
   Future<void> finished(String text) async {
     // Long enough for slow speech, in case the end is never reported.
-    final longest = Duration(seconds: 4, milliseconds: 250 * text.length);
+    final longest = Duration(
+      seconds: 4,
+      milliseconds: 250 * spokenLength(text),
+    );
     await _saying?.future.timeout(longest, onTimeout: () {});
   }
 
@@ -137,7 +174,7 @@ class SpeechService {
   /// nearly over gets to finish. Only the newest word waiting is then said.
   Future<void> _letWordEnd() async {
     final sound = _sound;
-    if (sound == null || _soundText.length > _wordLength) return;
+    if (sound == null || spokenLength(_soundText) > _wordLength) return;
     await sound.future.timeout(_wordEnd, onTimeout: () {});
   }
 
@@ -161,12 +198,20 @@ class SpeechService {
   Future<bool> _send(String text, _Attempt attempt) async {
     // Set every time: the plugin goes back to the device's own language
     // whenever its engine starts, including after a crash.
-    attempt.hasEnglish = await _tts.setLanguage('en-US') != 0;
+    var language = attempt.language;
+    if (!attempt.isMissing) {
+      attempt.isMissing = await _tts.setLanguage(language.locale) == 0;
+    }
+    if (attempt.isMissing && attempt.english != null) {
+      language = AppLanguage.english;
+      text = attempt.english!;
+      await _tts.setLanguage(language.locale);
+    }
     attempt.engineAnswered = true;
     final settings = _settings();
-    final voice = attempt.voice ?? settings.voice;
+    final voice = attempt.voice ?? settings.voiceFor(language);
     if (voice != null && !(attempt.offline && voice.isOnline)) {
-      // If the voice was removed, the usual English one stays in use.
+      // If the voice was removed, the language's usual one stays in use.
       await _tts.setVoice({'name': voice.name, 'locale': voice.locale});
     }
     // The plugin's normal speed is 1 in browsers and 0.5 everywhere else.
@@ -207,15 +252,15 @@ class SpeechService {
     if (starting != null && !starting.isCompleted) starting.complete(started);
   }
 
-  /// The English voices that can be used now, in a steady order. Ones that need
-  /// internet come last.
-  Future<List<VoiceChoice>> englishVoices() async {
+  /// The voices for [language] that can be used now, in a steady order. Ones
+  /// that need internet come last.
+  Future<List<VoiceChoice>> voicesFor(AppLanguage language) async {
     try {
       final found = await _tts.getVoices.timeout(_patience);
       final voices = [
         for (final voice in found as List<dynamic>? ?? const [])
           if (voice case {'name': final String name, 'locale': final String at}
-              when at.toLowerCase().startsWith('en') &&
+              when at.toLowerCase().startsWith(language.code) &&
                   (voice['network_required'] != '1' ||
                       name.endsWith('-network')) &&
                   !'${voice['features']}'.contains('notInstalled'))
@@ -242,13 +287,24 @@ class _Attempt {
   /// Null for the voice chosen in settings.
   final VoiceChoice? voice;
   bool engineAnswered = false;
-  bool hasEnglish = true;
+
+  /// What the text is written in.
+  final AppLanguage language;
+
+  /// What to say instead if there is no voice for [language].
+  final String? english;
+
+  /// Whether there is no voice for [language].
+  bool isMissing = false;
 
   /// Whether to leave out a voice that needs internet.
   bool offline = false;
 
-  _Attempt(this.turn, this.voice);
+  _Attempt(this.turn, this.voice, this.language, this.english);
 
-  SpeechResult get result =>
-      hasEnglish ? SpeechResult.spoken : SpeechResult.noEnglishVoice;
+  SpeechResult get result => !isMissing
+      ? SpeechResult.spoken
+      : language == AppLanguage.korean
+      ? SpeechResult.noKoreanVoice
+      : SpeechResult.noEnglishVoice;
 }

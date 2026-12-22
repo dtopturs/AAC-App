@@ -5,6 +5,7 @@ import 'aac_grid_button.dart';
 import 'app_colors.dart';
 import 'frame_look.dart';
 import 'letter_keys.dart';
+import 'localized.dart';
 
 /// Finds a word on the boards, then hands over to showing the way to it.
 class SearchView extends StatefulWidget {
@@ -114,7 +115,7 @@ class _Result extends StatelessWidget {
   Widget build(BuildContext context) {
     final way = [
       'Home',
-      for (final folder in place.folders) folder.label.en,
+      for (final folder in place.folders) folder.label.on(context),
     ].join(' › ');
     return SizedBox(
       width: 130,

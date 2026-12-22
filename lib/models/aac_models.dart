@@ -2,6 +2,22 @@
 /// command-line tools can use it too.
 library;
 
+/// The languages the app can talk in.
+enum AppLanguage {
+  english('en', 'en-US', 'English'),
+  korean('ko', 'ko-KR', '한국어');
+
+  final String code;
+
+  /// What the device calls its voice for this language.
+  final String locale;
+
+  /// Its name in the language itself.
+  final String title;
+
+  const AppLanguage(this.code, this.locale, this.title);
+}
+
 /// Words in English, with Korean where it has been added.
 class LocalizedText {
   final String en;
@@ -101,7 +117,11 @@ class AACButton {
     this.hidden = false,
   });
 
-  LocalizedText get spoken => speech ?? label;
+  /// What is said aloud. A Korean word is said as it is written, even if the
+  /// English one is said differently.
+  LocalizedText get spoken => speech == null
+      ? label
+      : LocalizedText(speech!.en, ko: speech!.ko ?? label.ko);
 
   /// A copy with [picture], which unlike in [copyWith] may be null for none.
   AACButton withPicture(PictureRef? picture) => AACButton(

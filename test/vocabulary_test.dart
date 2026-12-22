@@ -211,7 +211,9 @@ void main() {
     expect(jsonEncode(loaded.toJson()), json);
     expect(button.toJson(), hasLength(10));
     expect(loaded.label.of('ko'), '물');
-    expect(loaded.spoken.of('ko'), 'some water');
+    // What is said matches the Korean word shown, not the English speech.
+    expect(loaded.spoken.of('en'), 'some water');
+    expect(loaded.spoken.of('ko'), '물');
   });
 
   test('a newer or homeless vocabulary is refused', () {

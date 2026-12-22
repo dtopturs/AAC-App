@@ -233,7 +233,7 @@ class _PhraseTile extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: Column(
         children: [
-          Expanded(child: _content()),
+          Expanded(child: _content(context)),
           if (editing)
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -256,8 +256,8 @@ class _PhraseTile extends StatelessWidget {
     );
   }
 
-  Widget _content() {
-    final text = phrase.textIn('en');
+  Widget _content(BuildContext context) {
+    final text = phrase.textIn(Localizations.localeOf(context).languageCode);
     final pictures = phrase.buttons
         .map((button) => button.picture)
         .nonNulls

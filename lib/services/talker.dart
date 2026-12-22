@@ -3,6 +3,9 @@ import '../models/settings.dart';
 import 'clip_player.dart';
 import 'speech_service.dart';
 
+/// Something to say, or a recording of it.
+typedef _Part = ({String text, String english, String? clip});
+
 /// Says buttons aloud: their recording if they have one, otherwise the device's
 /// voice.
 class Talker {
@@ -31,7 +34,7 @@ class Talker {
       if (clip != null && await clips.play(clip)) continue;
       if (turn != _turn) return SpeechResult.replaced;
       // Without a working recording, the word itself is said instead.
-      final spoken = await speech.speak(part.text);
+      final spoken = await speech.speak(part.text, english: part.english);
       if (spoken == SpeechResult.failed || spoken == SpeechResult.replaced) {
         return spoken;
       }
@@ -61,7 +64,7 @@ class Talker {
     await saying;
     if (turn != _turn) return false;
     await speech.finished(
-      buttons.map((button) => button.spoken.of('en')).join(' '),
+      buttons.map((button) => button.spoken.of(speech.language.code)).join(' '),
     );
     return turn == _turn;
   }
@@ -73,15 +76,20 @@ class Talker {
 
   /// Groups neighboring words without recordings, so they are said as one
   /// sentence.
-  static List<({String text, String? clip})> _parts(List<AACButton> buttons) {
-    final parts = <({String text, String? clip})>[];
+  List<_Part> _parts(List<AACButton> buttons) {
+    final parts = <_Part>[];
     for (final button in buttons) {
-      final text = button.spoken.of('en');
+      final text = button.spoken.of(speech.language.code);
+      final english = button.spoken.en;
       final last = parts.lastOrNull;
       if (button.audioFile == null && last != null && last.clip == null) {
-        parts.last = (text: '${last.text} $text', clip: null);
+        parts.last = (
+          text: '${last.text} $text',
+          english: '${last.english} $english',
+          clip: null,
+        );
       } else {
-        parts.add((text: text, clip: button.audioFile));
+        parts.add((text: text, english: english, clip: button.audioFile));
       }
     }
     return parts;
