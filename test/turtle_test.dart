@@ -7,6 +7,7 @@ import 'package:flutter_application_1/practice/turtle_voice.dart';
 import 'package:flutter_application_1/services/speech_service.dart';
 import 'package:flutter_application_1/state/settings_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lottie/lottie.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
@@ -16,20 +17,25 @@ void main() {
         InMemorySharedPreferencesAsync.empty(),
   );
 
-  testWidgets('every mood can be drawn, moving and still', (tester) async {
-    for (final mood in TurtleMood.values) {
-      await tester.pumpWidget(
-        Center(child: TurtleView(mood: mood, talking: true)),
-      );
-      for (var i = 0; i < 13; i++) {
-        await tester.pump(const Duration(milliseconds: 930));
+  testWidgets('every mood plays, follows any other, and can keep still', (
+    tester,
+  ) async {
+    await tester.runAsync(AssetLottie('assets/turtle/turtle.json').load);
+    Widget turtle(TurtleMood mood, {bool moves = true}) => Center(
+      child: TurtleView(mood: mood, moves: moves),
+    );
+    for (final before in TurtleMood.values) {
+      for (final after in TurtleMood.values) {
+        await tester.pumpWidget(turtle(before));
+        await tester.pump(const Duration(milliseconds: 300));
+        await tester.pumpWidget(turtle(after));
+        for (var i = 0; i < 16; i++) {
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        expect(tester.takeException(), isNull);
       }
-      expect(tester.takeException(), isNull);
-      await tester.pumpWidget(
-        Center(child: TurtleView(mood: mood, moves: false)),
-      );
-      // Settles only if nothing keeps moving.
-      await tester.pumpAndSettle();
+      await tester.pumpWidget(turtle(before, moves: false));
+      expect(tester.hasRunningAnimations, isFalse);
     }
   });
 

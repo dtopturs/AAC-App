@@ -92,3 +92,7 @@ The pictographic symbols used are the property of the Government of Aragón and
 have been created by Sergio Palao for ARASAAC (https://arasaac.org), that
 distributes them under Creative Commons License BY-NC-SA. They may not be used
 commercially.
+
+The practice turtle is from [Noto Animated Emoji](https://googlefonts.github.io/noto-emoji-animation/)
+by Google, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The app
+plays parts of the animation, and mirrors it.

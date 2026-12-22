@@ -33,7 +33,6 @@ class _TurtlePreviewScreenState extends State<TurtlePreviewScreen> {
   ];
 
   var _chosen = 0;
-  bool _talking = false;
   late final Future<List<VoiceChoice>> _voices = widget.speech.englishVoices();
 
   @override
@@ -49,18 +48,11 @@ class _TurtlePreviewScreenState extends State<TurtlePreviewScreen> {
   }
 
   Future<void> _say(int index) async {
-    setState(() {
-      _chosen = index;
-      _talking = false;
-    });
+    setState(() => _chosen = index);
     final text = _moods[index].$3;
     final voice = turtleVoice(await _voices, widget.settings.value.voice);
     if (!mounted || _chosen != index) return;
-    final result = await widget.speech.speak(text, as: voice);
-    if (!mounted || _chosen != index || result != SpeechResult.spoken) return;
-    setState(() => _talking = true);
-    await widget.speech.finished(text);
-    if (mounted && _chosen == index) setState(() => _talking = false);
+    await widget.speech.speak(text, as: voice);
   }
 
   @override
@@ -82,7 +74,7 @@ class _TurtlePreviewScreenState extends State<TurtlePreviewScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       spacing: 8,
                       children: [
-                        TurtleView(mood: mood, talking: _talking, size: size),
+                        TurtleView(mood: mood, size: size),
                         Flexible(child: SpeechBubble(text, fontSize: 28)),
                       ],
                     ),
