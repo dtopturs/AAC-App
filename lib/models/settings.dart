@@ -3,6 +3,8 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 
+import '../practice/practice_rewards.dart';
+
 /// One of the device's voices.
 class VoiceChoice {
   final String name;
@@ -81,6 +83,15 @@ class Settings {
   final AppLook look;
   final bool bigWords;
 
+  final bool showTurtle;
+
+  /// Less movement and sound in practice, and it waits to be told to go on,
+  /// for people who find a lot going on hard.
+  final bool calmPractice;
+
+  /// Both kinds are offered, to find out which one feels better.
+  final RewardKind reward;
+
   /// Null means settings and editing open without one.
   final Passcode? passcode;
 
@@ -97,6 +108,9 @@ class Settings {
     this.look = AppLook.classic,
     this.bigWords = false,
     this.passcode,
+    this.showTurtle = true,
+    this.calmPractice = false,
+    this.reward = RewardKind.postcards,
   });
 
   factory Settings.fromJson(Map<String, dynamic> json) {
@@ -120,6 +134,9 @@ class Settings {
       learnWords: json['learnWords'] as bool? ?? defaults.learnWords,
       look: AppLook.values.asNameMap()[json['look']] ?? defaults.look,
       bigWords: json['bigWords'] as bool? ?? defaults.bigWords,
+      showTurtle: json['showTurtle'] as bool? ?? defaults.showTurtle,
+      calmPractice: json['calmPractice'] as bool? ?? defaults.calmPractice,
+      reward: RewardKind.values.asNameMap()[json['reward']] ?? defaults.reward,
       passcode: switch (json['passcode']) {
         {'salt': final String salt, 'hash': final String hash} => Passcode._(
           salt,
@@ -151,6 +168,9 @@ class Settings {
     'learnWords': learnWords,
     'look': look.name,
     'bigWords': bigWords,
+    'showTurtle': showTurtle,
+    'calmPractice': calmPractice,
+    'reward': reward.name,
     if (passcode != null)
       'passcode': {'salt': passcode!._salt, 'hash': passcode!._hash},
   };
@@ -168,6 +188,9 @@ class Settings {
     AppLook? look,
     bool? bigWords,
     Passcode? Function()? passcode,
+    bool? showTurtle,
+    bool? calmPractice,
+    RewardKind? reward,
   }) {
     return Settings(
       voice: voice == null ? this.voice : voice(),
@@ -183,6 +206,9 @@ class Settings {
       look: look ?? this.look,
       bigWords: bigWords ?? this.bigWords,
       passcode: passcode == null ? this.passcode : passcode(),
+      showTurtle: showTurtle ?? this.showTurtle,
+      calmPractice: calmPractice ?? this.calmPractice,
+      reward: reward ?? this.reward,
     );
   }
 }

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/settings.dart';
-import '../practice/turtle_preview_screen.dart';
-import '../practice/turtle_view.dart';
+import '../practice/practice_rewards.dart';
 import '../services/speech_service.dart';
 import '../services/word_predictor.dart';
 import '../state/settings_controller.dart';
@@ -102,29 +101,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   const _Heading('Practice'),
                   _Section([
                     ListTile(
-                      title: const Text('Progress and your own prompts'),
+                      title: const Text('Progress and your own questions'),
                       subtitle: const Text(
-                        'See what needs work, and add questions from real '
-                        'life.',
+                        'See what they said, and add questions from real life.',
                       ),
                       trailing: const Icon(Icons.school_rounded),
                       onTap: widget.onPractice,
                     ),
-                    ListTile(
-                      title: const Text('Meet the turtle'),
-                      subtitle: const Text(
-                        'A first look at the new practice helper.',
-                      ),
-                      trailing: const TurtleView(size: 44, moves: false),
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute<void>(
-                          builder: (_) => TurtlePreviewScreen(
-                            speech: widget.speech,
-                            settings: widget.settings,
-                          ),
-                        ),
-                      ),
+                    _switch(
+                      'Show the turtle',
+                      _settings.showTurtle,
+                      (on) => _settings.copyWith(showTurtle: on),
                     ),
+                    _switch(
+                      'Calm practice',
+                      _settings.calmPractice,
+                      (on) => _settings.copyWith(calmPractice: on),
+                      detail:
+                          'Less movement, no extra sounds, and it waits for '
+                          'Next.',
+                    ),
+                    _rewardPicker(),
                   ]),
                   const _Heading('Voice'),
                   _Section([
@@ -310,6 +307,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
               : 'Nothing was changed, because a copy of your boards could not '
                     'be kept. The device may be full.',
         ),
+      ),
+    );
+  }
+
+  Widget _rewardPicker() {
+    const names = {
+      RewardKind.postcards: 'Postcards',
+      RewardKind.dressUp: 'Dress up the turtle',
+    };
+    return ListTile(
+      title: const Text('Reward after a round'),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 8,
+        children: [
+          const Text('For trying both. Choose the one that feels better.'),
+          SegmentedButton<RewardKind>(
+            segments: [
+              for (final MapEntry(key: reward, value: name) in names.entries)
+                ButtonSegment(value: reward, label: Text(name)),
+            ],
+            selected: {_settings.reward},
+            onSelectionChanged: (reward) =>
+                _update(_settings.copyWith(reward: reward.single)),
+          ),
+        ],
       ),
     );
   }

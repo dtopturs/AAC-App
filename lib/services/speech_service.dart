@@ -58,8 +58,7 @@ class SpeechService {
     });
     _tts.setCompletionHandler(() {
       _endSound();
-      final saying = _saying;
-      if (saying != null && !saying.isCompleted) saying.complete();
+      _endMessage();
     });
     _tts.setErrorHandler((error) {
       // Browsers report being interrupted by the next message as an error.
@@ -73,6 +72,13 @@ class SpeechService {
   /// Replaces whatever is being said. A short word is first said to its end.
   /// [as] is a voice to use instead of the chosen one, at its natural pitch.
   Future<SpeechResult> speak(String text, {VoiceChoice? as}) async {
+    final result = await _speak(text, as);
+    // Nobody has to wait for the end of something that isn't heard.
+    if (result == SpeechResult.failed) _endMessage();
+    return result;
+  }
+
+  Future<SpeechResult> _speak(String text, VoiceChoice? as) async {
     final turn = ++_turn;
     _abandon();
     await _letWordEnd();
@@ -187,9 +193,13 @@ class SpeechService {
   void _abandon() {
     _report(false);
     _starting = null;
+    _endMessage();
+    _saying = null;
+  }
+
+  void _endMessage() {
     final saying = _saying;
     if (saying != null && !saying.isCompleted) saying.complete();
-    _saying = null;
   }
 
   void _report(bool started) {

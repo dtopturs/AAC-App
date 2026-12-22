@@ -15,8 +15,12 @@ extra pictures.
   a whole message.
 - **Type:** a large keyboard with suggestions that learn from use.
 - **Search:** finds a word and rings each button on the way to it.
-- **Practice:** short rounds with no timers, points or wrong answers. Hints get
-  gradually more helpful. Helpers can add their own prompts and see progress.
+- **Practice:** a friendly turtle, and rounds of three short steps with no
+  timers, points or wrong answers: any word moves things along. Choose between
+  two things, spend a day out, hunt for words or finish a sentence. "Help me"
+  shows ideas, then the way, then says it together. Every round ends with a
+  postcard or something for the turtle to wear. Helpers can add their own
+  questions, and make it calmer.
 - **Phrases and alert:** ready-made and saved messages, sorted into groups, and a
   loud chime to get attention.
 - **Make it yours:** change, add, move or hide buttons and folders, with photos
@@ -74,7 +78,7 @@ starter words there, use **Settings → Reset all boards**.
 | `lib/models` | Plain data, and changes to boards |
 | `lib/services` | Storage, speech, search, prediction, media, backup |
 | `lib/state` | What the screens listen to |
-| `lib/practice` | Practice prompts, rounds, progress and screens |
+| `lib/practice` | The turtle, activities, scenes, rewards and progress |
 | `lib/screens`, `lib/widgets` | Everything visible |
 
 ## Privacy

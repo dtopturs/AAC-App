@@ -5,7 +5,7 @@ import '../widgets/app_colors.dart';
 import 'practice_log.dart';
 import 'practice_prompts.dart';
 
-/// For helpers: how practice is going, and adding their own prompts.
+/// For helpers: what was said in practice, and adding their own questions.
 class PracticeProgressScreen extends StatelessWidget {
   final PracticeLog log;
   final WordIndex index;
@@ -30,7 +30,7 @@ class PracticeProgressScreen extends StatelessWidget {
     }
   }
 
-  /// Changes [old], or adds a new prompt if it is null.
+  /// Changes [old], or adds a new question if it is null.
   Future<void> _edit(BuildContext context, [PracticePrompt? old]) async {
     final prompt = await showDialog<PracticePrompt>(
       context: context,
@@ -51,7 +51,7 @@ class PracticeProgressScreen extends StatelessWidget {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _edit(context),
         icon: const Icon(Icons.add_rounded),
-        label: const Text('Add a prompt'),
+        label: const Text('Add a question'),
       ),
       body: SafeArea(
         child: Center(
@@ -62,7 +62,7 @@ class PracticeProgressScreen extends StatelessWidget {
               builder: (context, _) => ListView(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
                 children: [
-                  const _Title('Your own prompts'),
+                  const _Title('Your own questions'),
                   if (log.ownPrompts.isEmpty)
                     const _Quiet(
                       'Add questions about real life, such as "What do you want '
@@ -86,34 +86,50 @@ class PracticeProgressScreen extends StatelessWidget {
                         icon: const Icon(Icons.delete_outline_rounded),
                       ),
                     ),
-                  const _Title('Worth practicing together'),
-                  if (log.needsWork.isEmpty)
-                    const _Quiet(
-                      'Prompts that often need a hint will show up here.',
+                  const _Title('Words they chose most'),
+                  if (log.favoriteWords.isEmpty) const _Quiet('Nothing yet.'),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final MapEntry(key: word, value: count)
+                            in log.favoriteWords)
+                          Chip(label: Text('$word ($count)')),
+                      ],
                     ),
-                  for (final text in log.needsWork)
-                    ListTile(
-                      leading: const Icon(Icons.lightbulb_outline_rounded),
-                      title: Text(text),
-                    ),
+                  ),
                   const _Title('Recent practice'),
                   if (log.rounds.isEmpty) const _Quiet('Nothing yet.'),
                   for (final round in log.rounds.take(20))
-                    ListTile(
-                      title: Text(words.formatFullDate(round.time)),
-                      subtitle: Text(
-                        [
-                          '${round.onTheirOwn} on their own',
-                          '${round.withHints} with a hint',
-                          if (round.skipped > 0) '${round.skipped} skipped',
-                        ].join(', '),
-                      ),
-                    ),
+                    _roundTile(round, words.formatFullDate(round.time)),
                 ],
               ),
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  /// Plain facts about one round, with no scores or judging.
+  Widget _roundTile(PracticeRound round, String date) {
+    final facts = [
+      if (round.onTheirOwn > 0) '${round.onTheirOwn} on their own',
+      if (round.withHints > 0) '${round.withHints} with help',
+      if (round.skipped > 0) '${round.skipped} skipped',
+    ].join(', ');
+    // Rounds from earlier versions have no title.
+    final untitled = round.title.isEmpty;
+    return ListTile(
+      title: Text(untitled ? date : round.title),
+      subtitle: Text(
+        [
+          if (!untitled) date,
+          if (round.words.isNotEmpty) round.words.join(', '),
+          if (facts.isNotEmpty) facts,
+        ].join('\n'),
       ),
     );
   }
@@ -156,7 +172,7 @@ class _Quiet extends StatelessWidget {
 class _PromptDialog extends StatefulWidget {
   final WordIndex index;
 
-  /// Null for a new prompt.
+  /// Null for a new question.
   final PracticePrompt? prompt;
 
   const _PromptDialog({required this.index, this.prompt});
@@ -206,7 +222,6 @@ class _PromptDialogState extends State<_PromptDialog> {
     Navigator.pop(
       context,
       PracticePrompt(
-        answers.isEmpty ? PracticeKind.open : PracticeKind.situation,
         question,
         answers,
         reply: reply.isEmpty ? 'Thank you for telling me.' : reply,
@@ -243,7 +258,7 @@ class _PromptDialogState extends State<_PromptDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       scrollable: true,
-      title: Text(widget.prompt == null ? 'Add a prompt' : 'Change prompt'),
+      title: Text(widget.prompt == null ? 'Add a question' : 'Change question'),
       content: SizedBox(
         width: 460,
         child: Column(
@@ -260,8 +275,8 @@ class _PromptDialogState extends State<_PromptDialog> {
             TextField(
               controller: _answers,
               decoration: InputDecoration(
-                labelText: 'Answers, separated by commas (optional)',
-                helperText: 'Leave empty to accept any answer.',
+                labelText: 'Ideas to show, separated by commas (optional)',
+                helperText: 'Any other answer is fine too.',
                 errorText: _answerError,
               ),
             ),

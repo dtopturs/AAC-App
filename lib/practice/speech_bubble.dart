@@ -7,14 +7,14 @@ class SpeechBubble extends StatelessWidget {
   final String text;
   final double fontSize;
 
-  /// Whether the turtle is on the right of the bubble instead of the left.
-  final bool tailOnRight;
+  /// Whether the turtle is below the bubble instead of to its left.
+  final bool tailBelow;
 
   const SpeechBubble(
     this.text, {
     super.key,
     this.fontSize = 24,
-    this.tailOnRight = false,
+    this.tailBelow = false,
   });
 
   @override
@@ -22,14 +22,11 @@ class SpeechBubble extends StatelessWidget {
     return Semantics(
       liveRegion: true,
       child: CustomPaint(
-        painter: _BubblePainter(tailOnRight),
+        painter: _BubblePainter(tailBelow),
         child: Padding(
-          padding: EdgeInsets.fromLTRB(
-            tailOnRight ? 22 : 22 + _tail,
-            14,
-            tailOnRight ? 22 + _tail : 22,
-            16,
-          ),
+          padding: tailBelow
+              ? const EdgeInsets.fromLTRB(22, 12, 22, 12 + _tail)
+              : const EdgeInsets.fromLTRB(22 + _tail, 14, 22, 16),
           child: Text(
             text,
             style: TextStyle(
@@ -48,34 +45,39 @@ class SpeechBubble extends StatelessWidget {
 class _BubblePainter extends CustomPainter {
   static const _ink = Color(0xFF2A2622);
 
-  final bool tailOnRight;
+  final bool tailBelow;
 
-  const _BubblePainter(this.tailOnRight);
+  const _BubblePainter(this.tailBelow);
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (tailOnRight) {
-      canvas
-        ..translate(size.width, 0)
-        ..scale(-1, 1);
-    }
     const tail = SpeechBubble._tail;
-    final middle = size.height * 0.55;
     final box = Path()
       ..addRRect(
         RRect.fromLTRBR(
-          tail,
+          tailBelow ? 2 : tail,
           2,
           size.width - 2,
-          size.height - 2,
+          size.height - (tailBelow ? tail : 2),
           const Radius.circular(22),
         ),
       );
-    final point = Path()
-      ..moveTo(tail + 6, middle - 11)
-      ..quadraticBezierTo(tail - 4, middle + 4, 2, middle + 9)
-      ..quadraticBezierTo(tail - 2, middle + 12, tail + 6, middle + 9)
-      ..close();
+    final Path point;
+    if (tailBelow) {
+      final edge = size.height - tail;
+      point = Path()
+        ..moveTo(44, edge - 6)
+        ..quadraticBezierTo(48, edge + 6, 38, size.height - 2)
+        ..quadraticBezierTo(60, edge + 8, 66, edge - 6)
+        ..close();
+    } else {
+      final middle = size.height * 0.55;
+      point = Path()
+        ..moveTo(tail + 6, middle - 11)
+        ..quadraticBezierTo(tail - 4, middle + 4, 2, middle + 9)
+        ..quadraticBezierTo(tail - 2, middle + 12, tail + 6, middle + 9)
+        ..close();
+    }
     final bubble = Path.combine(PathOperation.union, box, point);
     canvas
       ..drawPath(bubble, Paint()..color = Colors.white)
@@ -90,5 +92,5 @@ class _BubblePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_BubblePainter old) => old.tailOnRight != tailOnRight;
+  bool shouldRepaint(_BubblePainter old) => old.tailBelow != tailBelow;
 }

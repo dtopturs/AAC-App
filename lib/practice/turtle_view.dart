@@ -1,10 +1,14 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
+import 'practice_rewards.dart';
+import 'turtle_outfit.dart';
+
 /// What the turtle is doing.
-enum TurtleMood { resting, happy, thinking, pointing, waving, asleep }
+enum TurtleMood { resting, happy, thinking, pointing, waving }
 
 /// The turtle that keeps someone company while practicing.
 ///
@@ -15,18 +19,18 @@ class TurtleView extends StatefulWidget {
   final TurtleMood mood;
   final double size;
 
-  /// Whether it looks to the left instead of the right.
-  final bool facesLeft;
-
   /// Whether it may move. It also keeps still if the device asks for that.
   final bool moves;
+
+  /// Its clothes, one for each spot.
+  final Set<TurtleItem> wearing;
 
   const TurtleView({
     super.key,
     this.mood = TurtleMood.resting,
     this.size = 160,
-    this.facesLeft = false,
     this.moves = true,
+    this.wearing = const {},
   });
 
   @override
@@ -47,7 +51,6 @@ class _TurtleViewState extends State<TurtleView>
   static const _jump = (from: 97, to: _rest);
   static const _lookUp = (from: 6, to: 32);
   static const _lookAhead = (from: 50, to: 66);
-  static const _closeEyes = (from: 44, to: 51);
 
   /// Back from a held look. Both end where the resting pose fits.
   static const _afterLookUp = (from: 36, to: 50);
@@ -71,7 +74,19 @@ class _TurtleViewState extends State<TurtleView>
   int _turn = 0;
   bool? _moved;
 
+  /// Keeps its old clothes on until the new ones are ready.
+  LottieComposition? _turtle;
+
+  /// A copy, as the set it was given may be changed later.
+  var _wearing = const <TurtleItem>{};
+
   bool get _mayMove => widget.moves && !MediaQuery.disableAnimationsOf(context);
+
+  @override
+  void initState() {
+    super.initState();
+    _dress();
+  }
 
   @override
   void didChangeDependencies() {
@@ -82,6 +97,7 @@ class _TurtleViewState extends State<TurtleView>
   @override
   void didUpdateWidget(TurtleView old) {
     super.didUpdateWidget(old);
+    if (!setEquals(_wearing, widget.wearing)) _dress();
     if (old.mood != widget.mood || _moved != _mayMove) _show();
   }
 
@@ -91,6 +107,24 @@ class _TurtleViewState extends State<TurtleView>
     _pause?.cancel();
     _position.dispose();
     super.dispose();
+  }
+
+  Future<void> _dress() async {
+    final wearing = _wearing = {...widget.wearing};
+    final ready = loadedTurtle(wearing);
+    if (ready != null) {
+      _turtle = ready;
+      return;
+    }
+    LottieComposition? turtle;
+    try {
+      turtle = await loadTurtle(wearing);
+    } catch (_) {
+      // Practice works without the turtle, so nothing is shown instead.
+    }
+    if (mounted && identical(wearing, _wearing)) {
+      setState(() => _turtle = turtle);
+    }
   }
 
   Future<void> _show() async {
@@ -106,7 +140,6 @@ class _TurtleViewState extends State<TurtleView>
         TurtleMood.happy || TurtleMood.waving => 126,
         TurtleMood.thinking => _lookUp.to,
         TurtleMood.pointing => _lookAhead.to,
-        TurtleMood.asleep => _closeEyes.to,
       });
       return;
     }
@@ -138,8 +171,6 @@ class _TurtleViewState extends State<TurtleView>
         await look(_lookUp, _afterLookUp);
       case TurtleMood.pointing:
         await look(_lookAhead, _afterLookAhead);
-      case TurtleMood.asleep:
-        await play(_closeEyes);
       case TurtleMood.happy || TurtleMood.waving:
         await play(_jump);
         _restFrom(turn);
@@ -171,13 +202,14 @@ class _TurtleViewState extends State<TurtleView>
         dimension: widget.size,
         child: Transform.flip(
           // The artists drew it looking to the left.
-          flipX: !widget.facesLeft,
-          child: Lottie.asset(
-            'assets/turtle/turtle.json',
-            controller: _position,
-            options: LottieOptions(enableMergePaths: true),
-            errorBuilder: (_, _, _) => const SizedBox(),
-          ),
+          flipX: true,
+          child: _turtle == null
+              ? null
+              : Lottie(
+                  composition: _turtle,
+                  controller: _position,
+                  options: LottieOptions(enableMergePaths: true),
+                ),
         ),
       ),
     );

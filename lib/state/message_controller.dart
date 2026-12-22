@@ -12,6 +12,9 @@ class MessageController extends ChangeNotifier {
   List<AACButton> get buttons => _buttons;
   bool get isEmpty => _buttons.isEmpty;
 
+  /// Whether it has been heard since it last changed.
+  bool get isSpoken => _spoken;
+
   /// The word being typed. It is already the last of [buttons].
   String get typed => _typed;
 

@@ -8,9 +8,12 @@ import 'package:flutter_application_1/main.dart';
 import 'package:flutter_application_1/models/aac_models.dart';
 import 'package:flutter_application_1/models/phrase.dart';
 import 'package:flutter_application_1/models/settings.dart';
+import 'package:flutter_application_1/practice/dress_up_view.dart';
+import 'package:flutter_application_1/practice/postcard_view.dart';
 import 'package:flutter_application_1/practice/practice_log.dart';
-import 'package:flutter_application_1/practice/practice_prompts.dart';
+import 'package:flutter_application_1/practice/practice_rewards.dart';
 import 'package:flutter_application_1/practice/practice_views.dart';
+import 'package:flutter_application_1/practice/scene_view.dart';
 import 'package:flutter_application_1/screens/talk_screen.dart';
 import 'package:flutter_application_1/services/backup.dart';
 import 'package:flutter_application_1/services/media_library.dart';
@@ -812,57 +815,203 @@ void main() {
     expect(find.widgetWithText(MessageBar, 'amazing'), findsOneWidget);
   });
 
-  Finder practiceButton(String label) =>
-      find.descendant(of: find.byType(PracticeBar), matching: find.text(label));
+  /// Practice needs the words that come with the app.
+  final full = readVocabulary(
+    jsonDecode(File('assets/vocab/starter.json').readAsStringSync())
+        as Map<String, dynamic>,
+  );
 
-  testWidgets('a whole round of finding words, with hints that show the way', (
+  /// Opens the menu and starts one of the ways to practice.
+  Future<void> startPractice(
+    WidgetTester tester, [
+    String kind = 'Play',
+  ]) async {
+    await tester.tap(barButton('Practice'));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.ensureVisible(find.text(kind));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text(kind));
+    await tester.pump(const Duration(seconds: 1));
+  }
+
+  final ideas = find.byType(IdeaCard);
+  final stage = find.byType(PracticeStage);
+  Finder practiceButton(String label) =>
+      find.descendant(of: stage, matching: find.text(label));
+  final ringed = find.descendant(
+    of: find.byWidgetPredicate((w) => w is Highlight && w.on),
+    matching: find.byType(AACGridButton),
+  );
+
+  // The turtle looks around now and then, so these screens never settle.
+  Future<void> wait(WidgetTester tester, [int seconds = 1]) async {
+    for (var i = 0; i < seconds * 4; i++) {
+      await tester.pump(const Duration(milliseconds: 250));
+    }
+  }
+
+  testWidgets('a round of this or that goes on by itself to a postcard', (
     tester,
   ) async {
-    await openApp(tester, withSettings: const Settings(speakEachWord: false));
+    await openApp(tester, saved: full);
     await tester.tap(gridButton('more'));
     await tester.pumpAndSettle();
-    await tester.tap(barButton('Practice'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Find words'));
-    await tester.pumpAndSettle();
+    await startPractice(tester, 'This or that');
     expect(find.widgetWithText(MessageBar, 'more'), findsNothing);
-
-    for (var i = 1; i <= 5; i++) {
-      expect(find.text('$i of 5'), findsOneWidget);
-      expect(spoken().last, startsWith('Find "'));
-      await tester.tap(practiceButton('Hint'));
-      await tester.tap(practiceButton('Hint'));
-      await tester.pumpAndSettle();
-      final ringed = find.descendant(
-        of: find.byWidgetPredicate((w) => w is Highlight && w.on),
-        matching: find.byType(AACGridButton),
-      );
-      await tester.tap(ringed);
-      await tester.pump(const Duration(seconds: 8));
-      await tester.pumpAndSettle();
-      expect(spoken().last, startsWith('You found'));
-      await tester.tap(practiceButton('Next'));
-      await tester.pumpAndSettle();
+    for (var i = 1; i <= 3; i++) {
+      expect(ideas, findsNWidgets(2));
+      final idea = tester.widget<IdeaCard>(ideas.first).idea;
+      expect(spoken().last.toLowerCase(), startsWith(idea));
+      await tester.tap(ideas.first);
+      await wait(tester);
+      expect(spoken()[spoken().length - 2], idea);
+      expect(spoken().last.toLowerCase(), startsWith('$idea!'));
+      await wait(tester, 2);
     }
-    expect(find.text('Practice finished'), findsOneWidget);
-    expect(find.textContaining('5 prompts with a hint'), findsOneWidget);
-    expect(practice.rounds.single.withHints, 5);
+    expect(find.byType(PostcardView), findsOneWidget);
+    expect(practice.postcards.single.words, hasLength(3));
+    expect(practice.rounds.single.onTheirOwn, 3);
 
     await tester.tap(find.text('Back to talking'));
-    await tester.pumpAndSettle();
+    await wait(tester);
     // What was being said before is back.
     expect(find.widgetWithText(MessageBar, 'more'), findsOneWidget);
-    expect(find.byType(PracticeBar), findsNothing);
+    expect(stage, findsNothing);
   });
 
-  testWidgets('a helper\'s own prompt is answered by speaking', (tester) async {
-    await openApp(tester, withSettings: const Settings(speakEachWord: false));
+  testWidgets('a trip can be answered with the whole board', (tester) async {
+    await openApp(
+      tester,
+      saved: full,
+      withSettings: const Settings(speakEachWord: false),
+    );
+    await startPractice(tester, 'Day out');
+    expect(find.byType(SceneView), findsOneWidget);
+    expect(ideas, findsNWidgets(3));
+    await tester.tap(find.text('Other words'));
+    await wait(tester);
+    expect(find.byType(SceneView), findsNothing);
+    // Something that has nothing to do with it is welcome too.
+    await tester.tap(gridButton('want'));
+    await tester.tap(find.text('Speak'));
+    await wait(tester);
+    expect(spoken().last, contains('want'));
+    expect(find.byType(SceneView), findsOneWidget);
+    await tester.tap(practiceButton('Next'));
+    await wait(tester);
+    expect(practiceButton('Skip'), findsOneWidget);
+  });
+
+  testWidgets('help shows a picture, then the way, then says it together', (
+    tester,
+  ) async {
+    await openApp(
+      tester,
+      saved: full,
+      withSettings: const Settings(speakEachWord: false),
+    );
+    await startPractice(tester, 'Word hunt');
+    expect(ideas, findsNothing);
+    await tester.tap(practiceButton('Help me'));
+    await wait(tester);
+    expect(ideas, findsWidgets);
+    expect(ringed, findsNothing);
+    await tester.tap(practiceButton('Help me'));
+    await wait(tester);
+    expect(spoken().last, 'Follow the ring');
+    expect(ringed, findsOneWidget);
+    await tester.tap(practiceButton('Help me'));
+    await wait(tester);
+    expect(practiceButton('Next'), findsOneWidget);
+  });
+
+  testWidgets('the ring leads to the word, also on a small screen', (
+    tester,
+  ) async {
+    await openApp(
+      tester,
+      saved: full.withPage(full.homePage.copyWith(rows: 8)),
+    );
+    tester.view.physicalSize = const Size(800, 360);
+    await tester.pumpAndSettle();
+    await startPractice(tester, 'Word hunt');
+    await tester.tap(practiceButton('Help me'));
+    await wait(tester);
+    await tester.tap(practiceButton('Help me'));
+    await wait(tester);
+    for (var i = 0; i < 4 && ringed.evaluate().isNotEmpty; i++) {
+      expect(ringed.hitTestable(), findsOneWidget);
+      await tester.tap(ringed);
+      await wait(tester);
+    }
+    expect(practiceButton('Next'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('someone who stays quiet is offered ideas, once', (tester) async {
+    await openApp(tester, saved: full);
+    await startPractice(tester, 'Make it');
+    expect(ideas, findsNothing);
+    final before = spoken().length;
+    await wait(tester, 14);
+    expect(ideas, findsWidgets);
+    expect(spoken(), hasLength(before));
+  });
+
+  testWidgets('calm practice waits for Next', (tester) async {
+    await openApp(
+      tester,
+      saved: full,
+      withSettings: const Settings(calmPractice: true),
+    );
+    await startPractice(tester, 'This or that');
+    await tester.tap(ideas.first);
+    await wait(tester, 10);
+    expect(practiceButton('Next'), findsOneWidget);
+    await tester.tap(practiceButton('Next'));
+    await wait(tester);
+    expect(practiceButton('Skip'), findsOneWidget);
+  });
+
+  testWidgets('dressing up gives the turtle something to keep', (tester) async {
+    await openApp(
+      tester,
+      saved: full,
+      withSettings: const Settings(reward: RewardKind.dressUp),
+    );
+    await startPractice(tester);
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(practiceButton('Skip'));
+      await wait(tester);
+    }
+    final choices = tester.widget<DressUpView>(find.byType(DressUpView));
+    expect(choices.choices, hasLength(3));
+    final title = choices.choices.first.title;
+    await tester.ensureVisible(find.text(title));
+    await wait(tester);
+    await tester.tap(find.text(title));
+    await wait(tester);
+    expect(practice.wearing, {choices.choices.first});
+    expect(practice.postcards, isEmpty);
+    await tester.tap(find.text('Again'));
+    await wait(tester);
+    expect(stage, findsOneWidget);
+  });
+
+  testWidgets('a helper adds a question, and any answer is fine', (
+    tester,
+  ) async {
+    await openApp(
+      tester,
+      saved: full,
+      withSettings: const Settings(speakEachWord: false),
+    );
     await openSettings(tester);
-    await tapSetting(tester, find.text('Progress and your own prompts'));
-    await tester.tap(find.text('Add a prompt'));
+    await tapSetting(tester, find.text('Progress and your own questions'));
+    await tester.tap(find.text('Add a question'));
     await tester.pumpAndSettle();
     await tester.enterText(field('Question or situation'), 'Lunch is ready.');
-    final answers = field('Answers, separated by commas (optional)');
+    final answers = field('Ideas to show, separated by commas (optional)');
     await tester.enterText(answers, 'blorp');
     await tester.tap(find.text('Add'));
     await tester.pumpAndSettle();
@@ -870,86 +1019,112 @@ void main() {
     await tester.enterText(answers, 'all done, want more');
     await tester.tap(find.text('Add'));
     await tester.pumpAndSettle();
-    final own = practice.ownPrompts.single;
-    expect(own.kind, PracticeKind.situation);
-    expect(own.answers, [
+    expect(practice.ownPrompts.single.answers, [
       ['all done'],
       ['want', 'more'],
     ]);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await startPractice(tester, 'Your questions');
+    expect(spoken().last, 'Lunch is ready');
+    await tester.tap(gridButton('help'));
+    await tester.tap(find.text('Speak'));
+    await wait(tester);
+    expect(spoken().last, 'Thank you for telling me');
   });
 
   testWidgets('practice can be left at any time, also by saying stop', (
     tester,
   ) async {
-    await openApp(tester, withSettings: const Settings(speakEachWord: false));
-    for (final leave in [
-      () => tester.tap(barButton('Practice')),
-      () async {
-        await tester.tap(gridButton('stop'));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('Speak'));
-      },
-    ]) {
-      await tester.tap(barButton('Practice'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Build phrases'));
-      await tester.pumpAndSettle();
-      // Not a phrase that "stop" answers.
-      while (find.text('Say "stop it".').evaluate().isNotEmpty) {
-        await tester.tap(practiceButton('Skip'));
-        await tester.pumpAndSettle();
-      }
-      await leave();
-      await tester.pumpAndSettle();
-      expect(find.byType(PracticeBar), findsNothing);
-      expect(gridButtons, findsNWidgets(60));
-    }
-  });
-
-  testWidgets('the practice reply never talks over the person', (tester) async {
-    await openApp(tester);
-    await phrases.add([starter.homePage.buttons['home/25']!]);
-    await practice.addPrompt(
-      const PracticePrompt(PracticeKind.open, 'Own?', [], reply: 'Own reply.'),
+    await openApp(
+      tester,
+      saved: full,
+      withSettings: const Settings(speakEachWord: false),
     );
+    await startPractice(tester, 'Make it');
     await tester.tap(barButton('Practice'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Find words'));
-    await tester.pumpAndSettle();
-    await tester.tap(practiceButton('Hint'));
-    await tester.tap(practiceButton('Hint'));
-    await tester.pumpAndSettle();
-    wordsEnd = false;
-    await tester.tap(
-      find.descendant(
-        of: find.byWidgetPredicate((w) => w is Highlight && w.on),
-        matching: find.byType(AACGridButton),
-      ),
-    );
-    await tester.pump(const Duration(milliseconds: 200));
-    // Before the reply starts, they say something else.
-    await tester.tap(gridButton('help'));
-    await tester.pump(const Duration(seconds: 10));
-    await tester.pumpAndSettle();
-    expect(spoken().last, 'help');
-    expect(spoken().where((text) => text.startsWith('You found')), isEmpty);
-  });
+    await wait(tester);
+    expect(stage, findsNothing);
+    expect(gridButtons, findsWidgets);
 
-  testWidgets('saying stop is heard to its end', (tester) async {
-    await openApp(tester, withSettings: const Settings(speakEachWord: false));
-    await tester.tap(barButton('Practice'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Your turn'));
-    await tester.pumpAndSettle();
+    await startPractice(tester, 'Make it');
     await tester.tap(gridButton('stop'));
-    await tester.pumpAndSettle();
+    await wait(tester);
     await tester.tap(find.text('Speak'));
-    await tester.pumpAndSettle();
-    expect(find.byType(PracticeBar), findsNothing);
+    await wait(tester);
+    expect(stage, findsNothing);
+    // It is heard to its end.
     final lastSpeak = speechCalls.lastIndexWhere((c) => c.method == 'speak');
     final lastStop = speechCalls.lastIndexWhere((c) => c.method == 'stop');
-    expect(spoken().last, 'stop');
+    expect(spoken().last, contains('stop'));
     expect(lastStop, lessThan(lastSpeak));
+  });
+
+  testWidgets('the turtle never talks over the person', (tester) async {
+    await openApp(tester, saved: full);
+    await startPractice(tester, 'This or that');
+    await tester.tap(find.text('Other words'));
+    await wait(tester);
+    wordsEnd = false;
+    await tester.tap(gridButton('no'));
+    await tester.pump(const Duration(milliseconds: 200));
+    // Before the reply starts, they say something else.
+    await tester.tap(find.text('Clear'));
+    await tester.pump(const Duration(milliseconds: 100));
+    final before = spoken().length;
+    await wait(tester, 2);
+    expect(spoken(), hasLength(before));
+  });
+
+  testWidgets('a new question never replaces what someone is saying', (
+    tester,
+  ) async {
+    await openApp(tester, saved: full);
+    await startPractice(tester, 'This or that');
+    await tester.tap(ideas.first);
+    await wait(tester);
+    // They have more to say about it, on the keyboard.
+    await tester.tap(barButton('Keyboard'));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.widgetWithText(InkWell, 't').first);
+    await wait(tester, 10);
+    expect(practiceButton('Next'), findsOneWidget);
+    expect(find.widgetWithText(MessageBar, 't'), findsOneWidget);
+    await tester.tap(practiceButton('Next'));
+    await wait(tester);
+    expect(practiceButton('Skip'), findsOneWidget);
+  });
+
+  testWidgets('pressing Speak after an answer still goes on', (tester) async {
+    await openApp(tester, saved: full);
+    await startPractice(tester, 'This or that');
+    await tester.tap(ideas.first);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('Speak'));
+    await wait(tester, 3);
+    expect(practiceButton('Skip'), findsOneWidget);
+  });
+
+  testWidgets('pressing Next twice does not skip a question', (tester) async {
+    await openApp(tester, saved: full);
+    await startPractice(tester, 'This or that');
+    await tester.tap(practiceButton('Skip'));
+    await tester.pump(const Duration(milliseconds: 150));
+    await tester.tap(practiceButton('Skip'));
+    await wait(tester);
+    expect(find.bySemanticsLabel('Step 2 of 3'), findsOneWidget);
+  });
+
+  testWidgets('practice goes on when speech does not work', (tester) async {
+    await openApp(tester, saved: full);
+    await startPractice(tester, 'This or that');
+    speechWorks = false;
+    await tester.tap(ideas.first);
+    await wait(tester, 6);
+    expect(practiceButton('Skip'), findsOneWidget);
+    expect(practice.rounds, isEmpty);
   });
 
   testWidgets('the earlier message comes back however practice is left', (
@@ -957,19 +1132,16 @@ void main() {
   ) async {
     for (final way in ['Home', 'Keyboard', 'Practice', 'Back']) {
       await tester.pumpWidget(const SizedBox());
-      await openApp(tester);
+      await openApp(tester, saved: full);
       await tester.tap(gridButton('more'));
-      await tester.tap(barButton('Practice'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Build phrases'));
-      await tester.pumpAndSettle();
-      for (var i = 0; i < 5; i++) {
+      await startPractice(tester);
+      for (var i = 0; i < 3; i++) {
         await tester.tap(practiceButton('Skip'));
-        await tester.pumpAndSettle();
+        await wait(tester);
       }
-      expect(find.text('Practice finished'), findsOneWidget);
+      expect(find.text('Back to talking'), findsOneWidget);
       await tester.tap(barButton(way));
-      await tester.pumpAndSettle();
+      await wait(tester);
       expect(
         find.widgetWithText(MessageBar, 'more'),
         findsOneWidget,
@@ -978,32 +1150,42 @@ void main() {
     }
   });
 
-  testWidgets('the ring is brought into view on a small screen', (
+  testWidgets('practice fits every screen, with large text too', (
     tester,
   ) async {
-    await openApp(
-      tester,
-      saved: starter.withPage(starter.homePage.copyWith(rows: 8)),
-    );
-    tester.view.physicalSize = const Size(800, 360);
-    await tester.pumpAndSettle();
-    await tester.tap(barButton('Practice'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Find words'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Find words'));
-    await tester.pumpAndSettle();
-    for (var i = 0; i < 5; i++) {
-      await tester.tap(practiceButton('Hint'));
-      await tester.tap(practiceButton('Hint'));
-      await tester.pumpAndSettle();
-      final ringed = find.descendant(
-        of: find.byWidgetPredicate((w) => w is Highlight && w.on),
-        matching: find.byType(AACGridButton),
-      );
-      expect(ringed.hitTestable(), findsOneWidget);
-      await tester.tap(practiceButton('Skip'));
-      await tester.pumpAndSettle();
+    await openApp(tester, saved: full);
+    addTearDown(tester.platformDispatcher.clearAllTestValues);
+    for (final reward in RewardKind.values) {
+      await settings.update(Settings(reward: reward));
+      for (final (size, scale) in const [
+        (Size(1280, 800), 1.0),
+        (Size(960, 600), 2.0),
+        (Size(800, 360), 2.0),
+        (Size(600, 960), 1.0),
+      ]) {
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        tester.view.physicalSize = size;
+        await wait(tester);
+        for (final kind in [
+          'This or that',
+          'Day out',
+          'Word hunt',
+          'Make it',
+        ]) {
+          await startPractice(tester, kind);
+          expect(tester.takeException(), isNull, reason: '$kind at $size');
+          for (var i = 0; i < 3; i++) {
+            await tester.tap(practiceButton('Help me'));
+            await wait(tester);
+            expect(tester.takeException(), isNull, reason: '$kind at $size');
+            await tester.tap(practiceButton('Skip'));
+            await wait(tester);
+          }
+          expect(tester.takeException(), isNull, reason: 'end at $size');
+          await tester.tap(find.text('Back to talking'));
+          await wait(tester);
+        }
+      }
     }
   });
 
@@ -1020,30 +1202,6 @@ void main() {
     await tester.tap(speak);
     await tester.pumpAndSettle();
     expect(spoken(), ['help']);
-  });
-
-  testWidgets('practice fits small screens and large text', (tester) async {
-    await openApp(tester);
-    tester.platformDispatcher.textScaleFactorTestValue = 2;
-    addTearDown(tester.platformDispatcher.clearAllTestValues);
-    for (final size in const [Size(960, 600), Size(800, 360)]) {
-      tester.view.physicalSize = size;
-      await tester.pumpAndSettle();
-      await tester.tap(barButton('Practice'));
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      await tester.tap(find.text('Start practicing'));
-      await tester.pumpAndSettle();
-      for (var i = 0; i < 5; i++) {
-        await tester.tap(practiceButton('Skip'));
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-      }
-      await tester.ensureVisible(find.text('Back to talking'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Back to talking'));
-      await tester.pumpAndSettle();
-    }
   });
 
   testWidgets('every look and bigger words work at once, everywhere', (

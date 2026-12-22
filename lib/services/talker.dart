@@ -1,4 +1,5 @@
 import '../models/aac_models.dart';
+import '../models/settings.dart';
 import 'clip_player.dart';
 import 'speech_service.dart';
 
@@ -38,6 +39,31 @@ class Talker {
       if (index < parts.length - 1) await speech.finished(part.text);
     }
     return turn == _turn ? result : SpeechResult.replaced;
+  }
+
+  /// Says something that is on no button, for example in the turtle's voice.
+  /// Replaces whatever is being said.
+  Future<SpeechResult> sayText(String text, {VoiceChoice? as}) async {
+    final turn = ++_turn;
+    await clips.stop();
+    if (turn != _turn) return SpeechResult.replaced;
+    final result = await speech.speak(text, as: as);
+    return turn == _turn ? result : SpeechResult.replaced;
+  }
+
+  /// Waits until [buttons], which are being said by [saying], have been heard.
+  /// False if something else was said since, or speech was stopped.
+  Future<bool> hasBeenHeard(
+    List<AACButton> buttons,
+    Future<void>? saying,
+  ) async {
+    final turn = _turn;
+    await saying;
+    if (turn != _turn) return false;
+    await speech.finished(
+      buttons.map((button) => button.spoken.of('en')).join(' '),
+    );
+    return turn == _turn;
   }
 
   Future<void> stop() async {
