@@ -5,9 +5,9 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'l10n/app_localizations.dart';
 import 'models/aac_models.dart';
 import 'models/starter_phrases.dart';
 import 'practice/practice_log.dart';
@@ -172,10 +172,8 @@ class _AACAppState extends State<AACApp> {
       debugShowCheckedModeBanner: false,
       title: 'My AAC App',
       locale: Locale(widget.settings.value.language.code),
-      supportedLocales: [
-        for (final language in AppLanguage.values) Locale(language.code),
-      ],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       theme: buildAppTheme(widget.settings.value),
       home: TalkScreen(
         vocabulary: _vocabulary,

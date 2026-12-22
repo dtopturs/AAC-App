@@ -1,0 +1,462 @@
+{
+  "@@locale": "en",
+  "cancel": "Cancel",
+  "save": "Save",
+  "delete": "Delete",
+  "done": "Done",
+  "close": "Close",
+  "back": "Back",
+  "home": "Home",
+  "next": "Next",
+  "add": "Add",
+  "undo": "Undo",
+  "open": "Open",
+  "listen": "Listen",
+  "play": "Play",
+  "needed": "This is needed",
+  "changeNotSaved": "That change could not be saved on this device.",
+  "keyboard": "Keyboard",
+  "search": "Search",
+  "phrases": "Phrases",
+  "practice": "Practice",
+  "alert": "Alert",
+  "stop": "Stop",
+  "settings": "Settings",
+  "holdToOpen": "Press and hold to open",
+  "holdToOpenSettings": "Press and hold to open settings.",
+  "undoWord": "Undo word",
+  "clear": "Clear",
+  "speak": "Speak",
+  "messageEmpty": "Your message goes here",
+  "letters": "Letters",
+  "numbers": "Numbers",
+  "space": "space",
+  "deleteLetter": "Delete letter",
+  "opensFolder": "Opens a folder",
+  "pressNext": "Press this next",
+  "boardsDamaged": "Some saved boards could not be opened, so original boards are showing in their place. The damaged ones were kept.",
+  "noEnglishVoice": "This device has no English voice, so words may sound wrong. Add one in its text-to-speech settings.",
+  "noKoreanVoice": "This device has no Korean voice yet. Settings, under Voice, says how to add one.",
+  "speakFailed": "The message could not be spoken. Try again, or show the screen.",
+  "alertFailed": "The alert sound could not be played.",
+  "practiceNoWords": "The boards don't have the words for this one.",
+  "practiceStopped": "Practice stopped.",
+  "finding": "Finding \"{word}\": press the button with the ring",
+  "@finding": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "savedInGroup": "Saved in \"{group}\".",
+  "@savedInGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "editingHelp": "Editing. Tap a button to change it, or + to add one.\nPress, hold and drag to move it.",
+  "emptySlot": "Empty, row {row}, column {column}",
+  "@emptySlot": {
+    "placeholders": {
+      "row": {
+        "type": "int"
+      },
+      "column": {
+        "type": "int"
+      }
+    }
+  },
+  "changeThisButton": "Change this button",
+  "onlyCoreWord": "This is the only core word, so it has to stay.",
+  "coreWordsFull": "There is only room for {count} core words. Remove another one first.",
+  "@coreWordsFull": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lastCoreWord": "This would remove the last core word. Make another button a core word first.",
+  "moveTo": "Move \"{word}\" to",
+  "@moveTo": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "folderFull": "{name} is full. Make its grid bigger first.",
+  "@folderFull": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "movedTo": "Moved to {name}.",
+  "@movedTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "gridSize": "Grid size",
+  "gridSizeOf": "{name} grid size",
+  "@gridSizeOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "buttonsHidden": "{count, plural, =1{1 button will be hidden.} other{{count} buttons will be hidden.}} Make the grid bigger to bring them back.",
+  "@buttonsHidden": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "allButtonsFit": "All buttons fit.",
+  "rows": "Rows",
+  "columns": "Columns",
+  "fewerRows": "Fewer rows",
+  "moreRows": "More rows",
+  "fewerColumns": "Fewer columns",
+  "moreColumns": "More columns",
+  "newButton": "New button",
+  "changeButton": "Change button",
+  "typeNoun": "Thing, person or place",
+  "typeVerb": "Action",
+  "typeAdjective": "Describing word",
+  "typePronoun": "I, you, he, she...",
+  "typeSocial": "Social word or phrase",
+  "typeQuestion": "Question word",
+  "typePreposition": "Where (in, on, here)",
+  "typeAdverb": "How or when (now, not)",
+  "typeOther": "Small word (a, the, and)",
+  "leaveTitle": "Leave without saving?",
+  "leaveText": "Your changes to this button will be lost.",
+  "leave": "Leave",
+  "deleteWordTitle": "Delete \"{word}\"?",
+  "@deleteWordTitle": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteFolderText": "Everything inside this folder is deleted too. You can take this back with Undo.",
+  "deleteButtonText": "You can take this back with Undo. To keep its place empty for now, hide it instead.",
+  "photoFailed": "That photo could not be added.",
+  "folderName": "Folder name",
+  "wordOrPhrase": "Word or phrase",
+  "wordInEnglish": "In English",
+  "wordInKorean": "In Korean",
+  "hideButton": "Hide this button",
+  "hideButtonDetail": "Leaves an empty place, so other buttons do not move.",
+  "word": "Word",
+  "folder": "Folder",
+  "findPicture": "Find a picture",
+  "takePhoto": "Take a photo",
+  "choosePhoto": "Choose a photo",
+  "noPicture": "No picture",
+  "sayDifferent": "Say something different in English (optional)",
+  "sayDifferentHelp": "For example, \"Break\" could say \"I need a break, please.\"",
+  "kindOfWord": "Kind of word",
+  "showInEveryFolder": "Show in every folder",
+  "showInEveryFolderDetail": "Adds it to the row of core words at the top of folders.",
+  "color": "Color",
+  "white": "White",
+  "colorByKind": "By kind of word",
+  "openFolderInside": "Open to edit inside",
+  "moveToFolder": "Move to another folder",
+  "pictureDownloadFailed": "That picture could not be downloaded. Check the internet connection, or choose one without a cloud.",
+  "pictureSearchHint": "Search in English or Korean",
+  "pictureListFailed": "The picture list could not be opened.",
+  "pictureTypeWord": "Type a word to see pictures.",
+  "pictureNoneFound": "No pictures found. Try a simpler or similar word.",
+  "pictureNeedsInternet": "Needs internet once",
+  "microphoneNeeded": "Allow the microphone to record a voice.",
+  "recordingNotStarted": "Recording did not start.",
+  "recordingNotSaved": "The recording could not be saved.",
+  "recordingNotPlayed": "The recording could not be played.",
+  "stopRecording": "Stop recording",
+  "recordAgain": "Record again",
+  "recordVoice": "Record a voice",
+  "removeRecording": "Remove recording",
+  "newPhrase": "New phrase",
+  "changePhrase": "Change phrase",
+  "saveThisMessage": "Save this message",
+  "editPhrases": "Edit phrases",
+  "allPhrases": "All",
+  "noPhrases": "No saved phrases yet. Make a message, then choose \"Save this message\".",
+  "moveEarlier": "Move earlier",
+  "moveLater": "Move later",
+  "changeText": "Change {text}",
+  "@changeText": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "deletePhraseTitle": "Delete this phrase?",
+  "whatItSays": "What it says",
+  "group": "Group",
+  "groupHelp": "Choose one below, or type a new name.",
+  "groupMine": "My phrases",
+  "groupHelpPhrases": "Help",
+  "groupEveryDay": "Every day",
+  "groupMeeting": "Meeting people",
+  "searchHint": "Type a word to find where it is",
+  "searchClear": "Clear search",
+  "searchNone": "That word is not on any board.",
+  "languageHeading": "Language / 언어",
+  "languageTitle": "Words, voice and menus",
+  "languageDetail": "Buttons without a Korean word stay in English. To add one, change the button under Edit boards.",
+  "boards": "Boards",
+  "editBoards": "Edit boards",
+  "editBoardsDetail": "Change, add, move or hide buttons and folders.",
+  "passcodeOn": "Passcode is on",
+  "passcodeAdd": "Add a passcode",
+  "passcodeDetail": "Keeps settings from being opened by accident.",
+  "turnOff": "Turn off",
+  "progressTitle": "Progress and your own questions",
+  "progressDetail": "See what they said, and add questions from real life.",
+  "showTurtle": "Show the turtle",
+  "calmPractice": "Calm practice",
+  "calmPracticeDetail": "Less movement, no extra sounds, and it waits for Next.",
+  "voice": "Voice",
+  "usualVoice": "Usual voice",
+  "voiceOnlineNote": "Online voices sound clearer, but can take a second or two to start. Everything they say is sent to the company that makes the voice. Without internet, the device's own voice is used.",
+  "voiceKoreanMissing": "No Korean voice is stored on this device yet, so Korean may not work without internet. To add one, open the device's own Settings, search for \"Text-to-speech\", press the gear next to the speech engine, then \"Install voice data\", and choose Korean.",
+  "speed": "Speed",
+  "pitch": "Pitch",
+  "sliderValue": "{label}: {percent}%",
+  "@sliderValue": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "voicesNatural": "Voices sound most natural at 100%.",
+  "backTo100": "Back to 100%",
+  "tryVoice": "Try this voice",
+  "voiceNotPlayed": "This voice could not be played.",
+  "voiceKoreanNone": "This device has no Korean voice yet.",
+  "voiceAmerican": "American",
+  "voiceBritish": "British",
+  "voiceAustralian": "Australian",
+  "voiceIndian": "Indian",
+  "voiceNigerian": "Nigerian",
+  "voiceIrish": "Irish",
+  "voiceSouthAfrican": "South African",
+  "voiceCanadian": "Canadian",
+  "voiceEnglish": "English",
+  "voiceKorean": "Korean",
+  "voiceNumber": "{country} {number}",
+  "@voiceNumber": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "voiceNumberOnline": "{country} {number} (online, clearer)",
+  "@voiceNumberOnline": {
+    "placeholders": {
+      "country": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "talking": "Talking",
+  "sayEachWord": "Say each word when it is picked",
+  "newAfterSpeaking": "Start a new message after speaking",
+  "newAfterSpeakingDetail": "The spoken message stays until the next word is picked.",
+  "learnWords": "Learn my words",
+  "learnWordsDetail": "Improves the suggestions above the keyboard. What it learns never leaves this device.",
+  "forgetWords": "Forget what was learned",
+  "forgotten": "Forgotten.",
+  "notDeleted": "That could not be deleted.",
+  "screen": "Screen",
+  "background": "Background",
+  "lookBrown": "Brown",
+  "lookLight": "Light",
+  "lookBlack": "Black",
+  "biggerWords": "Bigger words on buttons",
+  "showCoreWords": "Show core words in every folder",
+  "barOnRight": "Put the side bar on the right",
+  "animateWords": "Animate picked words",
+  "more": "More",
+  "resetBoards": "Reset all boards",
+  "resetBoardsDetail": "Puts back the original boards.",
+  "resetTitle": "Reset all boards?",
+  "resetText": "Every board goes back to the original version. A copy of your boards is kept under \"Earlier versions\" for a while.",
+  "reset": "Reset",
+  "resetDone": "The original boards are back.",
+  "resetFailed": "Nothing was changed, because a copy of your boards could not be kept. The device may be full.",
+  "aboutApp": "About this app",
+  "aboutText": "Pictures\n\nThe pictographic symbols used are the property of the Government of Aragón and have been created by Sergio Palao for ARASAAC (https://arasaac.org), that distributes them under Creative Commons License BY-NC-SA (https://creativecommons.org/licenses/by-nc-sa/4.0/).\n\nThis means the pictures may not be used commercially.\n\nTurtle\n\nThe practice turtle is from Noto Animated Emoji by Google (https://googlefonts.github.io/noto-emoji-animation/), under Creative Commons License BY (https://creativecommons.org/licenses/by/4.0/). The app plays parts of the animation, and mirrors it.",
+  "softwareLicenses": "Software licenses",
+  "passcodeEnter": "Enter the passcode",
+  "passcodeWrong": "Not right",
+  "passcodeChoose": "Choose a passcode",
+  "passcodeForgot": "Forgot it?",
+  "passcodeForgotTitle": "Forgot the passcode?",
+  "passcodeUnlockWords": "open settings",
+  "passcodeForgotText": "The passcode only prevents accidents. To get in without it, type \"{words}\". You can then choose a new one.",
+  "@passcodeForgotText": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "passcodeType": "Type: {words}",
+  "@passcodeType": {
+    "placeholders": {
+      "words": {
+        "type": "String"
+      }
+    }
+  },
+  "passcodeEnterDigits": "Enter {count} digits",
+  "@passcodeEnterDigits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "passcodeDigits": "{count} digits",
+  "@passcodeDigits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backup": "Backup",
+  "backupSave": "Save a backup",
+  "backupSaveDetail": "Makes one file with your boards, phrases, photos, recordings, settings and practice. Keep it somewhere safe and private.",
+  "backupOpen": "Open a backup",
+  "backupEarlier": "Earlier versions",
+  "backupEarlierDetail": "Copies are kept automatically on this device.",
+  "backupNotMade": "The backup could not be made.",
+  "backupNotOurs": "That file is not a backup of this app, or is damaged.",
+  "backupFiles": "Backups",
+  "backupVersionFailed": "That version could not be opened.",
+  "backupNoneEarlier": "There are no earlier versions yet.",
+  "backupGoBackTo": "Go back to",
+  "backupReplaceTitle": "Replace everything?",
+  "backupReplaceText": "The boards and phrases on this device are replaced by this version, with {pages} pages of words and {phrases, plural, =1{1 saved phrase} other{{phrases} saved phrases}}. The boards and phrases you have now are kept under \"Earlier versions\".",
+  "@backupReplaceText": {
+    "placeholders": {
+      "pages": {
+        "type": "int"
+      },
+      "phrases": {
+        "type": "int"
+      }
+    }
+  },
+  "backupReplaceSettings": "Settings and practice are replaced too.",
+  "replace": "Replace",
+  "backupReplaceFailed": "It could not be saved, so nothing was replaced. The device may be full.",
+  "backupReplaced": "Done. The boards and phrases were replaced.",
+  "postcards": "Postcards",
+  "postcardsEmpty": "Your postcards will be here.",
+  "practicePlay": "Play",
+  "practicePlayDetail": "A bit of everything",
+  "practiceAgain": "Again",
+  "practiceBack": "Back to talking",
+  "practiceSaysAgain": "Says it again",
+  "practiceHelpMe": "Help me",
+  "practiceSkip": "Skip",
+  "practiceStep": "Step {number} of {count}",
+  "@practiceStep": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "practiceNeither": "Neither",
+  "practiceOtherWords": "Other words",
+  "practiceMoreIdeas": "More ideas",
+  "questionAdd": "Add a question",
+  "questionChange": "Change question",
+  "questionsOwn": "Your own questions",
+  "questionsOwnDetail": "Add questions about real life, such as \"What do you want to do on Saturday?\" They are mixed in with the others.",
+  "questionAnyAnswer": "Any answer",
+  "listOr": ", or ",
+  "questionLabel": "Question or situation",
+  "questionIdeas": "Ideas to show, separated by commas (optional)",
+  "questionIdeasHelp": "Any other answer is fine too.",
+  "questionReply": "What the app says back (optional)",
+  "questionMissingWord": "\"{word}\" uses a word that is not on the boards",
+  "@questionMissingWord": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "wordsChosenMost": "Words they chose most",
+  "nothingYet": "Nothing yet.",
+  "wordCount": "{word} ({count})",
+  "@wordCount": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recentPractice": "Recent practice",
+  "onTheirOwn": "{count} on their own",
+  "@onTheirOwn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withHelp": "{count} with help",
+  "@withHelp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skippedCount": "{count} skipped",
+  "@skippedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}
